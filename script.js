@@ -318,11 +318,24 @@ function clearPresetHighlight() {
  * Image FM) and plain-HTTP stations that would otherwise hit Mixed
  * Content blocks. (Replaced the old Render proxy, which only handled
  * HTTP streams and had cold starts.)
+ *
+ * GitHub Pages exception (restored 2026-11-22 at the owner's request):
+ * Pages has no /radio-stream of its own, so the Pages copy keeps the
+ * pre-2025-11-15 routing — plain-HTTP streams go through the legacy
+ * Render proxy (it only accepts HTTP URLs), HTTPS streams play
+ * direct. The VPS hosts are unaffected.
  */
 const STREAM_PROXY = "/radio-stream?url=";
+const LEGACY_PROXY = "https://proxy-b9u6.onrender.com/radio-stream?url=";
+const ON_GITHUB_PAGES = location.hostname === "goldhap.github.io";
 function getSafeStreamUrl(url) {
   if (!url) return "";
   if (url.startsWith(STREAM_PROXY)) return url;
+  if (ON_GITHUB_PAGES) {
+    return url.startsWith("http://")
+      ? LEGACY_PROXY + encodeURIComponent(url)
+      : url;
+  }
   return STREAM_PROXY + encodeURIComponent(url);
 }
 
