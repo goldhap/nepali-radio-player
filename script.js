@@ -857,6 +857,52 @@ function preselectLastStation() {
 }
 
 /**
+ * Deep link (?station=<id>, e.g. from the static stations page):
+ * preselect that station WITHOUT autoplaying — the same ready-to-play
+ * state as restoring the last played station. Returns true when the
+ * URL named a playable station, so it wins over the last-station
+ * restore.
+ */
+function preselectFromUrl() {
+  let id = null;
+  try { id = new URLSearchParams(window.location.search).get("station"); } catch (e) { /* ignore */ }
+  if (!id) return false;
+  const station = findStation(id);
+  if (!station) return false;
+
+  currentStation = station;
+  mainLogo.src = `./logo/${station.id}.jpg`;
+  mainLogo.onerror = () => { mainLogo.src = `./logo/default.jpg`; };
+  nowPlayingName.textContent = station.name;
+  const meta = formatStationMeta(station);
+  nowPlayingLocation.textContent = (meta && meta !== "Nepal" ? meta + " • " : "") + "Ready to play";
+  updateMediaSession(station);
+  syncMiniPlayer();
+  syncNpFavBtn();
+  return true;
+}
+
+/**
+ * After a deep-link preselect, bring the station's card into view.
+ * The card may sit in the Recently Played row (the default list hides
+ * already-played stations) or in a chunk the lazy renderer has not
+ * built yet — render forward until it exists, then scroll to it.
+ */
+function revealCurrentStationCard() {
+  if (!currentStation || !stationsDiv) return;
+  const selector = `.station-card[data-station-id="${currentStation.id}"]`;
+  let card = stationsDiv.querySelector(selector)
+    || (recentDiv ? recentDiv.querySelector(selector) : null);
+  if (!card) {
+    const idx = currentFilteredList.findIndex(s => s.id === currentStation.id);
+    if (idx === -1) return;
+    while (renderedCardCount <= idx) renderNextChunk();
+    card = stationsDiv.querySelector(selector);
+  }
+  if (card && card.scrollIntoView) card.scrollIntoView({ block: "center" });
+}
+
+/**
  * Initialization & Event Listeners
  */
 document.addEventListener("DOMContentLoaded", () => {
@@ -894,9 +940,11 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .then(data => {
       radios = data;
-      preselectLastStation();
+      const deepLinked = preselectFromUrl();
+      if (!deepLinked) preselectLastStation();
       renderStations();
       renderRecent();
+      if (deepLinked) revealCurrentStationCard();
     })
     .catch(err => {
       console.error("Failed to load station data:", err);

@@ -394,6 +394,15 @@ button, select, .station-card, .province-chip {
   height: 1px;
 }
 
+/* Link under the station list to the static all-stations page */
+.stations-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+.stations-link:hover {
+  text-decoration: underline;
+}
+
 .station-card:active {
   transform: scale(0.98);
 }
