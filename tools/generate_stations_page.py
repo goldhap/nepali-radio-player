@@ -200,6 +200,10 @@ def main():
     )
     out.append("    </footer>")
     out.append("  </div>")
+    out.append(
+        '    <script data-goatcounter="https://radio.stats.moklav.tokyo/count" '
+        'async src="https://radio.stats.moklav.tokyo/count.js"></script>'
+    )
     out.append("</body>")
     out.append("</html>")
 
