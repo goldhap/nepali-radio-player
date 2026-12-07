@@ -1178,3 +1178,74 @@ document.addEventListener("DOMContentLoaded", () => {
     resumeAudioIfExists();
   });
 });
+
+/* --- Retro FM receiver extras (2026-12-07): frequency readout + needle,
+   LED visualizer driven by the EXISTING analyserNode (standby pattern
+   when the stream gives the analyser no signal), and a mute toggle.
+   Playback code is untouched. --- */
+document.addEventListener('DOMContentLoaded', () => {
+  const freqEl = document.getElementById('freqDisplay');
+  const needle = document.getElementById('tunerNeedle');
+  function tickFreq() {
+    const f = currentStation && currentStation.frequency ? Number(currentStation.frequency) : null;
+    if (freqEl) freqEl.textContent = f ? f.toFixed(1) : '---.-';
+    if (needle) {
+      const pct = f ? Math.min(100, Math.max(0, (f - 87.5) / (108 - 87.5) * 100)) : 0;
+      needle.style.left = pct + '%';
+      needle.style.opacity = f ? '1' : '0.25';
+    }
+  }
+  setInterval(tickFreq, 700);
+  tickFreq();
+
+  const viz = document.getElementById('visualizer');
+  const bars = viz ? Array.from(viz.children) : [];
+  const data = new Uint8Array(128);
+  let raf = null;
+  function frame(t) {
+    const playing = player && !player.paused;
+    let real = false;
+    if (analyserNode && !webAudioFailed) {
+      try {
+        analyserNode.getByteFrequencyData(data);
+        for (let i = 0; i < data.length; i++) if (data[i] > 0) { real = true; break; }
+      } catch (e) { /* analyser unavailable */ }
+    }
+    bars.forEach((b, i) => {
+      let h;
+      if (playing && real) {
+        const idx = Math.floor(Math.pow(i / bars.length, 1.6) * 90) + 2;
+        h = 3 + (data[idx] / 255) * 21;
+      } else if (playing) {
+        h = 7 + Math.sin(t / 420 + i * 0.9) * 3.5 + Math.sin(t / 173 + i * 1.7) * 1.5;
+      } else {
+        h = 3;
+      }
+      b.style.height = Math.max(3, h) + 'px';
+    });
+    if (playing) raf = requestAnimationFrame(frame);
+    else raf = null;
+  }
+  setInterval(() => {
+    if (!raf && player && !player.paused) raf = requestAnimationFrame(frame);
+  }, 600);
+
+  const muteBtn = document.getElementById('muteBtn');
+  let savedVol = null;
+  if (muteBtn) muteBtn.addEventListener('click', () => {
+    const slider = document.getElementById('volumeSlider');
+    if (savedVol === null) {
+      savedVol = currentVolume;
+      setVolume(0);
+      if (slider) slider.value = 0;
+      muteBtn.classList.add('muted');
+      muteBtn.innerHTML = '<i class="fas fa-volume-xmark"></i>';
+    } else {
+      setVolume(savedVol);
+      if (slider) slider.value = savedVol;
+      savedVol = null;
+      muteBtn.classList.remove('muted');
+      muteBtn.innerHTML = '<i class="fas fa-volume-high"></i>';
+    }
+  });
+});

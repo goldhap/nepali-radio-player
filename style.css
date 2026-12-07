@@ -1,8 +1,10 @@
 /* --- 1. VARIABLES & RESET --- */
 :root {
-  --bg-dark: #0f172a;
-  --sidebar-bg: #1e293b;
-  --accent: #007aff;
+  --bg-dark: #0b1120;
+  --sidebar-bg: #121b30;
+  --accent: #ff2e4d;
+  --accent-2: #2f7bff;
+  --grad: linear-gradient(135deg, #ff2e4d 0%, #b04dff 55%, #2f7bff 100%);
   --text-primary: #f8fafc;
   --text-dim: #94a3b8;
   --glass: rgba(255, 255, 255, 0.05);
@@ -935,5 +937,1017 @@ body.sheet-open {
 
   .np-sheet .station-info p {
     margin-bottom: 1.25rem;
+  }
+}
+
+/* --- 7. BABBAL REDESIGN (2026-12-07) ---
+   Visual layer only: palette, glow, cards, hero panel, visualizer.
+   Layout, structure and every control keep their existing behaviour. */
+
+/* Ambient background: two soft colour fields over the deep base */
+body {
+  background:
+    radial-gradient(720px 480px at 12% -6%, rgba(255, 46, 77, 0.14), transparent 62%),
+    radial-gradient(820px 560px at 96% 108%, rgba(47, 123, 255, 0.13), transparent 62%),
+    var(--bg-dark);
+  background-attachment: fixed;
+}
+
+/* Brand row: gradient wordmark + steady LIVE pill */
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.brand-row h1 {
+  margin-bottom: 0;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(92deg, #ffffff 30%, #ffb3c0 62%, #9db9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.brand-row h1 .flag {
+  -webkit-text-fill-color: initial;
+}
+.live-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ff8fa3;
+  border: 1px solid rgba(255, 46, 77, 0.45);
+  background: rgba(255, 46, 77, 0.10);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff2e4d;
+}
+
+/* Search: rounder, with a coloured focus ring */
+.search-container input {
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-container input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 46, 77, 0.22);
+}
+
+/* Station cards: richer surface, gentle hover lift, gradient
+   marker + tinted wash on the current station */
+.station-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 13px 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.07);
+}
+.station-card img {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.station-card .name {
+  font-size: 0.98rem;
+}
+@media (hover: hover) {
+  .station-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+}
+.station-card.active {
+  background: linear-gradient(92deg, rgba(255, 46, 77, 0.16), rgba(47, 123, 255, 0.10));
+  border-color: rgba(255, 46, 77, 0.55);
+}
+.station-card.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--grad);
+}
+.station-card.active .name {
+  color: #ffd7de;
+}
+.fav-btn.favorited {
+  color: var(--accent);
+}
+
+/* Chips, toggles and presets follow the new accent */
+.province-chip.active,
+.fav-toggle-btn.active,
+.preset-btn.active,
+.filter-select.active {
+  background: rgba(255, 46, 77, 0.14);
+  border-color: var(--accent);
+  color: #ff8fa3;
+}
+.tab-btn.active {
+  color: var(--accent);
+}
+
+/* Player hero: artwork halo + the (previously unstyled) wave
+   visualizer, animated only while audio is actually playing */
+.artwork-card {
+  position: relative;
+}
+.artwork-card::before {
+  content: "";
+  position: absolute;
+  inset: -16px -10px;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 46, 77, 0.34), rgba(120, 60, 255, 0.16) 52%, transparent 72%);
+  filter: blur(16px);
+  opacity: 0.55;
+  transition: opacity 0.5s ease;
+}
+.artwork-card.playing::before {
+  opacity: 1;
+}
+.artwork-card img {
+  position: relative;
+  z-index: 1;
+}
+.wave-animation {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 22px;
+  margin-top: 14px;
+}
+.wave-animation span {
+  width: 4px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--grad);
+  opacity: 0.35;
+  transform-origin: bottom;
+}
+.artwork-card.playing .wave-animation span {
+  opacity: 1;
+  animation: wave-bounce 0.9s ease-in-out infinite alternate;
+}
+.wave-animation span:nth-child(2) { animation-delay: 0.14s; }
+.wave-animation span:nth-child(3) { animation-delay: 0.28s; }
+.wave-animation span:nth-child(4) { animation-delay: 0.1s; }
+.wave-animation span:nth-child(5) { animation-delay: 0.36s; }
+@keyframes wave-bounce {
+  from { transform: scaleY(0.5); }
+  to { transform: scaleY(3.6); }
+}
+.artwork-card.loading .wave-animation span {
+  opacity: 0.6;
+}
+
+/* Big gradient play button */
+.play-trigger {
+  background: var(--grad);
+  box-shadow: 0 12px 30px rgba(255, 46, 77, 0.38), 0 4px 12px rgba(47, 123, 255, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.play-trigger:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) {
+  .play-trigger:hover {
+    transform: scale(1.05);
+  }
+}
+.nav-btn {
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.nav-btn:hover {
+  color: #ff8fa3;
+}
+.nav-btn:active {
+  transform: scale(0.9);
+}
+
+/* Mini-player + sheet follow the new palette */
+.mini-player {
+  background: rgba(11, 17, 32, 0.97);
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.5);
+}
+.mini-play {
+  background: var(--grad);
+  box-shadow: 0 6px 16px rgba(255, 46, 77, 0.35);
+}
+.np-sheet {
+  background:
+    radial-gradient(620px 420px at 50% -6%, rgba(255, 46, 77, 0.16), transparent 62%),
+    radial-gradient(circle at top, #182540 0%, #0b1120 72%);
+  background-color: #0b1120;
+}
+
+/* Desktop: the player becomes a raised glass panel; sidebar gets a
+   slim styled scrollbar */
+@media (min-width: 1024px) {
+  .now-playing-container {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 28px;
+    padding: 2.4rem 2.2rem 2rem;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  }
+  .sidebar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+  }
+  .sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .player-hero {
+    background: radial-gradient(circle at center, #16223d 0%, #0b1120 78%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artwork-card.playing .wave-animation span {
+    animation: none;
+  }
+  .station-card,
+  .play-trigger,
+  .nav-btn {
+    transition: none;
+  }
+}
+
+/* --- 8. FULL REDESIGN v2 "SUNSET FM" (2026-12-07) ---
+   A genuinely new layout language, not a reskin:
+   - warm dusk palette (amber -> magenta -> violet)
+   - station list becomes a TILE GRID (big artwork, name below)
+   - Recently Played becomes a horizontal rail
+   - desktop swaps sides: player stage LEFT, station wall RIGHT
+   All ids, structure and behaviour are unchanged. */
+
+:root {
+  --bg-dark: #171017;
+  --sidebar-bg: #1e1521;
+  --accent: #ff9a3d;
+  --accent-2: #ff3d77;
+  --grad: linear-gradient(135deg, #ffb03d 0%, #ff3d77 55%, #7b5cff 100%);
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.10);
+}
+
+body {
+  background:
+    radial-gradient(760px 500px at 8% -8%, rgba(255, 154, 61, 0.16), transparent 62%),
+    radial-gradient(860px 580px at 100% 110%, rgba(123, 92, 255, 0.15), transparent 62%),
+    var(--bg-dark);
+  background-attachment: fixed;
+}
+
+/* Brand: warm gradient wordmark, amber LIVE pill */
+.brand-row h1 {
+  background: linear-gradient(92deg, #ffffff 25%, #ffd9a0 58%, #ff9ec2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.live-pill {
+  color: #ffc98a;
+  border-color: rgba(255, 154, 61, 0.5);
+  background: rgba(255, 154, 61, 0.10);
+}
+.live-dot {
+  background: #ff9a3d;
+}
+.search-container input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 154, 61, 0.22);
+}
+
+/* TILE GRID: cards stand upright — artwork on top, text below,
+   heart floats on the artwork corner */
+.stations-container {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.station-card {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px 10px 12px;
+  border-radius: 18px;
+}
+.station-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 0 10px;
+  border-radius: 13px;
+}
+.station-card .name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.station-card .location {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.station-card .fav-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(12, 6, 14, 0.55);
+  color: #ffd9e4;
+  font-size: 0.95rem;
+}
+.station-card.active {
+  background: linear-gradient(160deg, rgba(255, 154, 61, 0.17), rgba(255, 61, 119, 0.10));
+  border-color: rgba(255, 154, 61, 0.6);
+}
+.station-card.active::before {
+  left: 14px;
+  right: 14px;
+  top: 0;
+  bottom: auto;
+  width: auto;
+  height: 3px;
+}
+.station-card.active .name {
+  color: #ffe3c2;
+}
+
+/* Recently Played: horizontal rail of small tiles */
+.recent-container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.recent-container::-webkit-scrollbar {
+  display: none;
+}
+.recent-container .station-card {
+  flex: 0 0 138px;
+}
+
+/* Accent followers */
+.province-chip.active,
+.fav-toggle-btn.active,
+.preset-btn.active,
+.filter-select.active {
+  background: rgba(255, 154, 61, 0.14);
+  border-color: var(--accent);
+  color: #ffc98a;
+}
+.tab-btn.active {
+  color: var(--accent);
+}
+.nav-btn:hover {
+  color: #ffc98a;
+}
+.play-trigger {
+  box-shadow: 0 14px 34px rgba(255, 61, 119, 0.40), 0 4px 14px rgba(255, 154, 61, 0.30);
+}
+.mini-play {
+  box-shadow: 0 6px 16px rgba(255, 61, 119, 0.38);
+}
+.artwork-card::before {
+  background: radial-gradient(circle at 50% 42%, rgba(255, 154, 61, 0.36), rgba(255, 61, 119, 0.18) 52%, transparent 72%);
+}
+.np-sheet {
+  background:
+    radial-gradient(620px 420px at 50% -6%, rgba(255, 154, 61, 0.18), transparent 62%),
+    radial-gradient(circle at top, #2a1a2e 0%, #171017 72%);
+  background-color: #171017;
+}
+
+/* Tablet: three tiles across */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stations-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop: stage LEFT, station wall RIGHT */
+@media (min-width: 1024px) {
+  .sidebar {
+    order: 2;
+    flex: 1;
+    width: auto;
+    border-right: none;
+    border-left: 1px solid var(--glass-border);
+  }
+  .player-hero {
+    order: 1;
+    flex: none;
+    width: 432px;
+    background: radial-gradient(circle at 50% 30%, #2b1a30 0%, #171017 78%);
+  }
+  .stations-container {
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 14px;
+    padding: 1.2rem 1.4rem;
+  }
+  .sidebar-header {
+    padding: 1.4rem 1.4rem 1.1rem;
+  }
+  .sidebar-header .search-container {
+    max-width: 560px;
+  }
+  .recent-section {
+    padding: 1.1rem 1.4rem 0;
+  }
+  .now-playing-container {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+    border-color: rgba(255, 255, 255, 0.10);
+  }
+  .station-info h2 {
+    font-size: 1.9rem;
+    font-weight: 800;
+  }
+}
+
+/* Mobile: bigger brand, tiles stay two-up */
+@media (max-width: 1023px) {
+  .sidebar-header h1 {
+    font-size: 1.28rem;
+  }
+  .stations-container {
+    padding: 0.9rem;
+  }
+}
+
+/* --- 9. FULL REDESIGN v3 "AURORA GLASS" (2026-12-07) ---
+   Depth, not flat: a living aurora mesh behind everything,
+   frosted-glass player stage, artwork reflection, a rotating
+   light ring while playing, gloss and real shadows on tiles. */
+
+:root {
+  --bg-dark: #0c0a1a;
+  --sidebar-bg: #141126;
+  --accent: #8b5cff;
+  --accent-2: #22d3ee;
+  --grad: linear-gradient(135deg, #8b5cff 0%, #f471b5 52%, #22d3ee 115%);
+}
+
+body {
+  background: var(--bg-dark);
+}
+/* Living aurora mesh (GPU transform drift, no repaint storms) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -22%;
+  z-index: -1;
+  background:
+    radial-gradient(560px 420px at 18% 12%, rgba(139, 92, 255, 0.30), transparent 65%),
+    radial-gradient(640px 460px at 84% 22%, rgba(34, 211, 238, 0.20), transparent 65%),
+    radial-gradient(700px 520px at 55% 92%, rgba(244, 113, 181, 0.20), transparent 65%),
+    radial-gradient(420px 320px at 78% 68%, rgba(139, 92, 255, 0.16), transparent 65%);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-2.5%, -1.5%, 0) scale(1); }
+  to { transform: translate3d(2.5%, 2%, 0) scale(1.07); }
+}
+/* Vignette for depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(4, 2, 12, 0.5) 100%);
+  pointer-events: none;
+}
+
+/* Brand + pill in aurora tones */
+.brand-row h1 {
+  background: linear-gradient(92deg, #ffffff 20%, #cdb4ff 55%, #8be9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.live-pill {
+  color: #8be9ff;
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(34, 211, 238, 0.10);
+}
+.live-dot {
+  background: #22d3ee;
+}
+.search-container input {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.search-container input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 92, 255, 0.28), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Tiles with real depth: layered glass, top gloss, deep shadow */
+.station-card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025) 55%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 26px rgba(0, 0, 0, 0.42);
+}
+.station-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent 42%);
+  pointer-events: none;
+}
+.station-card img {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+@media (hover: hover) {
+  .station-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 36px rgba(0, 0, 0, 0.5);
+  }
+}
+.station-card.active {
+  background: linear-gradient(160deg, rgba(139, 92, 255, 0.28), rgba(34, 211, 238, 0.12));
+  border-color: rgba(139, 92, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 34px rgba(88, 40, 180, 0.35);
+}
+.station-card.active .name {
+  color: #e9e2ff;
+}
+.station-card .fav-btn {
+  background: rgba(10, 6, 24, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.4);
+  color: #ffd9ec;
+}
+
+/* Accent followers */
+.province-chip.active,
+.fav-toggle-btn.active,
+.preset-btn.active,
+.filter-select.active {
+  background: rgba(139, 92, 255, 0.16);
+  border-color: var(--accent);
+  color: #cdb4ff;
+}
+.tab-btn.active {
+  color: #b79aff;
+}
+.nav-btn:hover {
+  color: #cdb4ff;
+}
+
+/* Player stage: frosted glass + artwork reflection + light ring */
+.now-playing-container {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 34px 70px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+#main-logo {
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  -webkit-box-reflect: below 10px linear-gradient(transparent 68%, rgba(255, 255, 255, 0.16));
+}
+.artwork-card::before {
+  background: radial-gradient(circle at 50% 42%, rgba(139, 92, 255, 0.42), rgba(244, 113, 181, 0.20) 52%, transparent 72%);
+}
+.artwork-card.playing::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: 0;
+  border-radius: 30px;
+  background: conic-gradient(from 0deg, #8b5cff, #f471b5, #22d3ee, #8b5cff);
+  filter: blur(16px);
+  opacity: 0.5;
+  animation: ring-spin 12s linear infinite;
+}
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+.play-trigger {
+  box-shadow: 0 16px 38px rgba(180, 60, 200, 0.45), 0 4px 14px rgba(34, 211, 238, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.mini-player {
+  background: rgba(16, 11, 34, 0.92);
+  box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+.mini-play {
+  box-shadow: 0 8px 20px rgba(180, 60, 200, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.np-sheet {
+  background:
+    radial-gradient(620px 420px at 50% -6%, rgba(139, 92, 255, 0.22), transparent 62%),
+    radial-gradient(circle at top, #1d1440 0%, #0c0a1a 72%);
+  background-color: #0c0a1a;
+}
+.player-hero {
+  background: transparent;
+}
+@media (min-width: 1024px) {
+  .player-hero {
+    background: transparent;
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(139, 92, 255, 0.5), rgba(34, 211, 238, 0.4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .artwork-card.playing::after {
+    animation: none;
+  }
+}
+
+/* --- 10. RETRO FUTURISTIC FM "MOKLAV RECEIVER" (2026-12-07) ---
+   1985 hi-fi receiver faceplate: brushed metal, amber LED dial,
+   illuminated needle, ON AIR lamp, LED level bars. Palette per
+   Prem's spec: #090A0F / #12141C / #FF8A32 / #FFB547 / #36D9FF. */
+
+:root {
+  --bg-dark: #090A0F;
+  --sidebar-bg: #12141C;
+  --accent: #FF8A32;
+  --accent-2: #36D9FF;
+  --grad: linear-gradient(135deg, #FF8A32 0%, #FFB547 100%);
+  --text-dim: #89909D;
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.09);
+}
+
+/* Kill the aurora mesh; near-black with a faint warm centre glow */
+body {
+  background: radial-gradient(900px 600px at 50% -10%, rgba(255, 138, 50, 0.07), transparent 60%), var(--bg-dark);
+}
+body::before {
+  content: none;
+  animation: none;
+}
+body::after {
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Brand: machined plate look, amber LIVE pill */
+.brand-row h1 {
+  background: linear-gradient(92deg, #F4F2ED 30%, #FFB547 75%, #FF8A32 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: 0.01em;
+}
+.live-pill {
+  color: #FFB547;
+  border-color: rgba(255, 181, 71, 0.5);
+  background: rgba(255, 138, 50, 0.10);
+}
+.live-dot {
+  background: #FF8A32;
+}
+.search-container input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 138, 50, 0.20);
+}
+
+/* Tiles become equipment panels */
+.station-card {
+  background: linear-gradient(170deg, #171A24, #10121A);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+.station-card::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 42%);
+}
+.station-card.active {
+  background: linear-gradient(160deg, rgba(255, 138, 50, 0.20), rgba(255, 181, 71, 0.06));
+  border-color: rgba(255, 181, 71, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 30px rgba(255, 138, 50, 0.16);
+}
+.station-card.active .name {
+  color: #FFE1B8;
+}
+.station-card .fav-btn {
+  background: rgba(9, 10, 15, 0.6);
+  color: #FFD9A8;
+}
+.province-chip.active,
+.fav-toggle-btn.active,
+.preset-btn.active,
+.filter-select.active {
+  background: rgba(255, 138, 50, 0.14);
+  border-color: var(--accent);
+  color: #FFB547;
+}
+.tab-btn.active {
+  color: var(--accent);
+}
+.nav-btn:hover {
+  color: #FFB547;
+}
+
+/* ===== THE RECEIVER FACEPLATE ===== */
+.now-playing-container {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 4px),
+    linear-gradient(175deg, #1B1E29 0%, #12141C 55%, #0D0F16 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -14px 28px rgba(0, 0, 0, 0.45), 0 30px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 1.3rem 1.3rem 1.5rem;
+}
+.rx-face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.rx-brand {
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  font-size: 0.92rem;
+  color: #F4F2ED;
+}
+.rx-brand span {
+  color: #FFB547;
+}
+.rx-onair {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #6B7280;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.rx-onair-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3A3F4C;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.now-playing-container:has(.artwork-card.playing) .rx-onair {
+  color: #FF6B4A;
+  border-color: rgba(255, 90, 60, 0.55);
+  box-shadow: 0 0 14px rgba(255, 70, 40, 0.25), inset 0 0 8px rgba(255, 70, 40, 0.12);
+}
+.now-playing-container:has(.artwork-card.playing) .rx-onair-dot {
+  background: #FF4A2D;
+  box-shadow: 0 0 10px rgba(255, 74, 45, 0.9);
+}
+
+/* Frequency dial: black glass window, amber LED numerals */
+.rx-dial {
+  background: linear-gradient(180deg, #05060A, #0A0C12);
+  border: 1px solid rgba(255, 181, 71, 0.22);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.9), inset 0 -1px 0 rgba(255, 181, 71, 0.10);
+  padding: 0.85rem 1rem 0.7rem;
+  margin-bottom: 1.2rem;
+}
+.rx-freq {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+}
+#freqDisplay {
+  font-size: 2.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #FFB547;
+  text-shadow: 0 0 18px rgba(255, 165, 50, 0.45), 0 0 3px rgba(255, 181, 71, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+.rx-mhz {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #89909D;
+}
+.rx-scale {
+  position: relative;
+  height: 30px;
+  margin-top: 10px;
+  border-top: 2px solid rgba(255, 181, 71, 0.35);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 181, 71, 0.28) 0 1px, transparent 1px 5%),
+    linear-gradient(180deg, rgba(255, 181, 71, 0.05), transparent);
+}
+.rx-needle {
+  position: absolute;
+  top: -5px;
+  bottom: -2px;
+  width: 2px;
+  margin-left: -1px;
+  background: #36D9FF;
+  box-shadow: 0 0 9px rgba(54, 217, 255, 0.85);
+  transition: left 0.9s cubic-bezier(0.22, 0.9, 0.26, 1);
+  opacity: 0.25;
+}
+.rx-tick {
+  position: absolute;
+  top: 7px;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  color: rgba(255, 209, 140, 0.75);
+  font-variant-numeric: tabular-nums;
+}
+/* LED level bars */
+.led-viz {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  margin-top: 8px;
+}
+.led-viz span {
+  width: 100%;
+  max-width: 14px;
+  flex: 1;
+  height: 3px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #FFD9A0, #FF8A32);
+  box-shadow: 0 0 6px rgba(255, 150, 50, 0.35);
+  opacity: 0.9;
+  transition: height 0.09s linear;
+  animation: none;
+}
+
+/* Artwork as the receiver's display window */
+.artwork-card::before {
+  background: radial-gradient(circle at 50% 42%, rgba(255, 138, 50, 0.30), transparent 70%);
+}
+.artwork-card.playing::after {
+  content: none;
+  animation: none;
+}
+#main-logo {
+  border-radius: 14px;
+  -webkit-box-reflect: none;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+.station-info h2 {
+  letter-spacing: 0.01em;
+}
+
+/* Hardware controls */
+.play-trigger {
+  background: radial-gradient(circle at 32% 28%, #FFC478, #FF8A32 58%, #E56E1B);
+  color: #1A1206;
+  box-shadow: 0 14px 32px rgba(255, 138, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 8px rgba(120, 50, 0, 0.45);
+}
+.mini-play {
+  background: radial-gradient(circle at 32% 28%, #FFC478, #FF8A32 58%, #E56E1B);
+  color: #1A1206;
+  box-shadow: 0 8px 20px rgba(255, 138, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.mute-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1rem;
+  padding: 8px;
+  cursor: pointer;
+  flex: none;
+}
+.mute-btn.muted {
+  color: #FF6B4A;
+}
+.eq-slider input,
+.volume-box input {
+  accent-color: #FF8A32;
+}
+.mini-player {
+  background: rgba(13, 14, 20, 0.97);
+}
+.np-sheet {
+  background:
+    radial-gradient(620px 420px at 50% -6%, rgba(255, 138, 50, 0.10), transparent 62%),
+    linear-gradient(180deg, #12141C, #090A0F 72%);
+  background-color: #090A0F;
+}
+.player-hero {
+  background: transparent;
+}
+
+/* Sheet/mobile: dial stays the centrepiece, slightly smaller numerals */
+.np-sheet #freqDisplay {
+  font-size: 2.3rem;
+}
+.np-sheet .now-playing-container {
+  padding: 1.05rem 1.05rem 1.25rem;
+}
+@media (max-width: 1023px) {
+  .rx-brand {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-needle {
+    transition: none;
+  }
+  .led-viz span {
+    transition: none;
+  }
+}
+
+/* v4 fit pass: keep the whole receiver on one desktop screen */
+@media (min-width: 1024px) {
+  .player-hero {
+    overflow-y: auto;
+  }
+  .now-playing-container {
+    padding: 1rem 1.2rem 1.1rem;
+  }
+  #main-logo {
+    width: 178px;
+    margin-bottom: 0.9rem;
+  }
+  #freqDisplay {
+    font-size: 2.15rem;
+  }
+  .rx-dial {
+    padding: 0.6rem 0.9rem 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+  .led-viz {
+    height: 20px;
+    margin-top: 6px;
+  }
+  .station-info h2 {
+    font-size: 1.45rem;
+  }
+  .station-info p {
+    margin-bottom: 0.8rem;
+  }
+  .eq-container {
+    padding: 10px 12px;
+    margin-bottom: 0.9rem;
+  }
+  .eq-presets {
+    margin-bottom: 0.9rem;
+  }
+  .audio-diag {
+    margin-top: 0.3rem;
+  }
+  .main-controls {
+    margin-bottom: 0.9rem;
+  }
+  .play-trigger {
+    width: 62px;
+    height: 62px;
+  }
+  .player-tools {
+    margin-top: 0.9rem;
   }
 }

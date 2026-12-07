@@ -27,9 +27,9 @@
   <link rel="icon" href="/icons/favicon-32x32.png" type="image/png" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#090A0F" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   
   <link rel="stylesheet" href="style.css" />
@@ -40,7 +40,7 @@
     
     <aside class="sidebar">
       <header class="sidebar-header">
-        <h1><span class="flag">🇳🇵</span> रेडियो संग्रह</h1>
+        <div class="brand-row"><h1><span class="flag">🇳🇵</span> रेडियो संग्रह</h1><span class="live-pill"><span class="live-dot"></span>305 LIVE</span></div>
         <div class="search-container">
           <i class="fas fa-search"></i>
           <input type="text" id="search" placeholder="Search stations, places or frequency..." autocomplete="off" />
@@ -90,11 +90,21 @@
 
     <main class="player-hero">
       <div class="now-playing-container">
+      <div class="rx-face">
+        <div class="rx-brand">MOKLAV <span>RADIO</span></div>
+        <div class="rx-onair"><span class="rx-onair-dot"></span>ON AIR</div>
+      </div>
+      <div class="rx-dial">
+        <div class="rx-freq"><span id="freqDisplay">---.-</span><span class="rx-mhz">MHz &middot; FM</span></div>
+        <div class="rx-scale">
+          <div class="rx-needle" id="tunerNeedle"></div>
+          <span class="rx-tick" style="left:2.4%">88</span><span class="rx-tick" style="left:22.0%">92</span><span class="rx-tick" style="left:41.5%">96</span><span class="rx-tick" style="left:61.0%">100</span><span class="rx-tick" style="left:80.5%">104</span><span class="rx-tick" style="left:100.0%">108</span>
+        </div>
+        <div class="wave-animation led-viz" id="visualizer"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+
         <div class="artwork-card">
           <img id="main-logo" src="./logo/default.jpg" alt="Station Logo">
-          <div class="wave-animation" id="visualizer">
-              <span></span><span></span><span></span><span></span><span></span>
-          </div>
         </div>
         
         <div class="station-info">
@@ -162,7 +172,7 @@
         </div>
 
         <div class="volume-box">
-          <i class="fas fa-volume-low"></i>
+          <button id="muteBtn" class="mute-btn" type="button" aria-label="Mute or unmute"><i class="fas fa-volume-high"></i></button>
           <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8">
           <i class="fas fa-volume-high"></i>
         </div>
