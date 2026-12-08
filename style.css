@@ -1951,3 +1951,93 @@ body::after {
     margin-top: 0.9rem;
   }
 }
+
+/* ============================================================
+   11. STATION LIST — PRO ROWS (Prem's pick, 2026-12-08)
+   Rich rows: logo left, name, amber frequency badge + location,
+   equalizer bars on the active row, heart at the right edge.
+   ============================================================ */
+.stations-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+@media (min-width: 1100px) {
+  .stations-container { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1700px) {
+  .stations-container { grid-template-columns: 1fr 1fr 1fr; }
+}
+.station-card {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.06);
+  box-shadow: none;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.station-card:hover {
+  transform: none;
+  background: rgba(255,255,255,.075);
+  border-color: rgba(255,181,71,.35);
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+.station-card img {
+  width: 54px; height: 54px;
+  aspect-ratio: auto;
+  border-radius: 11px;
+  margin: 0;
+  object-fit: cover;
+  box-shadow: 0 6px 14px rgba(0,0,0,.45);
+  background: rgba(255,255,255,.06);
+}
+.station-card-info { gap: 3px; min-width: 0; flex: 1; align-items: flex-start; }
+.station-card .name {
+  font-size: 15px; font-weight: 700; line-height: 1.25;
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.station-card .location {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11.5px; color: #89909D; margin-top: 0;
+  white-space: nowrap; overflow: hidden;
+}
+.freq-badge {
+  flex: none;
+  background: rgba(255,138,50,.16); color: #FFB547;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .03em;
+  padding: 2px 7px; border-radius: 99px;
+}
+.loc-text { overflow: hidden; text-overflow: ellipsis; }
+.station-card .fav-btn {
+  position: static; flex: none;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: transparent; border: none;
+  font-size: 17px; padding: 4px;
+}
+/* equalizer bars — visible only on the active (selected) row */
+.eq-bars { display: none; flex: none; align-items: flex-end; gap: 2.5px; height: 16px; margin-right: 2px; }
+.eq-bars i { width: 3.5px; background: #FFB547; border-radius: 2px; display: block; height: 8px; }
+.station-card.active .eq-bars { display: flex; }
+.station-card.active .eq-bars i { animation: eqBounce 0.9s ease-in-out infinite alternate; }
+.station-card.active .eq-bars i:nth-child(1) { height: 9px; animation-delay: 0s; }
+.station-card.active .eq-bars i:nth-child(2) { height: 15px; animation-delay: .18s; }
+.station-card.active .eq-bars i:nth-child(3) { height: 6px; animation-delay: .36s; }
+.station-card.active .eq-bars i:nth-child(4) { height: 12px; animation-delay: .1s; }
+@keyframes eqBounce { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+.eq-bars i { transform-origin: bottom; }
+.station-card.active {
+  background: linear-gradient(90deg, rgba(255,138,50,.17), rgba(255,138,50,.04));
+  border-color: rgba(255,181,71,.55);
+  box-shadow: inset 3px 0 0 #FF8A32;
+  outline: none;
+}
+/* recent rail: compact rows of fixed width */
+.recent-container .station-card { flex: 0 0 290px; }
+@media (max-width: 600px) {
+  .recent-container .station-card { flex-basis: 262px; }
+  .station-card img { width: 50px; height: 50px; }
+}

@@ -390,12 +390,15 @@ function buildStationCard(station, extraClass) {
   if (currentStation && currentStation.id === station.id) div.classList.add("active");
 
   const isFav = favorites.has(station.id);
+  const freqBadge = station.frequency ? `<span class="freq-badge">${escapeHtml(String(station.frequency))} FM</span>` : "";
+  const locText = station.address || (station.province && PROVINCE_NAMES[station.province]) || "Nepal";
   div.innerHTML = `
     <img src="./logo/${station.id}.jpg" onerror="this.src='./logo/default.jpg'" alt="" loading="lazy" decoding="async">
     <div class="station-card-info">
       <span class="name">${escapeHtml(station.name)}</span>
-      <span class="location">${escapeHtml(formatStationMeta(station))}</span>
+      <span class="location">${freqBadge}<span class="loc-text">${escapeHtml(locText)}</span></span>
     </div>
+    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   `;
 
   const favBtn = document.createElement("button");
