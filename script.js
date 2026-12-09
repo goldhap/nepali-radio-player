@@ -14,6 +14,7 @@ let stationCountEl;
 let miniPlayer, miniLogo, miniName, miniMeta, miniPlayIcon;
 let radios = [];
 let currentStation = null;
+let playbackState = "idle";
 
 // --- FEATURE STATE ---
 const PROVINCE_NAMES = {
@@ -300,12 +301,17 @@ function applyPreset(name) {
   if (!preset) return;
   setEQ(preset.bass, preset.mid, preset.treble);
   document.querySelectorAll(".preset-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.preset === name);
+    const active = btn.dataset.preset === name;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
 }
 
 function clearPresetHighlight() {
-  document.querySelectorAll(".preset-btn").forEach(btn => btn.classList.remove("active"));
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.classList.remove("active");
+    btn.setAttribute("aria-pressed", "false");
+  });
 }
 
 /**
@@ -366,8 +372,11 @@ function syncNpFavBtn() {
 function setListView(view) {
   listView = view;
   showFavoritesOnly = view === "favorites";
-  document.querySelectorAll(".tab-btn").forEach(b =>
-    b.classList.toggle("active", b.dataset.view === view));
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    const active = b.dataset.view === view;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
   if (favoritesToggle) {
     favoritesToggle.classList.toggle("active", showFavoritesOnly);
     favoritesToggle.setAttribute("aria-pressed", showFavoritesOnly ? "true" : "false");
@@ -392,14 +401,20 @@ function buildStationCard(station, extraClass) {
   const isFav = favorites.has(station.id);
   const freqBadge = station.frequency ? `<span class="freq-badge">${escapeHtml(String(station.frequency))} FM</span>` : "";
   const locText = station.address || (station.province && PROVINCE_NAMES[station.province]) || "Nepal";
-  div.innerHTML = `
+  const selectBtn = document.createElement("button");
+  selectBtn.type = "button";
+  selectBtn.className = "station-select";
+  selectBtn.setAttribute("aria-label", `Play ${station.name}`);
+  selectBtn.innerHTML = `
     <img src="./logo/${station.id}.jpg" onerror="this.src='./logo/default.jpg'" alt="" loading="lazy" decoding="async">
-    <div class="station-card-info">
+    <span class="station-card-info">
       <span class="name">${escapeHtml(station.name)}</span>
       <span class="location">${freqBadge}<span class="loc-text">${escapeHtml(locText)}</span></span>
-    </div>
+    </span>
     <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   `;
+  selectBtn.addEventListener("click", () => playStation(station));
+  div.appendChild(selectBtn);
 
   const favBtn = document.createElement("button");
   favBtn.type = "button";
@@ -412,7 +427,6 @@ function buildStationCard(station, extraClass) {
   favBtn.addEventListener("click", (e) => toggleFavorite(station, e));
   div.appendChild(favBtn);
 
-  div.onclick = () => playStation(station);
   return div;
 }
 
@@ -595,7 +609,9 @@ function syncMiniPlayer() {
 function syncProvinceChips() {
   if (!provinceFilter) return;
   document.querySelectorAll(".province-chip").forEach(chip => {
-    chip.classList.toggle("active", chip.dataset.value === provinceFilter.value);
+    const active = chip.dataset.value === provinceFilter.value;
+    chip.classList.toggle("active", active);
+    chip.setAttribute("aria-pressed", String(active));
   });
 }
 
@@ -620,6 +636,7 @@ function playStation(station) {
   mainLogo.onerror = () => { mainLogo.src = `./logo/default.jpg`; };
   nowPlayingName.textContent = station.name;
   nowPlayingLocation.textContent = "Connecting...";
+  updatePlaybackStatus("tuning");
 
   const artwork = document.querySelector('.artwork-card');
   artwork.classList.add('loading');
@@ -638,6 +655,8 @@ function playStation(station) {
   updateAudioDiag();
 
   player.play().then(() => {
+    // A previous stream can resolve after another station was selected.
+    if (!currentStation || currentStation.id !== station.id || player.paused) return;
     nowPlayingLocation.textContent = "Live • " + formatStationMeta(station);
     artwork.classList.remove('loading');
     artwork.classList.add('playing');
@@ -699,6 +718,7 @@ function handleStreamFailure(station) {
   lastFailedAt = now;
 
   consecutiveFailures++;
+  updatePlaybackStatus("offline");
 
   const artwork = document.querySelector('.artwork-card');
   if (artwork) artwork.classList.remove('loading');
@@ -808,6 +828,26 @@ async function shareStation() {
 /**
  * UI & Media Controls
  */
+function updatePlaybackStatus(state) {
+  playbackState = state;
+  document.body.classList.toggle("audio-playing", state === "onair");
+  const labels = { idle: "Idle", tuning: "Tuning", onair: "On air", paused: "Paused", offline: "Offline" };
+  const status = document.getElementById("rxStatus");
+  if (status) {
+    status.textContent = labels[state] || labels.idle;
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    status.setAttribute("aria-atomic", "true");
+  }
+  const lamp = document.querySelector(".rx-onair");
+  if (lamp) lamp.dataset.state = state;
+  const artwork = document.querySelector(".artwork-card");
+  if (artwork) {
+    artwork.classList.toggle("playing", state === "onair");
+    artwork.classList.toggle("loading", state === "tuning");
+  }
+}
+
 function updateButtonStates() {
   const icon = document.getElementById("playIcon");
   const artwork = document.querySelector('.artwork-card');
@@ -819,8 +859,12 @@ function updateButtonStates() {
   } else {
     icon.className = "fas fa-pause";
     if (miniPlayIcon) miniPlayIcon.className = "fas fa-pause";
-    artwork.classList.add('playing');
+    artwork.classList.toggle('playing', playbackState === "onair");
   }
+  const label = player.paused ? "Play radio" : "Pause radio";
+  if (playPauseBtn) playPauseBtn.setAttribute("aria-label", label);
+  const miniPlay = document.getElementById("miniPlay");
+  if (miniPlay) miniPlay.setAttribute("aria-label", label);
 }
 
 function updateMediaSession(station) {
@@ -854,6 +898,7 @@ function preselectLastStation() {
   nowPlayingName.textContent = station.name;
   const meta = formatStationMeta(station);
   nowPlayingLocation.textContent = (meta && meta !== "Nepal" ? meta + " • " : "") + "Ready to play";
+  updatePlaybackStatus("idle");
   updateMediaSession(station);
   syncMiniPlayer();
   syncNpFavBtn();
@@ -879,6 +924,7 @@ function preselectFromUrl() {
   nowPlayingName.textContent = station.name;
   const meta = formatStationMeta(station);
   nowPlayingLocation.textContent = (meta && meta !== "Nepal" ? meta + " • " : "") + "Ready to play";
+  updatePlaybackStatus("idle");
   updateMediaSession(station);
   syncMiniPlayer();
   syncNpFavBtn();
@@ -934,6 +980,8 @@ document.addEventListener("DOMContentLoaded", () => {
   sleepTimerStatus = document.getElementById("sleepTimerStatus");
 
   const volumeSlider = document.getElementById("volumeSlider");
+  updatePlaybackStatus("idle");
+  updateButtonStates();
 
   // Load Station Data
   fetch("./radios.json")
@@ -995,12 +1043,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   syncProvinceChips();
 
-  // EQ collapse toggle (mobile only; CSS keeps EQ always visible on desktop)
+  // Sound controls collapse consistently on mobile and desktop.
   const eqToggle = document.getElementById("eqToggle");
   if (eqToggle) {
     eqToggle.addEventListener("click", () => {
       const open = eqToggle.getAttribute("aria-expanded") !== "true";
       eqToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      eqToggle.setAttribute("aria-label", open ? "Hide equalizer controls" : "Show equalizer controls");
       document.querySelectorAll(".eq-container, .eq-presets").forEach(el => {
         el.classList.toggle("open", open);
       });
@@ -1034,6 +1083,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Equalizer Presets
   document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => { ensureAudioRunning(); applyPreset(btn.dataset.preset); });
   });
 
@@ -1081,21 +1131,43 @@ document.addEventListener("DOMContentLoaded", () => {
   const npSheetBody = document.getElementById("npSheetBody");
   const heroMain = document.querySelector(".player-hero");
   const npContainer = document.querySelector(".now-playing-container");
+  const npClose = document.getElementById("npClose");
+  const miniExpand = document.getElementById("miniExpand");
   const mobileMq = window.matchMedia
     ? window.matchMedia("(max-width: 1023px)")
     : { matches: false };
+  let sheetOpener = null;
+  let inertBeforeSheet = [];
 
-  function closeSheet() {
+  function closeSheet(restoreFocus = true) {
     if (!npSheet || npSheet.hidden) return;
     npSheet.classList.remove("open");
     npSheet.hidden = true;
+    npSheet.removeAttribute("aria-modal");
+    if (miniExpand) miniExpand.setAttribute("aria-expanded", "false");
     document.body.classList.remove("sheet-open");
+    inertBeforeSheet.forEach(([el, wasInert]) => { el.inert = wasInert; });
+    inertBeforeSheet = [];
+    if (restoreFocus && mobileMq.matches && sheetOpener && sheetOpener.isConnected) {
+      sheetOpener.focus({ preventScroll: true });
+    }
   }
-  function openSheet() {
+  function openSheet(opener) {
     if (!npSheet || !mobileMq.matches || !currentStation) return;
+    if (!npSheet.hidden) return;
+    sheetOpener = opener || document.activeElement;
+    const background = [document.querySelector(".site-header"), document.querySelector(".app-layout"), document.getElementById("tabBar"), miniPlayer];
+    inertBeforeSheet = background.filter(Boolean).map(el => [el, el.inert]);
+    inertBeforeSheet.forEach(([el]) => { el.inert = true; });
     npSheet.hidden = false;
+    npSheet.setAttribute("aria-modal", "true");
+    if (miniExpand) miniExpand.setAttribute("aria-expanded", "true");
     document.body.classList.add("sheet-open");
-    requestAnimationFrame(() => npSheet.classList.add("open"));
+    requestAnimationFrame(() => {
+      if (npSheet.hidden) return;
+      npSheet.classList.add("open");
+      if (npClose) npClose.focus({ preventScroll: true });
+    });
     updateAudioDiag();
   }
   function placePlayerContainer() {
@@ -1103,37 +1175,77 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mobileMq.matches) {
       if (npSheetBody) npSheetBody.appendChild(npContainer);
     } else {
-      closeSheet();
+      const wasOpen = npSheet && !npSheet.hidden;
+      closeSheet(false);
       if (heroMain) heroMain.appendChild(npContainer);
+      if (wasOpen && playPauseBtn) playPauseBtn.focus({ preventScroll: true });
     }
   }
   placePlayerContainer();
   if (mobileMq.addEventListener) mobileMq.addEventListener("change", placePlayerContainer);
   else if (mobileMq.addListener) mobileMq.addListener(placePlayerContainer);
 
-  if (miniPlayer) {
+  if (miniExpand) {
+    miniExpand.addEventListener("click", () => openSheet(miniExpand));
+  } else if (miniPlayer) {
     // Tapping the mini-player body (not its buttons) opens the sheet.
     miniPlayer.addEventListener("click", e => {
       if (e.target.closest("button")) return;
       openSheet();
     });
   }
-  const npClose = document.getElementById("npClose");
-  if (npClose) npClose.addEventListener("click", closeSheet);
+  if (npClose) npClose.addEventListener("click", () => closeSheet());
+  if (npSheet) npSheet.addEventListener("keydown", e => {
+    if (e.key !== "Tab" || npSheet.hidden) return;
+    const focusable = Array.from(npSheet.querySelectorAll(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], summary, [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first) { e.preventDefault(); return; }
+    if (e.shiftKey && (document.activeElement === first || !npSheet.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
 
   // Volume
   volumeSlider.addEventListener("input", e => {
     setVolume(Number(e.target.value));
   });
 
-  player.addEventListener("play", updateButtonStates);
-  player.addEventListener("pause", updateButtonStates);
+  player.addEventListener("play", () => {
+    updatePlaybackStatus("tuning");
+    updateButtonStates();
+  });
+  player.addEventListener("pause", () => {
+    updateButtonStates();
+    if (player.paused && playbackState !== "offline") {
+      updatePlaybackStatus(currentStation ? "paused" : "idle");
+      if (currentStation) nowPlayingLocation.textContent = "Paused • " + formatStationMeta(currentStation);
+      syncMiniPlayer();
+    }
+  });
+  player.addEventListener("waiting", () => {
+    if (!player.paused) {
+      updatePlaybackStatus("tuning");
+      nowPlayingLocation.textContent = "Connecting...";
+      syncMiniPlayer();
+    }
+  });
 
   // A stream that actually starts playing clears the failure budget,
   // re-asserts the graph volume (iOS can reset context state when a
   // stream (re)starts) and refreshes the engine status line once audio
   // is really flowing, so its signal check measures a live stream.
   player.addEventListener("playing", () => {
+    updatePlaybackStatus("onair");
+    updateButtonStates();
+    if (currentStation) nowPlayingLocation.textContent = "Live • " + formatStationMeta(currentStation);
+    syncMiniPlayer();
     consecutiveFailures = 0;
     lastFailedKey = "";
     if (gainNode) gainNode.gain.value = currentVolume;
@@ -1155,6 +1267,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const target = e.target;
     const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "select" || tag === "textarea" || (target && target.isContentEditable)) return;
+    // Native controls must keep their own Space/arrow behavior. In particular,
+    // Space on a station button should activate that station exactly once.
+    if (target && target.closest && target.closest('button, a, summary, [role="button"], [role="slider"]')) return;
 
     if (e.code === "Space" || e.key === " ") {
       e.preventDefault();
@@ -1204,9 +1319,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const viz = document.getElementById('visualizer');
   const bars = viz ? Array.from(viz.children) : [];
   const data = new Uint8Array(128);
+  const reducedMotion = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false };
   let raf = null;
+  function resetBars() {
+    bars.forEach(b => { b.style.height = '3px'; });
+  }
   function frame(t) {
-    const playing = player && !player.paused;
+    if (reducedMotion.matches) { resetBars(); raf = null; return; }
+    const playing = player && !player.paused && playbackState === 'onair';
     let real = false;
     if (analyserNode && !webAudioFailed) {
       try {
@@ -1230,8 +1352,19 @@ document.addEventListener('DOMContentLoaded', () => {
     else raf = null;
   }
   setInterval(() => {
-    if (!raf && player && !player.paused) raf = requestAnimationFrame(frame);
+    if (!reducedMotion.matches && !raf && player && !player.paused && playbackState === 'onair') {
+      raf = requestAnimationFrame(frame);
+    }
   }, 600);
+  const syncMotionPreference = () => {
+    if (reducedMotion.matches) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+      resetBars();
+    }
+  };
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncMotionPreference);
+  else if (reducedMotion.addListener) reducedMotion.addListener(syncMotionPreference);
 
   const muteBtn = document.getElementById('muteBtn');
   let savedVol = null;

@@ -1,2043 +1,320 @@
-/* --- 1. VARIABLES & RESET --- */
+/* MOKLAV / Modern Retro Radio
+   One responsive visual system. Keep the 1023px breakpoint in sync with script.js. */
 :root {
-  --bg-dark: #0b1120;
-  --sidebar-bg: #121b30;
-  --accent: #ff2e4d;
-  --accent-2: #2f7bff;
-  --grad: linear-gradient(135deg, #ff2e4d 0%, #b04dff 55%, #2f7bff 100%);
-  --text-primary: #f8fafc;
-  --text-dim: #94a3b8;
-  --glass: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --safe-top: env(safe-area-inset-top);
-  --safe-bottom: env(safe-area-inset-bottom);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
-  min-height: 100vh;
-  /* Prevent horizontal bounce on mobile */
-  overflow-x: hidden; 
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* --- 2. MOBILE-FIRST LAYOUT (Default) --- */
-.app-layout {
-  display: flex;
-  flex-direction: column; /* Stack vertically on mobile */
-  min-height: 100vh;
-}
-
-/* SIDEBAR (On Mobile, this is the station list below the player) */
-.sidebar {
-  width: 100%;
-  background: var(--sidebar-bg);
-  display: flex;
-  flex-direction: column;
-  order: 2; /* Move below player on mobile */
-  padding-bottom: var(--safe-bottom);
-}
-
-.sidebar-header {
-  padding: 1.5rem;
-  /* Solid background: the header sticks while the list scrolls under it,
-     so a translucent fill lets cards bleed through and looks messy. */
-  background: var(--sidebar-bg);
-  border-bottom: 1px solid var(--glass-border);
-  /* Small shadow: a big soft shadow on a sticky element is repainted
-     on every scroll frame. */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.sidebar-header h1 {
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-}
-
-.search-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.search-container i {
-  position: absolute;
-  left: 12px;
-  color: var(--text-dim);
-}
-
-.search-container input {
-  width: 100%;
-  padding: 12px 12px 12px 40px;
-  border-radius: 8px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
-  color: white;
-  font-size: 1rem;
-}
-
-.stations-container {
-  padding: 1rem;
-  display: grid;
-  grid-template-columns: 1fr; /* Single column on mobile */
-  gap: 10px;
-}
-
-/* FILTERS (Province + Favorites) */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.filter-row {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.filter-select {
-  flex: 1;
-  min-width: 0;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
-  color: var(--text-primary);
-  font-size: 0.9rem;
-  font-family: inherit;
-}
-
-.filter-select option {
-  color: #0f172a;
-}
-
-.filter-select.active {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.fav-toggle-btn {
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
-  color: var(--text-primary);
-  font-size: 0.9rem;
-  font-family: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.fav-toggle-btn.active {
-  background: rgba(0, 122, 255, 0.15);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* RECENTLY PLAYED */
-.recent-section {
-  padding: 1rem 1rem 0;
-}
-
-.section-title {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 10px;
-}
-
-.recent-container {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-.error-msg {
-  color: var(--text-dim);
-  text-align: center;
-  padding: 1rem;
-  font-size: 0.9rem;
-}
-
-/* PLAYER HERO (On Mobile, this is the top section) */
-.player-hero {
-  width: 100%;
-  padding: calc(2rem + var(--safe-top)) 1.5rem 2rem;
-  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  order: 1; /* Keep player on top */
-}
-
-.now-playing-container {
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-}
-
-#main-logo {
-  width: clamp(180px, 50vw, 280px); /* Scales based on screen width */
-  aspect-ratio: 1/1;
-  border-radius: 20px;
-  margin: 0 auto 1.5rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  object-fit: cover;
-}
-
-.station-info h2 {
-  font-size: clamp(1.2rem, 5vw, 1.75rem);
-  margin-bottom: 0.25rem;
-}
-
-.station-info p {
-  color: var(--text-dim);
-  font-size: 0.9rem;
-  margin-bottom: 1.5rem;
-}
-
-/* --- 3. CONTROLS & UI ELEMENTS --- */
-.eq-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  background: var(--glass);
-  padding: 15px;
-  border-radius: 12px;
-  margin-bottom: 1.5rem;
-}
-
-.eq-slider {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 11px;
-  color: var(--text-dim);
-  gap: 8px;
-}
-
-.eq-slider input {
-  width: 100%;
-  accent-color: var(--accent);
-}
-
-.main-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.nav-btn {
-  background: none;
-  border: none;
-  color: var(--text-primary);
-  font-size: 1.5rem;
-  padding: 10px;
-  cursor: pointer;
-}
-
-.play-trigger {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: white;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  box-shadow: 0 10px 20px rgba(0, 122, 255, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.volume-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text-dim);
-}
-
-.volume-box input {
-  flex: 1;
-  accent-color: var(--text-dim);
-}
-
-/* EQ PRESETS */
-.eq-presets {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 1.5rem;
-}
-
-.preset-btn {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
-  color: var(--text-primary);
-  font-size: 0.8rem;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.preset-btn.active {
-  background: rgba(0, 122, 255, 0.15);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* PLAYER TOOLS (Shuffle / Share / Sleep Timer) */
-.player-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 1.5rem;
-}
-
-.tool-btn {
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.tool-btn:active {
-  transform: scale(0.97);
-}
-
-.sleep-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-dim);
-  font-size: 0.85rem;
-}
-
-.sleep-box .filter-select {
-  flex: none;
-  padding: 8px 10px;
-  font-size: 0.85rem;
-}
-
-.sleep-status {
-  min-width: 44px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-dim);
-  font-size: 0.85rem;
-}
-
-.sleep-status.active {
-  color: var(--accent);
-}
-
-/* TOUCH POLISH: remove the double-tap zoom delay on interactive elements */
-button, select, .station-card, .province-chip {
-  touch-action: manipulation;
-}
-
-/* STATION CARDS */
-.station-card {
-  display: flex;
-  align-items: center;
-  padding: 12px;
-  background: var(--glass);
-  border: 1px solid transparent;
-  border-radius: 12px;
-  cursor: pointer;
-  /* Only the cheap properties transition; "all" made every class or
-     state change on any of ~590 cards a candidate for animation work. */
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
-  /* NOTE: content-visibility: auto was removed — with the chunked
-     renderer the DOM is already bounded, and the property made a
-     previously-played card stick in place while the rest of the
-     list scrolled past it (rendering-containment artifact). */
-}
-
-/* Invisible marker the chunked renderer watches to load more cards */
-.list-sentinel {
-  height: 1px;
-}
-
-/* Link under the station list to the static all-stations page */
-.stations-link {
-  color: var(--accent);
-  text-decoration: none;
-}
-.stations-link:hover {
-  text-decoration: underline;
-}
-
-.station-card:active {
-  transform: scale(0.98);
-}
-
-.station-card.active {
-  background: rgba(0, 122, 255, 0.15);
-  border-color: var(--accent);
-}
-
-.station-card img {
-  width: 50px;
-  height: 50px;
-  border-radius: 8px;
-  margin-right: 15px;
-  object-fit: cover;
-  flex: none;
-}
-
-.station-card-info {
-  flex: 1;
-  min-width: 0;
-}
-
-/* FAVORITE HEART ON STATION CARDS */
-.fav-btn {
-  flex: none;
-  background: none;
-  border: none;
-  color: var(--text-dim);
-  font-size: 1.1rem;
-  padding: 10px;
-  margin-left: 6px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.fav-btn.favorited {
-  color: var(--accent);
-}
-
-.name {
-  display: block;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.location {
-  font-size: 0.8rem;
-  color: var(--text-dim);
-}
-
-/* --- 4. TABLET & DESKTOP OVERRIDES --- */
-
-/* Tablets (iPad) */
-@media (min-width: 768px) {
-  .stations-container {
-    grid-template-columns: repeat(2, 1fr); /* Two columns of stations */
-  }
-}
-
-/* Desktop */
-@media (min-width: 1024px) {
-  .app-layout {
-    flex-direction: row; /* Horizontal layout */
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .sidebar {
-    width: 400px;
-    height: 100vh;
-    order: 1;
-    border-right: 1px solid var(--glass-border);
-    /* The sidebar is the ONE scroll container on desktop: the header
-       sticks (position: sticky, see base rule) while Recently Played
-       and the station list scroll together underneath it. Previously
-       only .stations-container scrolled, so the recent section sat
-       outside the scroller and played stations stayed pinned on
-       screen — the "played station sticks while scrolling" bug. */
-    overflow-y: auto;
-  }
-
-  /* Natural heights inside the scrolling sidebar (no flex shrinking) */
-  .sidebar-header,
-  .recent-section,
-  .stations-container {
-    flex: none;
-  }
-
-  .stations-container {
-    grid-template-columns: 1fr; /* Back to single column in the sidebar */
-    overflow-y: visible; /* No nested scroller — the sidebar scrolls */
-  }
-
-  .player-hero {
-    flex: 1;
-    height: 100vh;
-    order: 2;
-    padding: 2rem;
-    justify-content: center;
-  }
-
-  .now-playing-container {
-    max-width: 450px;
-  }
-
-  #main-logo {
-    width: 320px;
-  }
-
-  /* Mini-player, province chips and the EQ toggle are mobile-only */
-  .mini-player {
-    display: none !important;
-  }
-}
-/* Result count under the filters (added with the province-filter fix) */
-.station-count {
-  margin-top: 0.6rem;
-  font-size: 0.8rem;
-  color: var(--text-dim);
-  min-height: 1em;
-}
-
-/* --- 5. MOBILE EXPERIENCE PACK --- */
-
-/* Province chips + EQ toggle: hidden by default, shown below desktop */
-.province-chips {
-  display: none;
-}
-
-.eq-toggle {
-  display: none;
-}
-
-/* STICKY MINI-PLAYER (bar itself is styled for all widths but the
-   desktop media query above force-hides it at >=1024px) */
-.mini-player {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px calc(10px + var(--safe-bottom));
-  /* Nearly opaque solid fill. A backdrop-filter blur here forced the
-     phone to re-blur everything scrolling under this fixed bar on
-     every frame — a major scroll-jank source — for almost no visual
-     difference over this dark a background. */
-  background: rgba(15, 23, 42, 0.97);
-  border-top: 1px solid var(--glass-border);
-}
-
-.mini-player[hidden] {
-  display: none;
-}
-
-.mini-player img {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  object-fit: cover;
-  flex: none;
-}
-
-.mini-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.mini-name {
-  font-weight: 600;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mini-meta {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mini-btn {
-  background: none;
-  border: none;
-  color: var(--text-primary);
-  font-size: 1.1rem;
-  padding: 10px;
-  cursor: pointer;
-  flex: none;
-}
-
-.mini-play {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: white;
-  border: none;
-  font-size: 1.1rem;
-  cursor: pointer;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 1023px) {
-  /* Keep the last cards / proxy note clear of the fixed mini-player */
-  body.has-mini-player .sidebar {
-    padding-bottom: calc(88px + var(--safe-bottom));
-  }
-
-  /* PROVINCE CHIPS */
-  .province-chips {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-top: 12px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .province-chips::-webkit-scrollbar {
-    display: none;
-  }
-
-  .province-chip {
-    flex: none;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--glass-border);
-    background: var(--glass);
-    color: var(--text-primary);
-    font-size: 0.82rem;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .province-chip.active {
-    background: rgba(0, 122, 255, 0.15);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* SLIM STICKY HEADER: the solid header was eating ~half the phone
-     screen, so tighten every row inside it (mobile/tablet only) */
-  .sidebar-header {
-    padding: 0.7rem 1rem 0.55rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  }
-
-  .sidebar-header h1 {
-    font-size: 1.02rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .search-container input {
-    padding: 9px 12px 9px 38px;
-    font-size: 0.95rem;
-  }
-
-  .filter-row {
-    margin-top: 8px;
-    gap: 8px;
-  }
-
-  .filter-select,
-  .fav-toggle-btn {
-    padding: 8px 10px;
-    font-size: 0.85rem;
-  }
-
-  .station-count {
-    margin-top: 0.35rem;
-    font-size: 0.75rem;
-  }
-
-  .province-chips {
-    padding-top: 8px;
-  }
-
-  .province-chip {
-    padding: 6px 12px;
-    font-size: 0.8rem;
-  }
-
-  /* COMPACT PLAYER: small artwork + info in one row, list starts higher */
-  .player-hero {
-    padding: calc(1rem + var(--safe-top)) 1rem 1.25rem;
-  }
-
-  .now-playing-container {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    text-align: left;
-  }
-
-  .artwork-card {
-    flex: none;
-  }
-
-  #main-logo {
-    width: 112px;
-    margin: 0;
-    border-radius: 14px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
-  }
-
-  .station-info {
-    flex: 1;
-    min-width: 0;
-    padding-left: 1rem;
-  }
-
-  .station-info h2 {
-    font-size: 1.15rem;
-  }
-
-  .station-info p {
-    margin-bottom: 0;
-  }
-
-  .now-playing-container > .eq-toggle,
-  .now-playing-container > .eq-container,
-  .now-playing-container > .eq-presets,
-  .now-playing-container > .main-controls,
-  .now-playing-container > .player-tools,
-  .now-playing-container > .volume-box {
-    flex: 0 0 100%;
-  }
-
-  /* EQ COLLAPSE behind the Tune toggle */
-  .eq-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 1rem;
-    padding: 9px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--glass-border);
-    background: var(--glass);
-    color: var(--text-primary);
-    font-size: 0.85rem;
-    font-family: inherit;
-    cursor: pointer;
-  }
-
-  .eq-container:not(.open),
-  .eq-presets:not(.open) {
-    display: none;
-  }
-
-  .eq-container.open {
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .eq-presets.open {
-    margin-bottom: 0.5rem;
-  }
-
-  .main-controls {
-    margin-top: 1.25rem;
-    margin-bottom: 1rem;
-  }
-
-  .player-tools {
-    margin-top: 0;
-    margin-bottom: 1rem;
-  }
-}
-
-/* Audio engine status line (inside the EQ/Tune area) */
-.audio-diag {
-  margin-top: 0.6rem;
-  font-size: 0.72rem;
-  color: var(--text-secondary, #94a3b8);
-  text-align: center;
-  opacity: 0.85;
-}
-
-/* --- 6. SPOTIFY-STYLE MOBILE SHELL --- */
-/* Tab bar + Now Playing sheet exist in the DOM at all sizes but are
-   only ever shown below desktop width. */
-.tab-bar {
-  display: none;
-}
-
-.np-sheet {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
-  transform: translateY(102%);
-  transition: transform 0.34s cubic-bezier(0.32, 0.72, 0.28, 1);
-  overflow-y: auto;
-  padding: calc(0.25rem + var(--safe-top)) 1.25rem calc(1.5rem + var(--safe-bottom));
-}
-
-.np-sheet[hidden] {
-  display: none;
-}
-
-.np-sheet.open {
-  transform: translateY(0);
-}
-
-.np-close {
-  position: sticky;
-  top: 0;
-  display: flex;
-  margin: 0 auto 0.25rem;
-  background: none;
-  border: none;
-  color: var(--text-dim);
-  font-size: 1.25rem;
-  padding: 10px 20px;
-  cursor: pointer;
-  z-index: 2;
-}
-
-body.sheet-open {
-  overflow: hidden;
-}
-
-@media (min-width: 1024px) {
-  /* Desktop keeps the in-flow hero player; sheet + tabs never show */
-  .np-sheet,
-  .tab-bar {
-    display: none !important;
-  }
-}
-
-@media (max-width: 1023px) {
-  /* LIST-FIRST: the hero leaves the flow on mobile — its controls
-     live in the Now Playing sheet (JS moves the same DOM node). */
-  .player-hero {
-    display: none;
-  }
-
-  /* BOTTOM TAB BAR (Home / Favorites / Recent) */
-  .tab-bar {
-    display: flex;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    background: #0b1220;
-    border-top: 1px solid var(--glass-border);
-    padding: 6px 8px calc(6px + var(--safe-bottom));
-  }
-
-  .tab-btn {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    background: none;
-    border: none;
-    color: var(--text-dim);
-    font-size: 0.68rem;
-    font-family: inherit;
-    padding: 6px 0 2px;
-    cursor: pointer;
-  }
-
-  .tab-btn i {
-    font-size: 1.15rem;
-  }
-
-  .tab-btn.active {
-    color: var(--accent);
-  }
-
-  /* Mini-player floats as a card above the tab bar (Spotify-style) */
-  .mini-player {
-    left: 8px;
-    right: 8px;
-    bottom: calc(62px + var(--safe-bottom));
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    cursor: pointer;
-  }
-
-  /* Keep list content clear of tab bar (+ mini-player when present) */
-  .sidebar {
-    padding-bottom: calc(78px + var(--safe-bottom));
-  }
-
-  body.has-mini-player .sidebar {
-    padding-bottom: calc(158px + var(--safe-bottom));
-  }
-
-  /* NOW PLAYING SHEET: centered, artwork-led layout */
-  .np-sheet .now-playing-container {
-    display: block;
-    max-width: 430px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .np-sheet .artwork-card {
-    display: flex;
-    justify-content: center;
-  }
-
-  .np-sheet #main-logo {
-    width: min(68vw, 280px);
-    margin: 0 auto 1.25rem;
-  }
-
-  .np-sheet .station-info {
-    flex: none;
-    padding-left: 0;
-    text-align: center;
-  }
-
-  .np-sheet .station-info p {
-    margin-bottom: 1.25rem;
-  }
-}
-
-/* --- 7. BABBAL REDESIGN (2026-12-07) ---
-   Visual layer only: palette, glow, cards, hero panel, visualizer.
-   Layout, structure and every control keep their existing behaviour. */
-
-/* Ambient background: two soft colour fields over the deep base */
-body {
-  background:
-    radial-gradient(720px 480px at 12% -6%, rgba(255, 46, 77, 0.14), transparent 62%),
-    radial-gradient(820px 560px at 96% 108%, rgba(47, 123, 255, 0.13), transparent 62%),
-    var(--bg-dark);
-  background-attachment: fixed;
-}
-
-/* Brand row: gradient wordmark + steady LIVE pill */
-.brand-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 1rem;
-}
-.brand-row h1 {
-  margin-bottom: 0;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  background: linear-gradient(92deg, #ffffff 30%, #ffb3c0 62%, #9db9ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.brand-row h1 .flag {
-  -webkit-text-fill-color: initial;
-}
-.live-pill {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #ff8fa3;
-  border: 1px solid rgba(255, 46, 77, 0.45);
-  background: rgba(255, 46, 77, 0.10);
-  padding: 4px 9px;
-  border-radius: 999px;
-}
-.live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ff2e4d;
-}
-
-/* Search: rounder, with a coloured focus ring */
-.search-container input {
-  border-radius: 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.search-container input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(255, 46, 77, 0.22);
-}
-
-/* Station cards: richer surface, gentle hover lift, gradient
-   marker + tinted wash on the current station */
-.station-card {
-  position: relative;
-  border-radius: 16px;
-  padding: 13px 14px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.03));
-  border-color: rgba(255, 255, 255, 0.07);
-}
-.station-card img {
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-.station-card .name {
-  font-size: 0.98rem;
-}
-@media (hover: hover) {
-  .station-card:hover {
-    transform: translateY(-1px);
-    border-color: rgba(255, 255, 255, 0.22);
-  }
-}
-.station-card.active {
-  background: linear-gradient(92deg, rgba(255, 46, 77, 0.16), rgba(47, 123, 255, 0.10));
-  border-color: rgba(255, 46, 77, 0.55);
-}
-.station-card.active::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 12px;
-  bottom: 12px;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--grad);
-}
-.station-card.active .name {
-  color: #ffd7de;
-}
-.fav-btn.favorited {
-  color: var(--accent);
-}
-
-/* Chips, toggles and presets follow the new accent */
-.province-chip.active,
-.fav-toggle-btn.active,
-.preset-btn.active,
-.filter-select.active {
-  background: rgba(255, 46, 77, 0.14);
-  border-color: var(--accent);
-  color: #ff8fa3;
-}
-.tab-btn.active {
-  color: var(--accent);
-}
-
-/* Player hero: artwork halo + the (previously unstyled) wave
-   visualizer, animated only while audio is actually playing */
-.artwork-card {
-  position: relative;
-}
-.artwork-card::before {
-  content: "";
-  position: absolute;
-  inset: -16px -10px;
-  z-index: 0;
-  background: radial-gradient(circle at 50% 42%, rgba(255, 46, 77, 0.34), rgba(120, 60, 255, 0.16) 52%, transparent 72%);
-  filter: blur(16px);
-  opacity: 0.55;
-  transition: opacity 0.5s ease;
-}
-.artwork-card.playing::before {
-  opacity: 1;
-}
-.artwork-card img {
-  position: relative;
-  z-index: 1;
-}
-.wave-animation {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 5px;
-  height: 22px;
-  margin-top: 14px;
-}
-.wave-animation span {
-  width: 4px;
-  height: 5px;
-  border-radius: 2px;
-  background: var(--grad);
-  opacity: 0.35;
-  transform-origin: bottom;
-}
-.artwork-card.playing .wave-animation span {
-  opacity: 1;
-  animation: wave-bounce 0.9s ease-in-out infinite alternate;
-}
-.wave-animation span:nth-child(2) { animation-delay: 0.14s; }
-.wave-animation span:nth-child(3) { animation-delay: 0.28s; }
-.wave-animation span:nth-child(4) { animation-delay: 0.1s; }
-.wave-animation span:nth-child(5) { animation-delay: 0.36s; }
-@keyframes wave-bounce {
-  from { transform: scaleY(0.5); }
-  to { transform: scaleY(3.6); }
-}
-.artwork-card.loading .wave-animation span {
-  opacity: 0.6;
-}
-
-/* Big gradient play button */
-.play-trigger {
-  background: var(--grad);
-  box-shadow: 0 12px 30px rgba(255, 46, 77, 0.38), 0 4px 12px rgba(47, 123, 255, 0.25);
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
-}
-.play-trigger:active {
-  transform: scale(0.94);
-}
-@media (hover: hover) {
-  .play-trigger:hover {
-    transform: scale(1.05);
-  }
-}
-.nav-btn {
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-.nav-btn:hover {
-  color: #ff8fa3;
-}
-.nav-btn:active {
-  transform: scale(0.9);
-}
-
-/* Mini-player + sheet follow the new palette */
-.mini-player {
-  background: rgba(11, 17, 32, 0.97);
-  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.5);
-}
-.mini-play {
-  background: var(--grad);
-  box-shadow: 0 6px 16px rgba(255, 46, 77, 0.35);
-}
-.np-sheet {
-  background:
-    radial-gradient(620px 420px at 50% -6%, rgba(255, 46, 77, 0.16), transparent 62%),
-    radial-gradient(circle at top, #182540 0%, #0b1120 72%);
-  background-color: #0b1120;
-}
-
-/* Desktop: the player becomes a raised glass panel; sidebar gets a
-   slim styled scrollbar */
-@media (min-width: 1024px) {
-  .now-playing-container {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 28px;
-    padding: 2.4rem 2.2rem 2rem;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-  }
-  .sidebar::-webkit-scrollbar {
-    width: 8px;
-  }
-  .sidebar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: 4px;
-  }
-  .sidebar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .player-hero {
-    background: radial-gradient(circle at center, #16223d 0%, #0b1120 78%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .artwork-card.playing .wave-animation span {
-    animation: none;
-  }
-  .station-card,
-  .play-trigger,
-  .nav-btn {
-    transition: none;
-  }
-}
-
-/* --- 8. FULL REDESIGN v2 "SUNSET FM" (2026-12-07) ---
-   A genuinely new layout language, not a reskin:
-   - warm dusk palette (amber -> magenta -> violet)
-   - station list becomes a TILE GRID (big artwork, name below)
-   - Recently Played becomes a horizontal rail
-   - desktop swaps sides: player stage LEFT, station wall RIGHT
-   All ids, structure and behaviour are unchanged. */
-
-:root {
-  --bg-dark: #171017;
-  --sidebar-bg: #1e1521;
-  --accent: #ff9a3d;
-  --accent-2: #ff3d77;
-  --grad: linear-gradient(135deg, #ffb03d 0%, #ff3d77 55%, #7b5cff 100%);
-  --glass: rgba(255, 255, 255, 0.055);
-  --glass-border: rgba(255, 255, 255, 0.10);
-}
-
-body {
-  background:
-    radial-gradient(760px 500px at 8% -8%, rgba(255, 154, 61, 0.16), transparent 62%),
-    radial-gradient(860px 580px at 100% 110%, rgba(123, 92, 255, 0.15), transparent 62%),
-    var(--bg-dark);
-  background-attachment: fixed;
-}
-
-/* Brand: warm gradient wordmark, amber LIVE pill */
-.brand-row h1 {
-  background: linear-gradient(92deg, #ffffff 25%, #ffd9a0 58%, #ff9ec2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.live-pill {
-  color: #ffc98a;
-  border-color: rgba(255, 154, 61, 0.5);
-  background: rgba(255, 154, 61, 0.10);
-}
-.live-dot {
-  background: #ff9a3d;
-}
-.search-container input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(255, 154, 61, 0.22);
-}
-
-/* TILE GRID: cards stand upright — artwork on top, text below,
-   heart floats on the artwork corner */
-.stations-container {
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.station-card {
-  flex-direction: column;
-  align-items: stretch;
-  padding: 10px 10px 12px;
-  border-radius: 18px;
-}
-.station-card img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  margin: 0 0 10px;
-  border-radius: 13px;
-}
-.station-card .name {
-  font-size: 0.94rem;
-  font-weight: 700;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.station-card .location {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.35;
-  margin-top: 2px;
-}
-.station-card .fav-btn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 34px;
-  height: 34px;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(12, 6, 14, 0.55);
-  color: #ffd9e4;
-  font-size: 0.95rem;
-}
-.station-card.active {
-  background: linear-gradient(160deg, rgba(255, 154, 61, 0.17), rgba(255, 61, 119, 0.10));
-  border-color: rgba(255, 154, 61, 0.6);
-}
-.station-card.active::before {
-  left: 14px;
-  right: 14px;
-  top: 0;
-  bottom: auto;
-  width: auto;
-  height: 3px;
-}
-.station-card.active .name {
-  color: #ffe3c2;
-}
-
-/* Recently Played: horizontal rail of small tiles */
-.recent-container {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.recent-container::-webkit-scrollbar {
-  display: none;
-}
-.recent-container .station-card {
-  flex: 0 0 138px;
-}
-
-/* Accent followers */
-.province-chip.active,
-.fav-toggle-btn.active,
-.preset-btn.active,
-.filter-select.active {
-  background: rgba(255, 154, 61, 0.14);
-  border-color: var(--accent);
-  color: #ffc98a;
-}
-.tab-btn.active {
-  color: var(--accent);
-}
-.nav-btn:hover {
-  color: #ffc98a;
-}
-.play-trigger {
-  box-shadow: 0 14px 34px rgba(255, 61, 119, 0.40), 0 4px 14px rgba(255, 154, 61, 0.30);
-}
-.mini-play {
-  box-shadow: 0 6px 16px rgba(255, 61, 119, 0.38);
-}
-.artwork-card::before {
-  background: radial-gradient(circle at 50% 42%, rgba(255, 154, 61, 0.36), rgba(255, 61, 119, 0.18) 52%, transparent 72%);
-}
-.np-sheet {
-  background:
-    radial-gradient(620px 420px at 50% -6%, rgba(255, 154, 61, 0.18), transparent 62%),
-    radial-gradient(circle at top, #2a1a2e 0%, #171017 72%);
-  background-color: #171017;
-}
-
-/* Tablet: three tiles across */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .stations-container {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Desktop: stage LEFT, station wall RIGHT */
-@media (min-width: 1024px) {
-  .sidebar {
-    order: 2;
-    flex: 1;
-    width: auto;
-    border-right: none;
-    border-left: 1px solid var(--glass-border);
-  }
-  .player-hero {
-    order: 1;
-    flex: none;
-    width: 432px;
-    background: radial-gradient(circle at 50% 30%, #2b1a30 0%, #171017 78%);
-  }
-  .stations-container {
-    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-    gap: 14px;
-    padding: 1.2rem 1.4rem;
-  }
-  .sidebar-header {
-    padding: 1.4rem 1.4rem 1.1rem;
-  }
-  .sidebar-header .search-container {
-    max-width: 560px;
-  }
-  .recent-section {
-    padding: 1.1rem 1.4rem 0;
-  }
-  .now-playing-container {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
-    border-color: rgba(255, 255, 255, 0.10);
-  }
-  .station-info h2 {
-    font-size: 1.9rem;
-    font-weight: 800;
-  }
-}
-
-/* Mobile: bigger brand, tiles stay two-up */
-@media (max-width: 1023px) {
-  .sidebar-header h1 {
-    font-size: 1.28rem;
-  }
-  .stations-container {
-    padding: 0.9rem;
-  }
-}
-
-/* --- 9. FULL REDESIGN v3 "AURORA GLASS" (2026-12-07) ---
-   Depth, not flat: a living aurora mesh behind everything,
-   frosted-glass player stage, artwork reflection, a rotating
-   light ring while playing, gloss and real shadows on tiles. */
-
-:root {
-  --bg-dark: #0c0a1a;
-  --sidebar-bg: #141126;
-  --accent: #8b5cff;
-  --accent-2: #22d3ee;
-  --grad: linear-gradient(135deg, #8b5cff 0%, #f471b5 52%, #22d3ee 115%);
-}
-
+  color-scheme: dark;
+  --bg-dark: #111310;
+  --sidebar-bg: #191b17;
+  --panel: #22251f;
+  --accent: #f0b35e;
+  --accent-2: #dbc8a8;
+  --text-primary: #f1ecdf;
+  --text-dim: #b4b6a8;
+  --glass: #252820;
+  --glass-border: #3b3f34;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --header-height: 88px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
 body {
   background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
 }
-/* Living aurora mesh (GPU transform drift, no repaint storms) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: -22%;
-  z-index: -1;
-  background:
-    radial-gradient(560px 420px at 18% 12%, rgba(139, 92, 255, 0.30), transparent 65%),
-    radial-gradient(640px 460px at 84% 22%, rgba(34, 211, 238, 0.20), transparent 65%),
-    radial-gradient(700px 520px at 55% 92%, rgba(244, 113, 181, 0.20), transparent 65%),
-    radial-gradient(420px 320px at 78% 68%, rgba(139, 92, 255, 0.16), transparent 65%);
-  animation: aurora-drift 26s ease-in-out infinite alternate;
-  pointer-events: none;
+button, input, select { font: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button, select { touch-action: manipulation; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid #ffd591;
+  outline-offset: 4px;
 }
-@keyframes aurora-drift {
-  from { transform: translate3d(-2.5%, -1.5%, 0) scale(1); }
-  to { transform: translate3d(2.5%, 2%, 0) scale(1.07); }
-}
-/* Vignette for depth */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(4, 2, 12, 0.5) 100%);
-  pointer-events: none;
+button:disabled { opacity: .45; cursor: default; }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); text-underline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-/* Brand + pill in aurora tones */
-.brand-row h1 {
-  background: linear-gradient(92deg, #ffffff 20%, #cdb4ff 55%, #8be9ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+/* The masthead keeps the app identity separate from the station directory. */
+.site-header {
+  min-height: var(--header-height);
+  padding: calc(18px + var(--safe-top)) 36px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  border-bottom: 1px solid var(--glass-border);
+  background: #151713;
 }
-.live-pill {
-  color: #8be9ff;
-  border-color: rgba(34, 211, 238, 0.5);
-  background: rgba(34, 211, 238, 0.10);
+.brand-lockup { display: flex; align-items: center; gap: 13px; }
+.brand-mark {
+  width: 42px; height: 42px; color: var(--accent);
+  display: grid; place-items: center; border: 1px solid #746044; border-radius: 9px;
 }
-.live-dot {
-  background: #22d3ee;
+.brand-mark svg { width: 27px; height: 27px; }
+.wordmark { font-size: 17px; line-height: 1.3; font-weight: 800; letter-spacing: .15em; }
+.wordmark span { color: var(--accent); font-weight: 400; }
+.brand-caption { margin-top: 3px; color: var(--text-dim); font-size: 12px; }
+.header-note { display: flex; align-items: center; gap: 12px; }
+.header-note span { font: 10px var(--mono); letter-spacing: .14em; color: var(--text-dim); }
+.header-note b { font-size: 11px; font-weight: 600; color: #d4c5ab; border: 1px solid #4c493d; border-radius: 4px; padding: 7px 10px; }
+.app-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(380px, .92fr); }
+
+/* Station directory. A single scrolling column keeps recent and search results together. */
+.sidebar { min-width: 0; background: var(--sidebar-bg); order: 2; }
+.sidebar-header {
+  position: sticky; top: 0; z-index: 10;
+  padding: 28px 30px 20px;
+  background: var(--sidebar-bg); border-bottom: 1px solid var(--glass-border);
 }
+.section-eyebrow { color: var(--accent); font: 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+.directory-title { margin: 8px 0 20px; font-size: 27px; line-height: 1.2; font-weight: 600; letter-spacing: -.035em; }
+.search-container { position: relative; display: flex; align-items: center; }
+.search-container > i { position: absolute; left: 15px; color: var(--text-dim); pointer-events: none; font-size: 14px; }
 .search-container input {
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 18px rgba(0, 0, 0, 0.35);
+  width: 100%; min-height: 46px; padding: 11px 14px 11px 42px;
+  background: #11140f; border: 1px solid #424738; border-radius: 7px;
+  color: var(--text-primary); font-size: 16px;
 }
-.search-container input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(139, 92, 255, 0.28), 0 6px 18px rgba(0, 0, 0, 0.35);
+.search-container input::placeholder { color: #9a9f90; font-size: 13px; }
+.search-container input:focus { border-color: var(--accent); }
+.filter-row { display: flex; gap: 10px; margin-top: 12px; }
+.filter-select, .fav-toggle-btn {
+  min-width: 0; min-height: 44px; border: 1px solid #434839;
+  color: #d6d8cb; background: #23271e; border-radius: 6px; padding: 9px 12px; font-size: 12px;
 }
-
-/* Tiles with real depth: layered glass, top gloss, deep shadow */
+.filter-select { flex: 1; }
+.filter-select option { background: #23271e; color: var(--text-primary); }
+.fav-toggle-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; }
+.fav-toggle-btn.active, .filter-select.active { background: #3e3222; border-color: #ae7f42; color: #ffcc84; }
+.station-count { color: var(--text-dim); font: 11px var(--mono); min-height: 14px; margin-top: 18px; }
+.province-chips { display: none; }
+.stations-container { padding: 15px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
 .station-card {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025) 55%);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 26px rgba(0, 0, 0, 0.42);
+  min-width: 0; min-height: 77px; display: flex; align-items: center; gap: 4px;
+  background: #20241c; border: 1px solid #32382a; border-radius: 8px;
+  transition: background-color .15s, border-color .15s;
 }
-.station-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent 42%);
-  pointer-events: none;
+.station-select {
+  min-width: 0; flex: 1; display: flex; align-items: center; gap: 13px;
+  min-height: 75px; padding: 11px 4px 11px 13px;
+  color: inherit; background: none; border: 0; border-radius: 7px; text-align: left;
 }
-.station-card img {
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.10);
+.station-select:focus-visible { outline-offset: -3px; }
+.station-card img { flex: none; width: 48px; height: 48px; object-fit: contain; background: #ebe8de; border-radius: 5px; }
+.station-card-info { display: block; flex: 1; min-width: 0; }
+.station-card .name { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.location { display: flex; align-items: center; gap: 7px; margin-top: 5px; color: var(--text-dim); font-size: 11px; min-width: 0; }
+.freq-badge { flex: none; color: #ecc590; background: #383323; border: 1px solid #49402c; border-radius: 3px; padding: 1px 5px; font: 10px var(--mono); }
+.loc-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fav-btn { flex: none; width: 44px; height: 44px; margin: 0 6px 0 0; border: 0; background: none; color: #b1b7a5; font-size: 17px; border-radius: 6px; }
+.fav-btn.favorited { color: var(--accent); }
+.station-card.active { background: #373023; border-color: #af8244; box-shadow: inset 3px 0 var(--accent); }
+.station-card.active .name { color: #ffdda4; }
+.eq-bars { display: none; flex: none; align-items: flex-end; gap: 3px; height: 16px; margin-left: 3px; }
+.eq-bars i { display: block; width: 3px; height: 9px; background: var(--accent); border-radius: 1px; transform-origin: bottom; }
+.eq-bars i:nth-child(2) { height: 15px; animation-delay: .2s; }
+.eq-bars i:nth-child(3) { height: 6px; animation-delay: .35s; }
+.eq-bars i:nth-child(4) { height: 12px; animation-delay: .1s; }
+.station-card.active .eq-bars { display: flex; }
+body.audio-playing .station-card.active .eq-bars i { animation: level-bounce .8s ease-in-out infinite alternate; }
+@keyframes level-bounce { from { transform: scaleY(.4); } to { transform: scaleY(1); } }
+.list-sentinel { height: 1px; grid-column: 1 / -1; }
+.recent-section { padding: 20px 22px 0; }
+.section-title { color: var(--text-dim); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+.section-title i { margin-right: 6px; }
+.recent-container { display: flex; gap: 8px; overflow-x: auto; padding: 3px 2px 10px; }
+.recent-container .station-card { flex: 0 0 290px; }
+.error-msg { padding: 28px 12px; color: var(--text-dim); text-align: center; line-height: 1.8; grid-column: 1 / -1; }
+.proxy-note { padding: 12px 30px 26px; color: #b1b6a6; font-size: 11px; line-height: 1.8; }
+.proxy-note p + p { margin-top: 8px; }
+
+/* Receiver: graphite housing, champagne trim, an amber glass dial. */
+.player-hero {
+  order: 1; min-width: 0; padding: 28px 38px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  background: radial-gradient(ellipse at 50% 45%, #29291e 0%, #111310 74%);
+}
+.stage-heading { flex: none; width: 100%; max-width: 580px; }
+.stage-heading h2 { margin-top: 8px; font-size: clamp(27px, 2.5vw, 38px); line-height: 1.15; letter-spacing: -.04em; font-weight: 500; }
+.stage-heading h2 span { color: #c7b99f; }
+.now-playing-container {
+  position: relative; flex: none; width: 100%; max-width: 580px; padding: 24px;
+  background: repeating-linear-gradient(0deg, #ffffff02 0px 1px, transparent 1px 3px), linear-gradient(145deg, #3b3d33, #2a2e24 65%, #24271f);
+  border: 1px solid #77755e; border-radius: 14px;
+  box-shadow: 0 20px 46px #0008, inset 0 1px #b2aa8b80, inset 0 -4px #14170f;
+}
+.rx-face { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 19px; }
+.rx-brand { color: #f0e6cf; font-size: 15px; font-weight: 800; letter-spacing: .18em; }
+.rx-model { color: #c4c3af; font: 9px var(--mono); letter-spacing: .12em; margin-top: 3px; }
+.rx-onair { display: inline-flex; align-items: center; gap: 7px; color: #c4c3b4; background: #20231b; border: 1px solid #50513e; border-radius: 4px; padding: 6px 9px; font: 10px var(--mono); text-transform: uppercase; white-space: nowrap; }
+.rx-onair-dot { width: 6px; height: 6px; border-radius: 50%; background: #858c73; }
+.rx-onair[data-state="onair"] { color: #f5ca7c; border-color: #a77b3b; }
+.rx-onair[data-state="onair"] .rx-onair-dot { background: #f6b952; box-shadow: 0 0 8px #e7a74699; }
+.rx-onair[data-state="tuning"] .rx-onair-dot { background: #ddbc83; }
+.rx-onair[data-state="offline"] { color: #ffb6a4; }
+.rx-dial { padding: 15px 22px 13px; background: radial-gradient(ellipse at 50% 10%, #2c2415, #100f09 80%); border: 1px solid #8d754d; border-radius: 7px; box-shadow: 0 0 0 4px #1c1f17, inset 0 4px 12px #0009; }
+.dial-caption { display: flex; justify-content: space-between; gap: 10px; color: #d4b37d; font: 9px var(--mono); letter-spacing: .13em; }
+.rx-freq { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-top: 12px; }
+#freqDisplay { font: 500 clamp(43px, 4.7vw, 66px)/1.1 var(--mono); color: #ffc874; letter-spacing: -.05em; text-shadow: 0 0 14px #e8a44640; font-variant-numeric: tabular-nums; }
+.rx-mhz { font: 10px var(--mono); color: #d5b582; letter-spacing: .08em; }
+.rx-scale { position: relative; height: 39px; margin: 15px 8px 0; border-top: 1px solid #8e703c; background: repeating-linear-gradient(90deg, #c49c5655 0 1px, transparent 1px 2.5%) left top / 100% 9px no-repeat; }
+.rx-tick { position: absolute; top: 15px; transform: translateX(-50%); color: #d4b582; font: 10px var(--mono); }
+.rx-needle { position: absolute; top: -5px; bottom: 16px; left: 0; width: 2px; background: #ffe3a7; box-shadow: 0 0 7px #e8b660; opacity: .25; transition: left .7s ease; }
+.dial-level { display: flex; align-items: flex-end; gap: 12px; border-top: 1px solid #66522c66; padding-top: 5px; }
+.dial-level > span { font: 8px var(--mono); letter-spacing: .13em; color: #c09f6d; padding-bottom: 1px; }
+.led-viz { flex: 1; height: 26px; display: flex; align-items: flex-end; gap: 5px; }
+.led-viz span { display: block; flex: 1; height: 3px; border-radius: 1px; background: #e6ae58; transition: height .09s linear; }
+.station-identity { display: flex; align-items: center; gap: 15px; padding: 24px 0 21px; text-align: left; }
+.artwork-card { flex: none; }
+#main-logo { width: 64px; height: 64px; object-fit: contain; background: #f1ebdd; border: 2px solid #b1a387; border-radius: 7px; box-shadow: 0 3px 8px #0005; }
+.station-info { min-width: 0; flex: 1; }
+.station-info h2 { font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; color: #fff3dc; }
+.station-info p { margin-top: 4px; color: #c6c8b7; font-size: 11px; overflow-wrap: anywhere; }
+.main-controls { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 2px 0 21px; }
+.nav-btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #e5d8bd; border: 1px solid #72715b; background: linear-gradient(#3d4035, #23271e); box-shadow: 0 3px 5px #0004; font-size: 16px; }
+.play-trigger { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; color: #272015; font-size: 22px; border: 5px solid #6e624c; background: radial-gradient(circle at 36% 25%, #f4dbad, #d7ac69 66%, #b68a48); box-shadow: 0 0 0 1px #c3af87, 0 6px 0 #1c2017, 0 10px 14px #0006, inset 0 1px 2px #fff4d5; transition: transform .15s; }
+.play-trigger:active { transform: translateY(3px); }
+.play-trigger .fa-play { margin-left: 3px; }
+.volume-box { display: flex; align-items: center; gap: 13px; max-width: 320px; margin: 0 auto 19px; color: #c9c8b5; }
+.volume-box input { flex: 1; min-width: 0; width: 100%; height: 25px; accent-color: var(--accent); }
+.volume-box > i { font-size: 12px; }
+.mute-btn { flex: none; width: 44px; height: 44px; border: 0; border-radius: 6px; color: inherit; background: #25291f; font-size: 15px; }
+.mute-btn.muted { color: var(--accent); }
+.player-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border-top: 1px solid #565944; padding-top: 17px; }
+.tool-btn, .eq-toggle, .preset-btn { border: 1px solid #62654e; border-radius: 5px; background: #262b20; color: #e2e3d3; min-height: 44px; padding: 9px 10px; font-size: 11px; }
+.tool-btn { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.tool-btn[aria-pressed="true"] { color: #f7c67e; border-color: #b08b50; }
+.receiver-settings { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 13px; }
+.eq-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.eq-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.sleep-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; color: #c9ccba; }
+.sleep-box label { display: flex; align-items: center; gap: 6px; }
+.sleep-box .filter-select { flex: none; padding: 8px; min-height: 44px; background: #262b20; border-color: #62654e; font-size: 11px; color: #e2e3d3; }
+.sleep-status { font: 10px var(--mono); color: var(--accent); }
+.sleep-status:empty { display: none; }
+.eq-container { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 14px; padding: 15px; border: 1px solid #555a44; border-radius: 6px; background: #20251a; }
+.eq-slider { display: flex; flex-direction: column; gap: 8px; align-items: center; color: #d8ddc9; font: 10px var(--mono); }
+.eq-slider input { min-width: 0; width: 100%; height: 25px; accent-color: var(--accent); }
+.eq-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.preset-btn { flex: 1; white-space: nowrap; }
+.preset-btn.active { color: #ffd496; border-color: #ba8e4d; background: #443924; }
+.eq-container:not(.open), .eq-presets:not(.open) { display: none; }
+.receiver-footer { display: flex; align-items: center; gap: 14px; margin-top: 19px; }
+.speaker-grille { height: 14px; flex: 1; opacity: .65; background: repeating-linear-gradient(90deg, #0d110a 0 2px, transparent 2px 5px); border-radius: 2px; }
+.receiver-footer > span { color: #b9bda9; font: 8px var(--mono); letter-spacing: .12em; }
+.audio-diagnostics { margin-top: 13px; color: #bac0ac; font-size: 10px; }
+.audio-diagnostics summary { cursor: pointer; width: fit-content; }
+.audio-diag { margin-top: 7px; padding: 9px; background: #1f2419; border-radius: 4px; color: #d0d7bf; font: 10px/1.6 var(--mono); overflow-wrap: anywhere; }
+
+/* Mobile uses the same receiver in an accessible full-screen sheet. */
+.tab-bar, .mini-player, .np-sheet { display: none; }
+body.sheet-open { overflow: hidden; }
+@media (min-width: 1024px) {
+  .site-header { height: calc(var(--header-height) + var(--safe-top)); }
+  .app-layout { height: calc(100dvh - var(--header-height) - var(--safe-top)); min-height: 0; overflow: hidden; }
+  .sidebar { overflow-y: auto; border-left: 1px solid var(--glass-border); }
+  .player-hero { overflow-y: auto; }
+  .stage-heading { margin-top: auto; }
+  .now-playing-container { margin-bottom: auto; }
+  .sidebar, .player-hero { scrollbar-width: thin; scrollbar-color: #5c614d transparent; }
+  .now-playing-container { padding: 20px; }
+  .rx-face { padding-bottom: 15px; }
+  .rx-dial { padding: 12px 18px 10px; }
+  .rx-freq { margin-top: 8px; }
+  #freqDisplay { font-size: 56px; }
+  .rx-scale { height: 34px; margin-top: 11px; }
+  .station-identity { padding: 20px 0; }
+  #main-logo { width: 56px; height: 56px; }
+  .station-info h2 { font-size: 19px; }
+  .receiver-playback { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 16px; padding: 0 0 20px; }
+  .main-controls { gap: 16px; padding: 0; }
+  .play-trigger { width: 72px; height: 72px; }
+  .volume-box { margin: 0; gap: 8px; }
+  .receiver-footer { margin-top: 14px; }
 }
 @media (hover: hover) {
-  .station-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.28);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 36px rgba(0, 0, 0, 0.5);
-  }
-}
-.station-card.active {
-  background: linear-gradient(160deg, rgba(139, 92, 255, 0.28), rgba(34, 211, 238, 0.12));
-  border-color: rgba(139, 92, 255, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 34px rgba(88, 40, 180, 0.35);
-}
-.station-card.active .name {
-  color: #e9e2ff;
-}
-.station-card .fav-btn {
-  background: rgba(10, 6, 24, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.4);
-  color: #ffd9ec;
-}
-
-/* Accent followers */
-.province-chip.active,
-.fav-toggle-btn.active,
-.preset-btn.active,
-.filter-select.active {
-  background: rgba(139, 92, 255, 0.16);
-  border-color: var(--accent);
-  color: #cdb4ff;
-}
-.tab-btn.active {
-  color: #b79aff;
-}
-.nav-btn:hover {
-  color: #cdb4ff;
-}
-
-/* Player stage: frosted glass + artwork reflection + light ring */
-.now-playing-container {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 34px 70px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-}
-#main-logo {
-  border-radius: 24px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.14);
-  -webkit-box-reflect: below 10px linear-gradient(transparent 68%, rgba(255, 255, 255, 0.16));
-}
-.artwork-card::before {
-  background: radial-gradient(circle at 50% 42%, rgba(139, 92, 255, 0.42), rgba(244, 113, 181, 0.20) 52%, transparent 72%);
-}
-.artwork-card.playing::after {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  z-index: 0;
-  border-radius: 30px;
-  background: conic-gradient(from 0deg, #8b5cff, #f471b5, #22d3ee, #8b5cff);
-  filter: blur(16px);
-  opacity: 0.5;
-  animation: ring-spin 12s linear infinite;
-}
-@keyframes ring-spin {
-  to { transform: rotate(360deg); }
-}
-.play-trigger {
-  box-shadow: 0 16px 38px rgba(180, 60, 200, 0.45), 0 4px 14px rgba(34, 211, 238, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.mini-player {
-  background: rgba(16, 11, 34, 0.92);
-  box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-}
-.mini-play {
-  box-shadow: 0 8px 20px rgba(180, 60, 200, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-.np-sheet {
-  background:
-    radial-gradient(620px 420px at 50% -6%, rgba(139, 92, 255, 0.22), transparent 62%),
-    radial-gradient(circle at top, #1d1440 0%, #0c0a1a 72%);
-  background-color: #0c0a1a;
-}
-.player-hero {
-  background: transparent;
-}
-@media (min-width: 1024px) {
-  .player-hero {
-    background: transparent;
-  }
-  .sidebar::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(139, 92, 255, 0.5), rgba(34, 211, 238, 0.4));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::before,
-  .artwork-card.playing::after {
-    animation: none;
-  }
-}
-
-/* --- 10. RETRO FUTURISTIC FM "MOKLAV RECEIVER" (2026-12-07) ---
-   1985 hi-fi receiver faceplate: brushed metal, amber LED dial,
-   illuminated needle, ON AIR lamp, LED level bars. Palette per
-   Prem's spec: #090A0F / #12141C / #FF8A32 / #FFB547 / #36D9FF. */
-
-:root {
-  --bg-dark: #090A0F;
-  --sidebar-bg: #12141C;
-  --accent: #FF8A32;
-  --accent-2: #36D9FF;
-  --grad: linear-gradient(135deg, #FF8A32 0%, #FFB547 100%);
-  --text-dim: #89909D;
-  --glass: rgba(255, 255, 255, 0.045);
-  --glass-border: rgba(255, 255, 255, 0.09);
-}
-
-/* Kill the aurora mesh; near-black with a faint warm centre glow */
-body {
-  background: radial-gradient(900px 600px at 50% -10%, rgba(255, 138, 50, 0.07), transparent 60%), var(--bg-dark);
-}
-body::before {
-  content: none;
-  animation: none;
-}
-body::after {
-  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-/* Brand: machined plate look, amber LIVE pill */
-.brand-row h1 {
-  background: linear-gradient(92deg, #F4F2ED 30%, #FFB547 75%, #FF8A32 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  letter-spacing: 0.01em;
-}
-.live-pill {
-  color: #FFB547;
-  border-color: rgba(255, 181, 71, 0.5);
-  background: rgba(255, 138, 50, 0.10);
-}
-.live-dot {
-  background: #FF8A32;
-}
-.search-container input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(255, 138, 50, 0.20);
-}
-
-/* Tiles become equipment panels */
-.station-card {
-  background: linear-gradient(170deg, #171A24, #10121A);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 22px rgba(0, 0, 0, 0.45);
-}
-.station-card::after {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 42%);
-}
-.station-card.active {
-  background: linear-gradient(160deg, rgba(255, 138, 50, 0.20), rgba(255, 181, 71, 0.06));
-  border-color: rgba(255, 181, 71, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 30px rgba(255, 138, 50, 0.16);
-}
-.station-card.active .name {
-  color: #FFE1B8;
-}
-.station-card .fav-btn {
-  background: rgba(9, 10, 15, 0.6);
-  color: #FFD9A8;
-}
-.province-chip.active,
-.fav-toggle-btn.active,
-.preset-btn.active,
-.filter-select.active {
-  background: rgba(255, 138, 50, 0.14);
-  border-color: var(--accent);
-  color: #FFB547;
-}
-.tab-btn.active {
-  color: var(--accent);
-}
-.nav-btn:hover {
-  color: #FFB547;
-}
-
-/* ===== THE RECEIVER FACEPLATE ===== */
-.now-playing-container {
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 4px),
-    linear-gradient(175deg, #1B1E29 0%, #12141C 55%, #0D0F16 100%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 22px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -14px 28px rgba(0, 0, 0, 0.45), 0 30px 60px rgba(0, 0, 0, 0.55);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  padding: 1.3rem 1.3rem 1.5rem;
-}
-.rx-face {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 0.8rem;
-  margin-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
-}
-.rx-brand {
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  font-size: 0.92rem;
-  color: #F4F2ED;
-}
-.rx-brand span {
-  color: #FFB547;
-}
-.rx-onair {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: #6B7280;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.35);
-  transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.rx-onair-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3A3F4C;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-}
-.now-playing-container:has(.artwork-card.playing) .rx-onair {
-  color: #FF6B4A;
-  border-color: rgba(255, 90, 60, 0.55);
-  box-shadow: 0 0 14px rgba(255, 70, 40, 0.25), inset 0 0 8px rgba(255, 70, 40, 0.12);
-}
-.now-playing-container:has(.artwork-card.playing) .rx-onair-dot {
-  background: #FF4A2D;
-  box-shadow: 0 0 10px rgba(255, 74, 45, 0.9);
-}
-
-/* Frequency dial: black glass window, amber LED numerals */
-.rx-dial {
-  background: linear-gradient(180deg, #05060A, #0A0C12);
-  border: 1px solid rgba(255, 181, 71, 0.22);
-  border-radius: 14px;
-  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.9), inset 0 -1px 0 rgba(255, 181, 71, 0.10);
-  padding: 0.85rem 1rem 0.7rem;
-  margin-bottom: 1.2rem;
-}
-.rx-freq {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 10px;
-}
-#freqDisplay {
-  font-size: 2.9rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  color: #FFB547;
-  text-shadow: 0 0 18px rgba(255, 165, 50, 0.45), 0 0 3px rgba(255, 181, 71, 0.8);
-  font-variant-numeric: tabular-nums;
-}
-.rx-mhz {
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  color: #89909D;
-}
-.rx-scale {
-  position: relative;
-  height: 30px;
-  margin-top: 10px;
-  border-top: 2px solid rgba(255, 181, 71, 0.35);
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 181, 71, 0.28) 0 1px, transparent 1px 5%),
-    linear-gradient(180deg, rgba(255, 181, 71, 0.05), transparent);
-}
-.rx-needle {
-  position: absolute;
-  top: -5px;
-  bottom: -2px;
-  width: 2px;
-  margin-left: -1px;
-  background: #36D9FF;
-  box-shadow: 0 0 9px rgba(54, 217, 255, 0.85);
-  transition: left 0.9s cubic-bezier(0.22, 0.9, 0.26, 1);
-  opacity: 0.25;
-}
-.rx-tick {
-  position: absolute;
-  top: 7px;
-  transform: translateX(-50%);
-  font-size: 0.6rem;
-  letter-spacing: 0.05em;
-  color: rgba(255, 209, 140, 0.75);
-  font-variant-numeric: tabular-nums;
-}
-/* LED level bars */
-.led-viz {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 4px;
-  height: 26px;
-  margin-top: 8px;
-}
-.led-viz span {
-  width: 100%;
-  max-width: 14px;
-  flex: 1;
-  height: 3px;
-  border-radius: 1px;
-  background: linear-gradient(180deg, #FFD9A0, #FF8A32);
-  box-shadow: 0 0 6px rgba(255, 150, 50, 0.35);
-  opacity: 0.9;
-  transition: height 0.09s linear;
-  animation: none;
-}
-
-/* Artwork as the receiver's display window */
-.artwork-card::before {
-  background: radial-gradient(circle at 50% 42%, rgba(255, 138, 50, 0.30), transparent 70%);
-}
-.artwork-card.playing::after {
-  content: none;
-  animation: none;
-}
-#main-logo {
-  border-radius: 14px;
-  -webkit-box-reflect: none;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.4);
-}
-.station-info h2 {
-  letter-spacing: 0.01em;
-}
-
-/* Hardware controls */
-.play-trigger {
-  background: radial-gradient(circle at 32% 28%, #FFC478, #FF8A32 58%, #E56E1B);
-  color: #1A1206;
-  box-shadow: 0 14px 32px rgba(255, 138, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 8px rgba(120, 50, 0, 0.45);
-}
-.mini-play {
-  background: radial-gradient(circle at 32% 28%, #FFC478, #FF8A32 58%, #E56E1B);
-  color: #1A1206;
-  box-shadow: 0 8px 20px rgba(255, 138, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-.mute-btn {
-  background: none;
-  border: none;
-  color: var(--text-dim);
-  font-size: 1rem;
-  padding: 8px;
-  cursor: pointer;
-  flex: none;
-}
-.mute-btn.muted {
-  color: #FF6B4A;
-}
-.eq-slider input,
-.volume-box input {
-  accent-color: #FF8A32;
-}
-.mini-player {
-  background: rgba(13, 14, 20, 0.97);
-}
-.np-sheet {
-  background:
-    radial-gradient(620px 420px at 50% -6%, rgba(255, 138, 50, 0.10), transparent 62%),
-    linear-gradient(180deg, #12141C, #090A0F 72%);
-  background-color: #090A0F;
-}
-.player-hero {
-  background: transparent;
-}
-
-/* Sheet/mobile: dial stays the centrepiece, slightly smaller numerals */
-.np-sheet #freqDisplay {
-  font-size: 2.3rem;
-}
-.np-sheet .now-playing-container {
-  padding: 1.05rem 1.05rem 1.25rem;
+  .station-card:hover { background: #2b3024; border-color: #686b50; }
+  .station-card.active:hover { background: #3d3527; border-color: #c39653; }
+  .fav-btn:hover, .tool-btn:hover, .eq-toggle:hover, .preset-btn:hover { color: #ffda9d; background: #343b29; }
+  .nav-btn:hover { border-color: #c6b88e; }
 }
 @media (max-width: 1023px) {
-  .rx-brand {
-    font-size: 0.82rem;
-  }
+  .site-header { padding: calc(17px + var(--safe-top)) 20px 17px; min-height: 80px; }
+  .header-note > span { display: none; }
+  .header-note b { font-size: 9px; padding: 6px 8px; }
+  .wordmark { font-size: 15px; }
+  .brand-caption { font-size: 11px; }
+  .brand-mark { width: 38px; height: 38px; }
+  .app-layout { display: block; }
+  .player-hero { display: none; }
+  .sidebar { padding-bottom: calc(86px + var(--safe-bottom)); }
+  body.has-mini-player .sidebar { padding-bottom: calc(166px + var(--safe-bottom)); }
+  .sidebar-header { padding: 22px 20px 14px; }
+  .directory-title { font-size: 27px; margin-bottom: 16px; }
+  .sidebar-header > .section-eyebrow { display: none; }
+  .filter-row { display: none; }
+  .station-count { margin-top: 14px; }
+  .province-chips { display: flex; gap: 7px; overflow-x: auto; margin: 12px -2px 0; padding: 3px 2px 5px; scrollbar-width: thin; scrollbar-color: #595e49 transparent; }
+  .province-chip { flex: none; min-height: 44px; padding: 9px 13px; color: #bfc4b2; background: #24291e; border: 1px solid #404834; border-radius: 5px; font-size: 11px; }
+  .province-chip.active { color: #ffce8b; background: #3e3321; border-color: #a57e43; }
+  .stations-container { padding: 12px; gap: 7px; }
+  .station-card { min-height: 75px; }
+  .station-select { min-height: 73px; padding-left: 10px; gap: 11px; }
+  .station-card img { width: 45px; height: 45px; }
+  .recent-section { padding: 16px 14px 0; }
+  .recent-container .station-card { flex-basis: 290px; }
+  .proxy-note { padding: 12px 20px 25px; }
+  .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; display: flex; background: #181d13; border-top: 1px solid #464d38; padding: 6px 10px calc(8px + var(--safe-bottom)); }
+  .tab-btn { min-height: 50px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 6px; background: none; color: #b2baa3; font-size: 10px; }
+  .tab-btn i { font-size: 16px; }
+  .tab-btn.active { color: #f3c581; background: #2b3021; }
+  .mini-player { display: flex; align-items: center; gap: 4px; position: fixed; left: 10px; right: 10px; bottom: calc(74px + var(--safe-bottom)); z-index: 50; padding: 7px; border: 1px solid #8b794f; border-radius: 9px; background: #2b3023; box-shadow: 0 6px 18px #0008; }
+  .mini-expand { min-width: 0; flex: 1; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 3px; border: 0; border-radius: 4px; background: none; color: inherit; text-align: left; }
+  .mini-player img { width: 40px; height: 40px; flex: none; object-fit: contain; background: #ebe8de; border-radius: 4px; }
+  .mini-info { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .mini-name { color: #ffdda4; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-meta { font-size: 10px; color: #bfc6af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-btn { flex: none; width: 38px; min-height: 44px; border: 0; border-radius: 5px; background: none; color: #e0dfc5; font-size: 13px; }
+  .mini-play { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #e3c692; border-radius: 50%; background: linear-gradient(#eace9d, #c49a56); color: #272015; font-size: 16px; box-shadow: 0 2px 0 #171d11; }
+  .np-sheet { display: block; position: fixed; inset: 0; z-index: 90; overflow-y: auto; background: #11150e; padding: calc(12px + var(--safe-top)) 14px calc(24px + var(--safe-bottom)); transform: translateY(100%); transition: transform .25s ease; }
+  .np-sheet.open { transform: translateY(0); }
+  .sheet-header { max-width: 520px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: space-between; padding: 0 3px; }
+  .sheet-header > span { font: 10px var(--mono); letter-spacing: .15em; color: #c9c9b5; }
+  .np-close { min-height: 44px; min-width: 44px; border: 1px solid #495137; border-radius: 6px; background: #232a1a; color: #e2dfc7; }
+  .np-sheet .now-playing-container { margin: 0 auto; max-width: 520px; padding: 20px; }
+  #freqDisplay { font-size: clamp(43px, 13vw, 64px); }
+  .station-info h2 { font-size: 19px; }
 }
-
+@media (max-width: 359px) {
+  .site-header { padding-inline: 14px; gap: 10px; }
+  .brand-lockup { gap: 9px; }
+  .header-note { display: none; }
+  .sidebar-header { padding-inline: 15px; }
+  .directory-title { font-size: 25px; }
+  .location { gap: 5px; }
+  .freq-badge { font-size: 9px; padding-inline: 3px; }
+  .station-card .name { font-size: 13px; }
+  .station-select { gap: 8px; }
+  .station-card img { width: 40px; height: 40px; }
+  .eq-bars { gap: 2px; }
+  .eq-bars i { width: 2px; }
+  .np-sheet { padding-inline: 10px; }
+  .np-sheet .now-playing-container { padding: 16px; }
+  .rx-dial { padding-inline: 14px; }
+  .rx-brand { font-size: 13px; }
+  .tool-btn { padding-inline: 5px; font-size: 10px; gap: 5px; }
+  .receiver-settings { align-items: flex-start; }
+  .mini-player { left: 6px; right: 6px; }
+  .mini-btn { width: 32px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .rx-needle {
-    transition: none;
-  }
-  .led-viz span {
-    transition: none;
-  }
-}
-
-/* v4 fit pass: keep the whole receiver on one desktop screen */
-@media (min-width: 1024px) {
-  .player-hero {
-    overflow-y: auto;
-  }
-  .now-playing-container {
-    padding: 1rem 1.2rem 1.1rem;
-  }
-  #main-logo {
-    width: 178px;
-    margin-bottom: 0.9rem;
-  }
-  #freqDisplay {
-    font-size: 2.15rem;
-  }
-  .rx-dial {
-    padding: 0.6rem 0.9rem 0.5rem;
-    margin-bottom: 0.9rem;
-  }
-  .led-viz {
-    height: 20px;
-    margin-top: 6px;
-  }
-  .station-info h2 {
-    font-size: 1.45rem;
-  }
-  .station-info p {
-    margin-bottom: 0.8rem;
-  }
-  .eq-container {
-    padding: 10px 12px;
-    margin-bottom: 0.9rem;
-  }
-  .eq-presets {
-    margin-bottom: 0.9rem;
-  }
-  .audio-diag {
-    margin-top: 0.3rem;
-  }
-  .main-controls {
-    margin-bottom: 0.9rem;
-  }
-  .play-trigger {
-    width: 62px;
-    height: 62px;
-  }
-  .player-tools {
-    margin-top: 0.9rem;
-  }
-}
-
-/* ============================================================
-   11. STATION LIST — PRO ROWS (Prem's pick, 2026-12-08)
-   Rich rows: logo left, name, amber frequency badge + location,
-   equalizer bars on the active row, heart at the right edge.
-   ============================================================ */
-.stations-container {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 9px;
-}
-@media (min-width: 1100px) {
-  .stations-container { grid-template-columns: 1fr 1fr; }
-}
-@media (min-width: 1700px) {
-  .stations-container { grid-template-columns: 1fr 1fr 1fr; }
-}
-.station-card {
-  flex-direction: row;
-  align-items: center;
-  text-align: left;
-  gap: 12px;
-  padding: 11px 12px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.045);
-  border: 1px solid rgba(255,255,255,.06);
-  box-shadow: none;
-  transition: background .2s, border-color .2s, transform .15s;
-}
-.station-card:hover {
-  transform: none;
-  background: rgba(255,255,255,.075);
-  border-color: rgba(255,181,71,.35);
-  box-shadow: 0 8px 20px rgba(0,0,0,.35);
-}
-.station-card img {
-  width: 54px; height: 54px;
-  aspect-ratio: auto;
-  border-radius: 11px;
-  margin: 0;
-  object-fit: cover;
-  box-shadow: 0 6px 14px rgba(0,0,0,.45);
-  background: rgba(255,255,255,.06);
-}
-.station-card-info { gap: 3px; min-width: 0; flex: 1; align-items: flex-start; }
-.station-card .name {
-  font-size: 15px; font-weight: 700; line-height: 1.25;
-  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.station-card .location {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 11.5px; color: #89909D; margin-top: 0;
-  white-space: nowrap; overflow: hidden;
-}
-.freq-badge {
-  flex: none;
-  background: rgba(255,138,50,.16); color: #FFB547;
-  font-size: 10.5px; font-weight: 700; letter-spacing: .03em;
-  padding: 2px 7px; border-radius: 99px;
-}
-.loc-text { overflow: hidden; text-overflow: ellipsis; }
-.station-card .fav-btn {
-  position: static; flex: none;
-  width: 34px; height: 34px; border-radius: 10px;
-  background: transparent; border: none;
-  font-size: 17px; padding: 4px;
-}
-/* equalizer bars — visible only on the active (selected) row */
-.eq-bars { display: none; flex: none; align-items: flex-end; gap: 2.5px; height: 16px; margin-right: 2px; }
-.eq-bars i { width: 3.5px; background: #FFB547; border-radius: 2px; display: block; height: 8px; }
-.station-card.active .eq-bars { display: flex; }
-.station-card.active .eq-bars i { animation: eqBounce 0.9s ease-in-out infinite alternate; }
-.station-card.active .eq-bars i:nth-child(1) { height: 9px; animation-delay: 0s; }
-.station-card.active .eq-bars i:nth-child(2) { height: 15px; animation-delay: .18s; }
-.station-card.active .eq-bars i:nth-child(3) { height: 6px; animation-delay: .36s; }
-.station-card.active .eq-bars i:nth-child(4) { height: 12px; animation-delay: .1s; }
-@keyframes eqBounce { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
-.eq-bars i { transform-origin: bottom; }
-.station-card.active {
-  background: linear-gradient(90deg, rgba(255,138,50,.17), rgba(255,138,50,.04));
-  border-color: rgba(255,181,71,.55);
-  box-shadow: inset 3px 0 0 #FF8A32;
-  outline: none;
-}
-/* recent rail: compact rows of fixed width */
-.recent-container .station-card { flex: 0 0 290px; }
-@media (max-width: 600px) {
-  .recent-container .station-card { flex-basis: 262px; }
-  .station-card img { width: 50px; height: 50px; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .station-card, .play-trigger, .rx-needle, .led-viz span, .np-sheet { transition: none; }
+  body.audio-playing .station-card.active .eq-bars i { animation: none; }
 }
