@@ -11,7 +11,7 @@ Easy to use interface
 Supports all modern web browsers
 
 Appearance
-Use the Themes button in the header or the mobile player to choose Modern Retro, Studio, Midnight, Aurora, or Pop. Each theme changes the player and station-list layout, and your choice is remembered on the current device. Changing appearance keeps the selected station, playback, favorites, volume, and EQ settings.
+Use the Themes button in the header or the mobile player to choose Himal Atlas, Patrika, Valley Vinyl, Dhaka Loom, or Sajha Ticket. Each theme changes the player and station-list layout, and your choice is remembered on the current device. Changing appearance keeps the selected station, playback, favorites, volume, and EQ settings.
 
 On mobile, only a compact search row stays visible while scrolling. Tap the filter icon to choose a province or view favorites; Reset filters clears the current search and filters.
 

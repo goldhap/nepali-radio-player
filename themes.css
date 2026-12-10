@@ -1,497 +1,217 @@
-/* MOKLAV appearance collection.
-   Retro is the untouched base stylesheet. Every alternative uses the same
-   controls, audio element and 1023px mobile-sheet breakpoint. */
-
-/* Palette and surface tokens also style the shared appearance dialog. */
-html[data-theme="studio"] {
-  color-scheme: light;
-  --bg-dark: #f5f3ed; --sidebar-bg: #fdfcf8; --panel: #ffffff;
-  --accent: #254cce; --accent-2: #6377b4;
-  --text-primary: #202630; --text-dim: #656970;
-  --glass: #eeeee9; --glass-border: #d6d7d2;
-  --theme-input: #ffffff; --theme-active: #e9edfc;
-  --theme-control: #f5f5f0; --theme-strong: #254cce; --theme-strong-text: #ffffff;
-  --theme-art: #f4f3ef; --theme-danger: #a12d24;
-  --theme-ticks: #254cce55; --theme-shadow: #20263015;
+html[data-theme="atlas"], .swatch-atlas {
+  --bg-dark: #12272b;
+  --sidebar-bg: #12272b;
+  --panel: #183236;
+  --text-primary: #d7f0e9;
+  --text-dim: #adccc6;
+  --accent: #a2e5c8;
+  --accent-2: #adccc6;
 }
-html[data-theme="midnight"] {
-  color-scheme: dark;
-  --bg-dark: #030605; --sidebar-bg: #080c0a; --panel: #0d1510;
-  --accent: #83e6b5; --accent-2: #b5f3d4;
-  --text-primary: #f2f7f4; --text-dim: #a1b3a9;
-  --glass: #142019; --glass-border: #30463a;
-  --theme-input: #0b130e; --theme-active: #173b29;
-  --theme-control: #101c15; --theme-strong: #83e6b5; --theme-strong-text: #092519;
-  --theme-art: #edf4ee; --theme-danger: #ffb2a2;
-  --theme-ticks: #83e6b544; --theme-shadow: #00000066;
+html[data-theme="patrika"], .swatch-patrika {
+  --bg-dark: #f5efe1;
+  --sidebar-bg: #f5efe1;
+  --panel: #fffaf0;
+  --text-primary: #302820;
+  --text-dim: #65594e;
+  --accent: #923324;
+  --accent-2: #65594e;
 }
-html[data-theme="aurora"] {
-  color-scheme: dark;
-  --bg-dark: #111426; --sidebar-bg: #171c32; --panel: #222840;
-  --accent: #c7b3ff; --accent-2: #83e3ee;
-  --text-primary: #f5f3ff; --text-dim: #b7bed8;
-  --glass: #2b3451; --glass-border: #485574;
-  --theme-input: #121a30; --theme-active: #37345c;
-  --theme-control: #252f4d; --theme-strong: #d3c2ff; --theme-strong-text: #251948;
-  --theme-art: #eeeefa; --theme-danger: #ffb5bc;
-  --theme-ticks: #c7b3ff55; --theme-shadow: #060c2580;
+html[data-theme="vinyl"], .swatch-vinyl {
+  --bg-dark: #241b2a;
+  --sidebar-bg: #241b2a;
+  --panel: #33273b;
+  --text-primary: #fff2eb;
+  --text-dim: #d6c0cd;
+  --accent: #ffba91;
+  --accent-2: #d6c0cd;
 }
-html[data-theme="pop"] {
-  color-scheme: light;
-  --bg-dark: #fff7e3; --sidebar-bg: #fffdf5; --panel: #fff9e9;
-  --accent: #ae3528; --accent-2: #645017;
-  --text-primary: #28251c; --text-dim: #6d6046;
-  --glass: #ffefb9; --glass-border: #393326;
-  --theme-input: #fffef9; --theme-active: #ffe36d;
-  --theme-control: #fff6da; --theme-strong: #ff7955; --theme-strong-text: #281c13;
-  --theme-art: #fffdf5; --theme-danger: #a12b24;
-  --theme-ticks: #28251c55; --theme-shadow: #28251c;
+html[data-theme="dhaka"], .swatch-dhaka {
+  --bg-dark: #31212b;
+  --sidebar-bg: #31212b;
+  --panel: #422c39;
+  --text-primary: #fff1de;
+  --text-dim: #dec6c4;
+  --accent: #f6b49a;
+  --accent-2: #dec6c4;
 }
-
-/* Shared non-retro surfaces. Keep functional visibility and header dimensions
-   in style.css; these rules intentionally do not expand the mobile header. */
-html:where([data-theme]:not([data-theme="retro"])) body { background: var(--bg-dark); }
-html:where([data-theme]:not([data-theme="retro"])) :is(button, a, input, select, summary):focus-visible {
+html[data-theme="ticket"], .swatch-ticket {
+  --bg-dark: #e2ede6;
+  --sidebar-bg: #e2ede6;
+  --panel: #f8fcf4;
+  --text-primary: #19392e;
+  --text-dim: #456154;
+  --accent: #146048;
+  --accent-2: #456154;
+}
+html[data-theme] {
+  --glass: color-mix(in srgb, var(--panel) 92%, var(--accent));
+  --glass-border: color-mix(in srgb, var(--panel) 74%, var(--text-primary));
+  --theme-input: var(--bg-dark);
+  --theme-active: color-mix(in srgb, var(--panel) 82%, var(--accent));
+  --theme-control: var(--panel);
+  --theme-strong: var(--accent);
+  --theme-strong-text: var(--bg-dark);
+  --theme-art: #faf7ed;
+  --theme-danger: var(--accent);
+  --theme-ticks: var(--glass-border);
+  --theme-shadow: #0002;
+}
+html:where([data-theme]) body { background: var(--bg-dark); }
+html:where([data-theme]) :is(button, a, input, select, summary):focus-visible {
   outline-color: var(--accent);
 }
-html:where([data-theme]:not([data-theme="retro"])) .site-header { background: var(--bg-dark); }
-html:where([data-theme]:not([data-theme="retro"])) .brand-mark {
+html:where([data-theme]) .site-header { background: var(--bg-dark); }
+html:where([data-theme]) .brand-mark {
   background: var(--theme-active); border-color: var(--accent); color: var(--accent);
 }
-html:where([data-theme]:not([data-theme="retro"])) .header-note b { color: var(--text-dim); border-color: var(--glass-border); }
-html:where([data-theme]:not([data-theme="retro"])) .stage-heading h2 span { color: var(--accent); }
-html:where([data-theme]:not([data-theme="retro"])) :is(.search-container input, .filter-select, .filter-select option) {
+html:where([data-theme]) .header-note b { color: var(--text-dim); border-color: var(--glass-border); }
+html:where([data-theme]) .stage-heading h2 span { color: var(--accent); }
+html:where([data-theme]) :is(.search-container input, .filter-select, .filter-select option) {
   background: var(--theme-input); border-color: var(--glass-border); color: var(--text-primary);
 }
-html:where([data-theme]:not([data-theme="retro"])) .search-container input::placeholder { color: var(--text-dim); }
-html:where([data-theme]:not([data-theme="retro"])) :is(.fav-toggle-btn, .province-chip) {
+html:where([data-theme]) .search-container input::placeholder { color: var(--text-dim); }
+html:where([data-theme]) :is(.fav-toggle-btn, .province-chip) {
   background: var(--theme-control); border-color: var(--glass-border); color: var(--text-dim);
 }
-html:where([data-theme]:not([data-theme="retro"])) :is(.province-chip.active, .fav-toggle-btn.active, .filter-select.active) {
+html:where([data-theme]) :is(.province-chip.active, .fav-toggle-btn.active, .filter-select.active) {
   background: var(--theme-active); border-color: var(--accent); color: var(--accent);
 }
-html:where([data-theme]:not([data-theme="retro"])) .station-card { background: var(--panel); border-color: var(--glass-border); }
-html:where([data-theme]:not([data-theme="retro"])) .station-card.active {
+html:where([data-theme]) .station-card { background: var(--panel); border-color: var(--glass-border); }
+html:where([data-theme]) .station-card.active {
   background: var(--theme-active); border-color: var(--accent); box-shadow: inset 3px 0 var(--accent);
 }
-html:where([data-theme]:not([data-theme="retro"])) .station-card.active .name { color: var(--text-primary); }
-html:where([data-theme]:not([data-theme="retro"])) .station-card img { background: var(--theme-art); }
-html:where([data-theme]:not([data-theme="retro"])) .fav-btn { color: var(--text-dim); }
-html:where([data-theme]:not([data-theme="retro"])) .fav-btn.favorited { color: var(--accent); }
-html:where([data-theme]:not([data-theme="retro"])) .freq-badge {
+html:where([data-theme]) .station-card.active .name { color: var(--text-primary); }
+html:where([data-theme]) .station-card img { background: var(--theme-art); }
+html:where([data-theme]) .fav-btn { color: var(--text-dim); }
+html:where([data-theme]) .fav-btn.favorited { color: var(--accent); }
+html:where([data-theme]) .freq-badge {
   background: var(--theme-active); color: var(--accent); border-color: var(--glass-border);
 }
-html:where([data-theme]:not([data-theme="retro"])) .proxy-note { color: var(--text-dim); }
-html:where([data-theme]:not([data-theme="retro"])) :is(.rx-brand, .station-info h2, .mini-name) { color: var(--text-primary); }
-html:where([data-theme]:not([data-theme="retro"])) :is(.rx-model, .dial-caption, .rx-mhz, .rx-tick, .station-info p, .volume-box, .sleep-box, .eq-slider, .mini-meta, .audio-diagnostics, .sheet-header > span) { color: var(--text-dim); }
-html:where([data-theme]:not([data-theme="retro"])) .rx-onair {
+html:where([data-theme]) .proxy-note { color: var(--text-dim); }
+html:where([data-theme]) :is(.rx-brand, .station-info h2, .mini-name) { color: var(--text-primary); }
+html:where([data-theme]) :is(.rx-model, .dial-caption, .rx-mhz, .rx-tick, .station-info p, .volume-box, .sleep-box, .eq-slider, .mini-meta, .audio-diagnostics, .sheet-header > span) { color: var(--text-dim); }
+html:where([data-theme]) .rx-onair {
   color: var(--text-dim); background: var(--theme-input); border-color: var(--glass-border);
 }
-html:where([data-theme]:not([data-theme="retro"])) .rx-onair-dot { background: var(--text-dim); }
-html:where([data-theme]:not([data-theme="retro"])) .rx-onair[data-state="onair"] { color: var(--accent); border-color: var(--accent); }
-html:where([data-theme]:not([data-theme="retro"])) .rx-onair[data-state="onair"] .rx-onair-dot { background: var(--accent); box-shadow: none; }
-html:where([data-theme]:not([data-theme="retro"])) .rx-onair[data-state="tuning"] .rx-onair-dot { background: var(--accent-2); }
-html:where([data-theme]:not([data-theme="retro"])) .rx-onair[data-state="offline"] { color: var(--theme-danger); }
-html:where([data-theme]:not([data-theme="retro"])) .rx-dial {
+html:where([data-theme]) .rx-onair-dot { background: var(--text-dim); }
+html:where([data-theme]) .rx-onair[data-state="onair"] { color: var(--accent); border-color: var(--accent); }
+html:where([data-theme]) .rx-onair[data-state="onair"] .rx-onair-dot { background: var(--accent); box-shadow: none; }
+html:where([data-theme]) .rx-onair[data-state="tuning"] .rx-onair-dot { background: var(--accent-2); }
+html:where([data-theme]) .rx-onair[data-state="offline"] { color: var(--theme-danger); }
+html:where([data-theme]) .rx-dial {
   color: var(--text-primary); background: var(--theme-input); border-color: var(--glass-border); box-shadow: none;
 }
-html:where([data-theme]:not([data-theme="retro"])) #freqDisplay { color: var(--accent); text-shadow: none; }
-html:where([data-theme]:not([data-theme="retro"])) .rx-scale {
+html:where([data-theme]) #freqDisplay { color: var(--accent); text-shadow: none; }
+html:where([data-theme]) .rx-scale {
   border-color: var(--glass-border);
   background-image: repeating-linear-gradient(90deg, var(--theme-ticks) 0 1px, transparent 1px 2.5%);
 }
-html:where([data-theme]:not([data-theme="retro"])) .rx-needle { background: var(--accent); box-shadow: none; }
-html:where([data-theme]:not([data-theme="retro"])) .dial-level { border-color: var(--glass-border); }
-html:where([data-theme]:not([data-theme="retro"])) .dial-level > span { color: var(--text-dim); }
-html:where([data-theme]:not([data-theme="retro"])) .led-viz span { background: var(--accent); }
-html:where([data-theme]:not([data-theme="retro"])) #main-logo { background: var(--theme-art); border-color: var(--glass-border); }
-html:where([data-theme]:not([data-theme="retro"])) .nav-btn {
+html:where([data-theme]) .rx-needle { background: var(--accent); box-shadow: none; }
+html:where([data-theme]) .dial-level { border-color: var(--glass-border); }
+html:where([data-theme]) .dial-level > span { color: var(--text-dim); }
+html:where([data-theme]) .led-viz span { background: var(--accent); }
+html:where([data-theme]) #main-logo { background: var(--theme-art); border-color: var(--glass-border); }
+html:where([data-theme]) .nav-btn {
   color: var(--text-primary); background: var(--theme-control); border-color: var(--glass-border); box-shadow: none;
 }
-html:where([data-theme]:not([data-theme="retro"])) :is(.play-trigger, .mini-play) {
+html:where([data-theme]) :is(.play-trigger, .mini-play) {
   background: var(--theme-strong); color: var(--theme-strong-text); border: 0; box-shadow: none;
 }
-html:where([data-theme]:not([data-theme="retro"])) :is(.mute-btn, .tool-btn, .eq-toggle, .preset-btn, .np-close, .sleep-box .filter-select) {
+html:where([data-theme]) :is(.mute-btn, .tool-btn, .eq-toggle, .preset-btn, .np-close, .sleep-box .filter-select) {
   color: var(--text-primary); background: var(--theme-control); border-color: var(--glass-border);
 }
-html:where([data-theme]:not([data-theme="retro"])) :is(.tool-btn[aria-pressed="true"], .eq-toggle[aria-expanded="true"], .preset-btn.active) {
+html:where([data-theme]) :is(.tool-btn[aria-pressed="true"], .eq-toggle[aria-expanded="true"], .preset-btn.active) {
   color: var(--accent); background: var(--theme-active); border-color: var(--accent);
 }
-html:where([data-theme]:not([data-theme="retro"])) .mute-btn.muted { color: var(--accent); }
-html:where([data-theme]:not([data-theme="retro"])) .player-tools { border-color: var(--glass-border); }
-html:where([data-theme]:not([data-theme="retro"])) .eq-container { background: var(--theme-input); border-color: var(--glass-border); }
-html:where([data-theme]:not([data-theme="retro"])) .audio-diag { color: var(--text-dim); background: var(--theme-input); }
-html:where([data-theme]:not([data-theme="retro"])) .receiver-footer { display: none; }
-html:where([data-theme]:not([data-theme="retro"])) .tab-bar { background: var(--sidebar-bg); border-color: var(--glass-border); }
-html:where([data-theme]:not([data-theme="retro"])) .tab-btn { color: var(--text-dim); }
-html:where([data-theme]:not([data-theme="retro"])) .tab-btn.active { color: var(--accent); background: var(--theme-active); }
-html:where([data-theme]:not([data-theme="retro"])) .mini-player {
+html:where([data-theme]) .mute-btn.muted { color: var(--accent); }
+html:where([data-theme]) .player-tools { border-color: var(--glass-border); }
+html:where([data-theme]) .eq-container { background: var(--theme-input); border-color: var(--glass-border); }
+html:where([data-theme]) .audio-diag { color: var(--text-dim); background: var(--theme-input); }
+html:where([data-theme]) .receiver-footer { display: none; }
+html:where([data-theme]) .tab-bar { background: var(--sidebar-bg); border-color: var(--glass-border); }
+html:where([data-theme]) .tab-btn { color: var(--text-dim); }
+html:where([data-theme]) .tab-btn.active { color: var(--accent); background: var(--theme-active); }
+html:where([data-theme]) .mini-player {
   background: var(--panel); border-color: var(--glass-border); box-shadow: 0 6px 22px var(--theme-shadow);
 }
-html:where([data-theme]:not([data-theme="retro"])) .mini-btn { color: var(--text-primary); }
-html:where([data-theme]:not([data-theme="retro"])) .np-sheet { background: var(--bg-dark); }
-html:where([data-theme]:not([data-theme="retro"])) :is(.sidebar, .player-hero, .province-chips) {
+html:where([data-theme]) .mini-btn { color: var(--text-primary); }
+html:where([data-theme]) .np-sheet { background: var(--bg-dark); }
+html:where([data-theme]) :is(.sidebar, .player-hero, .province-chips) {
   scrollbar-color: var(--glass-border) transparent;
 }
 @media (hover: hover) {
-  html:where([data-theme]:not([data-theme="retro"])) .station-card:hover { background: var(--glass); border-color: var(--accent); }
-  html:where([data-theme]:not([data-theme="retro"])) .station-card.active:hover { background: var(--theme-active); }
-  html:where([data-theme]:not([data-theme="retro"])) :is(.fav-btn, .tool-btn, .eq-toggle, .preset-btn):hover {
+  html:where([data-theme]) .station-card:hover { background: var(--glass); border-color: var(--accent); }
+  html:where([data-theme]) .station-card.active:hover { background: var(--theme-active); }
+  html:where([data-theme]) :is(.fav-btn, .tool-btn, .eq-toggle, .preset-btn):hover {
     color: var(--accent); background: var(--theme-active);
   }
-  html:where([data-theme]:not([data-theme="retro"])) .nav-btn:hover { border-color: var(--accent); }
+  html:where([data-theme]) .nav-btn:hover { border-color: var(--accent); }
 }
 
-/* STUDIO — an editorial listening room: serif headlines, a flat directory,
-   generous station identity, and a small frequency caption below it. */
-html[data-theme="studio"] .brand-mark { border-radius: 50%; border: 0; }
-html[data-theme="studio"] .wordmark { letter-spacing: -.035em; font-size: 21px; }
-html[data-theme="studio"] .wordmark span { font-weight: 600; }
-html[data-theme="studio"] .player-hero { background: #f1f1eb; }
-html[data-theme="studio"] :is(.stage-heading h2, .directory-title) { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.035em; }
-html[data-theme="studio"] .stage-heading h2 { font-size: clamp(32px, 3.2vw, 46px); }
-html[data-theme="studio"] .now-playing-container {
-  display: flex; flex-direction: column; max-width: 550px; background: #fffefa;
-  border: 1px solid #d8d9d1; border-radius: 2px; box-shadow: 0 12px 34px #29302109;
+/* The player and its miniature in the picker share the same surface pattern. */
+[data-theme="atlas"], .swatch-atlas {
+  --pattern: repeating-radial-gradient(ellipse at 110% -40%, transparent 0 16px, #83b7ad30 17px, transparent 18px 24px);
 }
-html[data-theme="studio"] .rx-face { order: 0; border-bottom: 2px solid #28303a; padding-bottom: 18px; }
-html[data-theme="studio"] .rx-brand { font-size: 12px; letter-spacing: .14em; }
-html[data-theme="studio"] .rx-model { font-size: 8px; letter-spacing: .08em; }
-html[data-theme="studio"] .rx-onair { border-radius: 2px; padding: 7px 9px; }
-html[data-theme="studio"] .station-identity { order: 1; gap: 20px; padding: 29px 0 23px; }
-html[data-theme="studio"] #main-logo { width: 88px; height: 88px; border: 0; border-radius: 2px; box-shadow: none; }
-html[data-theme="studio"] .station-info h2 { font-size: 25px; font-weight: 500; letter-spacing: -.04em; }
-html[data-theme="studio"] .station-info p { line-height: 1.65; }
-html[data-theme="studio"] .rx-dial {
-  order: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 12px 0 17px; margin-bottom: 20px; border: 0; border-bottom: 1px solid #d6d7d2; border-radius: 0; background: transparent;
+[data-theme="patrika"], .swatch-patrika {
+  --pattern: repeating-linear-gradient(0deg, transparent 0 25px, #66523615 25px 26px);
 }
-html[data-theme="studio"] .dial-caption { display: block; font-size: 9px; letter-spacing: .12em; }
-html[data-theme="studio"] .dial-caption span + span { display: none; }
-html[data-theme="studio"] .rx-freq { margin: 0; gap: 8px; }
-html[data-theme="studio"] #freqDisplay { font: 500 29px/1.15 var(--mono); letter-spacing: -.05em; }
-html[data-theme="studio"] :is(.rx-scale, .dial-level) { display: none; }
-html[data-theme="studio"] .receiver-playback { order: 3; display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 0 0 20px; }
-html[data-theme="studio"] .main-controls { padding: 0; gap: 26px; }
-html[data-theme="studio"] .play-trigger { width: 76px; height: 76px; }
-html[data-theme="studio"] .nav-btn { width: 46px; height: 46px; background: none; }
-html[data-theme="studio"] .volume-box { width: 100%; max-width: 330px; margin: 0 auto; }
-html[data-theme="studio"] .mute-btn { background: none; }
-html[data-theme="studio"] .player-tools { order: 4; padding-top: 15px; }
-html[data-theme="studio"] .tool-btn { background: none; border: 0; font-size: 12px; }
-html[data-theme="studio"] .receiver-settings { order: 5; }
-html[data-theme="studio"] .eq-container { order: 6; }
-html[data-theme="studio"] .eq-presets { order: 7; }
-html[data-theme="studio"] .audio-diagnostics { order: 8; margin-top: 18px; }
-html[data-theme="studio"] .stations-container { gap: 0; }
-html[data-theme="studio"] .station-card { border: 0; border-bottom: 1px solid #ddded6; border-radius: 0; background: transparent; }
-html[data-theme="studio"] .station-select { min-height: 78px; }
-html[data-theme="studio"] .station-card img { border-radius: 50%; width: 48px; height: 48px; }
-html[data-theme="studio"] .station-card .name { font-weight: 500; }
-html[data-theme="studio"] .freq-badge { border: 0; padding: 2px 5px; }
-html[data-theme="studio"] .recent-container .station-card { border: 1px solid #d6d7d2; border-radius: 4px; }
-html[data-theme="studio"] .mini-player { border-radius: 4px; }
-html[data-theme="studio"] .tab-btn.active { background: none; box-shadow: inset 0 -3px var(--accent); border-radius: 0; }
+[data-theme="vinyl"], .swatch-vinyl {
+  --pattern: repeating-radial-gradient(circle at 95% 8%, transparent 0 5px, #ffbc9f18 6px, transparent 7px 10px);
+}
+[data-theme="dhaka"], .swatch-dhaka {
+  --pattern: repeating-linear-gradient(45deg, transparent 0 9px, #ed997a36 9px 12px, transparent 12px 22px), repeating-linear-gradient(-45deg, transparent 0 9px, #ed997a36 9px 12px, transparent 12px 22px);
+}
+[data-theme="ticket"], .swatch-ticket {
+  --pattern: radial-gradient(#326f5128 1px, transparent 1.5px);
+  --pattern-size: 8px 8px;
+}
+.theme-swatch, html[data-theme] .player-hero {
+  color: var(--text-primary);
+  background: var(--pattern) var(--bg-dark);
+  background-size: var(--pattern-size, auto);
+}
+.theme-swatch { border: 1px solid var(--text-dim); }
+html[data-theme] .now-playing-container {
+  background: var(--panel); border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 32px var(--theme-shadow);
+}
+html[data-theme] .rx-face { color: var(--text-primary); }
+html[data-theme] #main-logo { background: var(--theme-art); }
+html[data-theme] .stage-heading h2 { color: var(--text-primary); }
+html[data-theme] .rx-dial { background: var(--bg-dark); }
+html[data-theme] :is(.filter-toggle,.theme-dialog) { color: var(--text-primary); background: var(--panel); }
+html[data-theme] .theme-option { color: var(--text-primary); background: var(--panel); }
+html[data-theme] .theme-option[aria-pressed="true"] { background: var(--theme-active); border-color: var(--accent); }
 
-/* MIDNIGHT — OLED and mint. The dial and transport sit side by side on
-   desktop, with a compact list and a deliberately quiet, flat console. */
-html[data-theme="midnight"] .brand-mark { border-color: #325640; background: #0c2416; border-radius: 12px; }
-html[data-theme="midnight"] .wordmark { letter-spacing: .06em; }
-html[data-theme="midnight"] .player-hero { background: #030605; }
-html[data-theme="midnight"] .stage-heading h2 { font-size: clamp(29px, 2.8vw, 38px); font-weight: 700; letter-spacing: -.045em; }
-html[data-theme="midnight"] .now-playing-container {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(174px, .95fr); column-gap: 18px;
-  max-width: 650px; background: #0b110d; border: 1px solid #2b4535; border-radius: 18px; box-shadow: 0 18px 48px #0005;
-}
-html[data-theme="midnight"] .rx-face { grid-column: 1 / -1; grid-row: 1; border-bottom: 1px solid #23362a; padding-bottom: 15px; }
-html[data-theme="midnight"] .rx-brand { font: 600 11px var(--mono); letter-spacing: .15em; }
-html[data-theme="midnight"] .rx-model { font-size: 8px; }
-html[data-theme="midnight"] .rx-onair { border-radius: 99px; font-size: 9px; }
-html[data-theme="midnight"] .station-identity { grid-column: 1 / -1; grid-row: 2; padding: 23px 0; gap: 15px; }
-html[data-theme="midnight"] #main-logo { width: 64px; height: 64px; border: 0; border-radius: 50%; box-shadow: none; }
-html[data-theme="midnight"] .station-info h2 { font-size: 22px; font-weight: 700; }
-html[data-theme="midnight"] .rx-dial { grid-column: 1; grid-row: 3; align-self: center; padding: 0; border: 0; background: none; }
-html[data-theme="midnight"] .dial-caption { font-size: 8px; }
-html[data-theme="midnight"] .dial-caption span + span { display: none; }
-html[data-theme="midnight"] .rx-freq { justify-content: flex-start; gap: 7px; flex-wrap: wrap; margin-top: 6px; }
-html[data-theme="midnight"] #freqDisplay { font-size: 45px; line-height: 1.1; letter-spacing: -.07em; }
-html[data-theme="midnight"] .rx-mhz { font-size: 9px; }
-html[data-theme="midnight"] .rx-scale { display: none; }
-html[data-theme="midnight"] .dial-level { margin-top: 12px; padding-top: 7px; gap: 7px; }
-html[data-theme="midnight"] .dial-level > span { font-size: 7px; }
-html[data-theme="midnight"] .led-viz { height: 22px; gap: 3px; }
-html[data-theme="midnight"] .receiver-playback { grid-column: 2; grid-row: 3; display: flex; flex-direction: column; gap: 7px; padding: 0; align-items: stretch; }
-html[data-theme="midnight"] .main-controls { padding: 0; gap: 10px; }
-html[data-theme="midnight"] .nav-btn { width: 44px; height: 44px; border: 0; background: none; font-size: 14px; }
-html[data-theme="midnight"] .play-trigger { width: 62px; height: 62px; font-size: 19px; }
-html[data-theme="midnight"] .volume-box { margin: 0; gap: 7px; }
-html[data-theme="midnight"] .mute-btn { width: 44px; height: 44px; background: none; }
-html[data-theme="midnight"] .player-tools { grid-column: 1 / -1; grid-row: 4; margin-top: 22px; }
-html[data-theme="midnight"] .receiver-settings { grid-column: 1 / -1; grid-row: 5; }
-html[data-theme="midnight"] .eq-container { grid-column: 1 / -1; grid-row: 6; }
-html[data-theme="midnight"] .eq-presets { grid-column: 1 / -1; grid-row: 7; }
-html[data-theme="midnight"] .audio-diagnostics { grid-column: 1 / -1; grid-row: 8; }
-html[data-theme="midnight"] :is(.tool-btn, .eq-toggle, .preset-btn, .sleep-box .filter-select) { border-radius: 8px; }
-html[data-theme="midnight"] .stations-container { gap: 4px; }
-html[data-theme="midnight"] .station-card { min-height: 65px; border-radius: 8px; border-color: #1f3026; }
-html[data-theme="midnight"] .station-select { min-height: 63px; padding-block: 8px; gap: 11px; }
-html[data-theme="midnight"] .station-card img { width: 40px; height: 40px; border-radius: 50%; }
-html[data-theme="midnight"] .station-card .name { font-size: 13px; }
-html[data-theme="midnight"] .location { margin-top: 3px; font-size: 10px; }
-html[data-theme="midnight"] .freq-badge { font-size: 9px; border: 0; border-radius: 3px; }
-html[data-theme="midnight"] .mini-player { border-radius: 16px; background: #0c1710; border-color: #3f6650; }
-html[data-theme="midnight"] .tab-bar { background: #030605; }
-html[data-theme="midnight"] .tab-btn.active { border-radius: 12px; }
-html[data-theme="midnight"] .np-close { border-radius: 50%; }
+[data-theme="atlas"] .rx-dial { border-left: 4px solid var(--accent); }
+[data-theme="atlas"] .stage-heading h2 { font-family: var(--mono); }
+[data-theme="atlas"] .station-card { border-radius: 2px 14px 2px 2px; }
 
-/* AURORA — album-first and atmospheric. The artwork leads, frequency is a
-   quiet caption, and stations become a two-column image-led collection. */
-html[data-theme="aurora"] .site-header { background: #13192c; }
-html[data-theme="aurora"] .brand-mark { border-radius: 14px; background: #34324f; border-color: #696792; }
-html[data-theme="aurora"] .wordmark { letter-spacing: .08em; }
-html[data-theme="aurora"] .player-hero {
-  background: radial-gradient(ellipse at 0% 20%, #49337477, transparent 66%), radial-gradient(ellipse at 100% 85%, #1d5a6c66, transparent 62%), #12182b;
-}
-html[data-theme="aurora"] .stage-heading { text-align: center; }
-html[data-theme="aurora"] .stage-heading h2 { font-size: clamp(30px, 2.7vw, 39px); }
-html[data-theme="aurora"] .now-playing-container {
-  display: flex; flex-direction: column; max-width: 500px;
-  background: linear-gradient(145deg, #3a3655eb, #252f49f2 62%, #203e4cf2);
-  border: 1px solid #65708e; border-radius: 26px; box-shadow: 0 24px 60px #05091f66, inset 0 1px #ffffff22;
-}
-html[data-theme="aurora"] .rx-face { order: 0; padding-bottom: 20px; }
-html[data-theme="aurora"] .rx-brand { font-size: 11px; letter-spacing: .14em; }
-html[data-theme="aurora"] .rx-model { font-size: 8px; }
-html[data-theme="aurora"] .rx-onair { border-radius: 99px; background: #202640; }
-html[data-theme="aurora"] .station-identity { order: 1; flex-direction: column; gap: 21px; padding: 0 0 14px; text-align: center; }
-html[data-theme="aurora"] .artwork-card { position: relative; isolation: isolate; }
-html[data-theme="aurora"] .artwork-card::before {
-  content: ''; position: absolute; inset: -8px; border-radius: 25px; z-index: -1;
-  background: linear-gradient(140deg, #cbb4ff55, #85e1ec33); pointer-events: none;
-}
-html[data-theme="aurora"] #main-logo {
-  width: clamp(160px, 18vw, 206px); height: clamp(160px, 18vw, 206px);
-  border: 0; border-radius: 18px; box-shadow: 0 16px 30px #080e2c66;
-}
-html[data-theme="aurora"] .station-info { width: 100%; }
-html[data-theme="aurora"] .station-info h2 { font-size: 24px; font-weight: 700; letter-spacing: -.035em; }
-html[data-theme="aurora"] .station-info p { max-width: 340px; margin: 7px auto 0; line-height: 1.6; }
-html[data-theme="aurora"] .rx-dial { order: 2; border: 0; padding: 0 0 17px; background: none; }
-html[data-theme="aurora"] :is(.dial-caption, .rx-scale, .dial-level) { display: none; }
-html[data-theme="aurora"] .rx-freq { margin: 0; gap: 8px; }
-html[data-theme="aurora"] #freqDisplay { font-size: 24px; font-weight: 400; letter-spacing: -.03em; color: var(--accent-2); }
-html[data-theme="aurora"] .rx-mhz { font-size: 9px; }
-html[data-theme="aurora"] .receiver-playback { order: 3; display: flex; flex-direction: column; align-items: stretch; padding: 0 0 16px; gap: 13px; }
-html[data-theme="aurora"] .main-controls { padding: 0; gap: 30px; }
-html[data-theme="aurora"] .play-trigger { width: 70px; height: 70px; box-shadow: 0 7px 22px #bba2ff22; }
-html[data-theme="aurora"] .nav-btn { border: 0; background: none; }
-html[data-theme="aurora"] .volume-box { width: 100%; max-width: 310px; margin: 0 auto; }
-html[data-theme="aurora"] .mute-btn { background: none; }
-html[data-theme="aurora"] .player-tools { order: 4; }
-html[data-theme="aurora"] .receiver-settings { order: 5; }
-html[data-theme="aurora"] .eq-container { order: 6; border-radius: 12px; }
-html[data-theme="aurora"] .eq-presets { order: 7; }
-html[data-theme="aurora"] .audio-diagnostics { order: 8; }
-html[data-theme="aurora"] :is(.tool-btn, .eq-toggle, .preset-btn, .filter-select, .sleep-box .filter-select) { border-radius: 12px; }
-html[data-theme="aurora"] .search-container input { border-radius: 13px; }
-html[data-theme="aurora"] .province-chip { border-radius: 99px; }
-html[data-theme="aurora"] .stations-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-html[data-theme="aurora"] .station-card {
-  position: relative; flex-direction: column; align-items: stretch; gap: 0; padding: 12px;
-  border-radius: 18px; background: #20283e; border-color: #39465f;
-}
-html[data-theme="aurora"] .station-select { flex-direction: column; align-items: stretch; gap: 12px; width: 100%; min-height: 0; padding: 0; border-radius: 12px; }
-html[data-theme="aurora"] .station-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 11px; }
-html[data-theme="aurora"] .station-card-info { flex: 1; width: 100%; }
-html[data-theme="aurora"] .station-card .name { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 39px; font-size: 14px; line-height: 1.4; }
-html[data-theme="aurora"] .location { display: block; margin-top: 7px; }
-html[data-theme="aurora"] .freq-badge { display: inline-block; margin-bottom: 4px; border-radius: 4px; }
-html[data-theme="aurora"] .loc-text { display: block; font-size: 10px; }
-html[data-theme="aurora"] .station-card .fav-btn {
-  position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; margin: 0;
-  border: 1px solid #8191b4; border-radius: 50%; background: #151e38ed; color: #f0e9ff;
-}
-html[data-theme="aurora"] .station-card .fav-btn.favorited { background: #d3c2ff; color: #251948; border-color: #d3c2ff; }
-html[data-theme="aurora"] .station-card.active { box-shadow: inset 0 0 0 1px var(--accent); }
-html[data-theme="aurora"] .eq-bars { position: absolute; top: 23px; left: 20px; padding: 8px; height: 32px; border-radius: 9px; background: #151e38ed; margin: 0; }
-html[data-theme="aurora"] .recent-container { gap: 12px; padding-bottom: 12px; }
-html[data-theme="aurora"] .recent-container .station-card { flex-basis: 150px; }
-html[data-theme="aurora"] .recent-container .station-card .fav-btn { top: 15px; right: 15px; }
-html[data-theme="aurora"] .mini-player { border-radius: 16px; background: #29324c; border-color: #7887ac; }
-html[data-theme="aurora"] .mini-player img { border-radius: 8px; }
-html[data-theme="aurora"] .np-sheet { background: radial-gradient(ellipse at 0% 0%, #443764 0%, transparent 60%), #151d33; }
-html[data-theme="aurora"] .np-close { border-radius: 50%; }
-
-/* POP — a bright, graphic radio club. Chunky square controls, warm paper,
-   offset ink shadows and compact colored cards give it a different rhythm. */
-html[data-theme="pop"] .site-header { background: #ffdf67; border-bottom: 2px solid #393326; }
-html[data-theme="pop"] .brand-mark { border: 2px solid #393326; border-radius: 4px; background: #ff7955; color: #28251c; box-shadow: 3px 3px #393326; }
-html[data-theme="pop"] .wordmark { font-size: 21px; font-weight: 800; letter-spacing: -.035em; }
-html[data-theme="pop"] .wordmark span { color: #28251c; font-weight: 800; }
-html[data-theme="pop"] .header-note b { color: #28251c; border: 2px solid #393326; border-radius: 0; background: #fff9e9; box-shadow: 3px 3px #393326; }
-html[data-theme="pop"] .player-hero {
-  background: radial-gradient(#8b651a40 1px, transparent 1px) 0 0 / 14px 14px, #ffe27d;
-}
-html[data-theme="pop"] .stage-heading h2 { font-size: clamp(33px, 3.5vw, 48px); font-weight: 800; letter-spacing: -.055em; }
-html[data-theme="pop"] .section-eyebrow { color: #6c491b; font-weight: 700; }
-html[data-theme="pop"] .now-playing-container {
-  display: flex; flex-direction: column; max-width: 570px;
-  background: #fff9e9; border: 2px solid #393326; border-radius: 4px; box-shadow: 7px 7px 0 #393326;
-}
-html[data-theme="pop"] .rx-face { order: 0; padding-bottom: 16px; border-bottom: 2px solid #393326; }
-html[data-theme="pop"] .rx-brand { font-size: 20px; letter-spacing: -.04em; }
-html[data-theme="pop"] .rx-model { font-size: 8px; }
-html[data-theme="pop"] .rx-onair { border: 2px solid #393326; border-radius: 3px; color: #393326; background: #ffecab; font-weight: 700; }
-html[data-theme="pop"] .station-identity { order: 1; gap: 18px; padding: 23px 0; }
-html[data-theme="pop"] #main-logo { width: 80px; height: 80px; border: 2px solid #393326; border-radius: 2px; box-shadow: 4px 4px #393326; }
-html[data-theme="pop"] .station-info h2 { font-size: 25px; font-weight: 800; letter-spacing: -.035em; }
-html[data-theme="pop"] .rx-dial {
-  order: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  border: 2px solid #393326; border-radius: 0; background: #ffe36d; padding: 13px 16px; margin-bottom: 23px;
-}
-html[data-theme="pop"] .dial-caption { display: block; color: #564423; font-size: 9px; font-weight: 700; }
-html[data-theme="pop"] .dial-caption span + span { display: none; }
-html[data-theme="pop"] .rx-freq { margin: 0; gap: 7px; }
-html[data-theme="pop"] #freqDisplay { color: #28251c; font-family: inherit; font-size: 41px; font-weight: 800; letter-spacing: -.06em; }
-html[data-theme="pop"] .rx-mhz { color: #564423; font-size: 9px; }
-html[data-theme="pop"] :is(.rx-scale, .dial-level) { display: none; }
-html[data-theme="pop"] .receiver-playback { order: 3; padding-bottom: 19px; }
-html[data-theme="pop"] .main-controls { gap: 17px; }
-html[data-theme="pop"] .play-trigger { width: 70px; height: 70px; border: 2px solid #393326; border-radius: 14px; box-shadow: 4px 4px #393326; }
-html[data-theme="pop"] .nav-btn { width: 44px; height: 44px; border: 2px solid #393326; border-radius: 6px; box-shadow: 3px 3px #393326; background: #fffdf5; }
-html[data-theme="pop"] .mute-btn { background: none; }
-html[data-theme="pop"] .player-tools { order: 4; border-top: 2px solid #393326; gap: 9px; }
-html[data-theme="pop"] :is(.tool-btn, .eq-toggle, .preset-btn) { border: 2px solid #393326; border-radius: 3px; box-shadow: 2px 2px #393326; font-weight: 600; }
-html[data-theme="pop"] .receiver-settings { order: 5; }
-html[data-theme="pop"] .eq-container { order: 6; border: 2px solid #393326; border-radius: 0; }
-html[data-theme="pop"] .eq-presets { order: 7; }
-html[data-theme="pop"] .audio-diagnostics { order: 8; margin-top: 17px; }
-html[data-theme="pop"] .search-container input { border: 2px solid #393326; border-radius: 3px; }
-html[data-theme="pop"] .province-chip { border: 1px solid #393326; border-radius: 3px; }
-html[data-theme="pop"] .province-chip.active { color: #28251c; border-color: #393326; background: #ffe36d; box-shadow: 2px 2px #393326; }
-html[data-theme="pop"] .stations-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; padding-bottom: 20px; }
-html[data-theme="pop"] .station-card {
-  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0;
-  padding: 12px; border: 2px solid #393326; border-radius: 4px; box-shadow: 3px 3px #393326;
-}
-html[data-theme="pop"] .station-card:nth-child(4n + 1) { background: #fff0b1; }
-html[data-theme="pop"] .station-card:nth-child(4n + 2) { background: #ffe3d7; }
-html[data-theme="pop"] .station-card:nth-child(4n + 3) { background: #dceee2; }
-html[data-theme="pop"] .station-card:nth-child(4n + 4) { background: #fffcf0; }
-html[data-theme="pop"] .station-select { flex-direction: column; align-items: flex-start; gap: 13px; width: 100%; min-height: 0; padding: 0; }
-html[data-theme="pop"] .station-card img { width: 56px; height: 56px; border: 1px solid #393326; border-radius: 2px; }
-html[data-theme="pop"] .station-card-info { width: 100%; }
-html[data-theme="pop"] .station-card .name { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 39px; font-weight: 800; line-height: 1.4; }
-html[data-theme="pop"] .location { display: block; margin-top: 6px; }
-html[data-theme="pop"] .freq-badge { display: inline-block; margin-bottom: 5px; color: #28251c; border-color: #b9a77d; background: #fffaf0; }
-html[data-theme="pop"] .loc-text { display: block; font-size: 10px; }
-html[data-theme="pop"] .station-card .fav-btn { position: absolute; top: 11px; right: 7px; width: 44px; height: 44px; margin: 0; border-radius: 50%; color: #3f3524; }
-html[data-theme="pop"] .station-card .fav-btn.favorited { color: #28251c; background: #ff7955; border: 2px solid #393326; }
-html[data-theme="pop"] .station-card.active { border-color: #393326; background: #ffe36d; box-shadow: 3px 3px #393326, inset 0 0 0 2px #393326; }
-html[data-theme="pop"] .station-card.active .name { color: #28251c; }
-html[data-theme="pop"] .eq-bars { position: absolute; top: 60px; right: 22px; height: 14px; }
-html[data-theme="pop"] .eq-bars i { background: #9b3426; }
-html[data-theme="pop"] .recent-container { gap: 13px; padding-bottom: 13px; }
-html[data-theme="pop"] .recent-container .station-card { flex-basis: 180px; }
-html[data-theme="pop"] .mini-player { background: #fff4ce; border: 2px solid #393326; border-radius: 4px; box-shadow: 4px 4px #393326; }
-html[data-theme="pop"] .mini-play { border: 2px solid #393326; border-radius: 9px; }
-html[data-theme="pop"] .tab-bar { border-top: 2px solid #393326; }
-html[data-theme="pop"] .tab-btn.active { color: #28251c; background: #ffe36d; border-radius: 3px; }
-html[data-theme="pop"] .np-sheet { background: #ffe27d; }
-html[data-theme="pop"] .np-close { border: 2px solid #393326; border-radius: 4px; background: #fff9e9; box-shadow: 3px 3px #393326; }
-
-/* Layout adaptations. Only desktop reverses the directory/player order;
-   the mobile receiver continues to use the existing accessible sheet. */
+html[data-theme="patrika"] .now-playing-container { border-radius: 0; border-top: 5px double var(--text-primary); }
+[data-theme="patrika"] :is(.directory-title,.stage-heading h2,.station-info h2,.station-card .name) { font-family: Georgia, serif; }
+[data-theme="patrika"] .stations-container { gap: 0; }
+html[data-theme="patrika"] .station-card { border-width: 0 0 1px; border-radius: 0; }
 @media (min-width: 1024px) {
-  html[data-theme="studio"] .app-layout { grid-template-columns: minmax(360px, .95fr) minmax(0, 1.05fr); }
-  html[data-theme="studio"] .sidebar { order: 1; border-left: 0; border-right: 1px solid var(--glass-border); }
-  html[data-theme="studio"] .player-hero { order: 2; padding-inline: 34px; }
-  html[data-theme="studio"] .now-playing-container { padding: 25px; }
-  html[data-theme="midnight"] .app-layout { grid-template-columns: minmax(0, 1.15fr) minmax(360px, .85fr); }
-  html[data-theme="midnight"] .now-playing-container { padding: 24px; }
-  html[data-theme="aurora"] .app-layout { grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); }
-  html[data-theme="aurora"] .player-hero { gap: 20px; padding-inline: 36px; }
-  html[data-theme="aurora"] .now-playing-container { padding: 24px; }
-  html[data-theme="pop"] .app-layout { grid-template-columns: minmax(0, 1.06fr) minmax(360px, .94fr); }
-  html[data-theme="pop"] .sidebar { border-left: 2px solid #393326; }
-  html[data-theme="pop"] .player-hero { padding-right: 45px; }
-  html[data-theme="pop"] .now-playing-container { padding: 23px; }
-}
-@media (min-width: 1400px) {
-  html[data-theme="aurora"] .stations-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  html[data-theme="pop"] .stations-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (min-width: 600px) and (max-width: 1023px) {
-  html[data-theme="aurora"] .stations-container,
-  html[data-theme="pop"] .stations-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 1023px) {
-  html[data-theme="studio"] .wordmark,
-  html[data-theme="pop"] .wordmark { font-size: 18px; }
-  html[data-theme="studio"] .np-sheet .now-playing-container { padding: 20px; border-radius: 3px; }
-  html[data-theme="studio"] .station-identity { gap: 16px; padding-top: 24px; }
-  html[data-theme="studio"] #main-logo { width: 72px; height: 72px; }
-  html[data-theme="studio"] .station-info h2 { font-size: 22px; }
-  html[data-theme="midnight"] .np-sheet .now-playing-container { padding: 21px; border-radius: 19px; }
-  html[data-theme="aurora"] .np-sheet .now-playing-container { padding: 22px; border-radius: 24px; }
-  html[data-theme="aurora"] #main-logo { width: min(48vw, 200px); height: min(48vw, 200px); }
-  html[data-theme="aurora"] .station-info h2 { font-size: 24px; }
-  html[data-theme="aurora"] .stations-container { gap: 11px; }
-  html[data-theme="aurora"] .station-card { padding: 10px; border-radius: 15px; }
-  html[data-theme="aurora"] .station-card .fav-btn { top: 15px; right: 15px; }
-  html[data-theme="pop"] .np-sheet .now-playing-container { padding: 20px; border-radius: 4px; }
-  html[data-theme="pop"] .receiver-playback { display: flex; flex-direction: column; gap: 15px; }
-  html[data-theme="pop"] .main-controls { padding: 0; gap: 22px; }
-  html[data-theme="pop"] .volume-box { width: 100%; margin: 0 auto; }
-  html[data-theme="pop"] .station-info h2 { font-size: 22px; }
-  html[data-theme="pop"] .stations-container { gap: 12px; padding-right: 15px; }
-}
-@media (max-width: 479px) {
-  html[data-theme="midnight"] .now-playing-container { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
-  html[data-theme="midnight"] .rx-dial { grid-column: 1; grid-row: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0 17px; border-top: 1px solid #23362a; }
-  html[data-theme="midnight"] .rx-freq { margin: 0; flex-wrap: nowrap; gap: 6px; }
-  html[data-theme="midnight"] #freqDisplay { font-size: 35px; }
-  html[data-theme="midnight"] .dial-level { display: none; }
-  html[data-theme="midnight"] .receiver-playback { grid-column: 1; grid-row: 4; gap: 10px; }
-  html[data-theme="midnight"] .main-controls { gap: 25px; }
-  html[data-theme="midnight"] .volume-box { width: 100%; max-width: 285px; margin-inline: auto; }
-  html[data-theme="midnight"] .player-tools { grid-row: 5; margin-top: 15px; }
-  html[data-theme="midnight"] .receiver-settings { grid-row: 6; }
-  html[data-theme="midnight"] .eq-container { grid-row: 7; }
-  html[data-theme="midnight"] .eq-presets { grid-row: 8; }
-  html[data-theme="midnight"] .audio-diagnostics { grid-row: 9; }
-  html[data-theme="pop"] .rx-dial { padding-inline: 11px; }
-  html[data-theme="pop"] #freqDisplay { font-size: 34px; }
-  html[data-theme="pop"] .rx-mhz { font-size: 8px; }
-}
-@media (max-width: 359px) {
-  html[data-theme="studio"] .np-sheet .now-playing-container,
-  html[data-theme="midnight"] .np-sheet .now-playing-container,
-  html[data-theme="aurora"] .np-sheet .now-playing-container,
-  html[data-theme="pop"] .np-sheet .now-playing-container { padding: 16px; }
-  html[data-theme="studio"] .station-identity { gap: 12px; }
-  html[data-theme="studio"] #main-logo { width: 58px; height: 58px; }
-  html[data-theme="studio"] .station-info h2,
-  html[data-theme="midnight"] .station-info h2,
-  html[data-theme="pop"] .station-info h2 { font-size: 19px; }
-  html[data-theme="midnight"] #main-logo { width: 52px; height: 52px; }
-  html[data-theme="midnight"] .rx-model { font-size: 7px; }
-  html[data-theme="aurora"] .station-card .name,
-  html[data-theme="pop"] .station-card .name { font-size: 13px; min-height: 37px; }
-  html[data-theme="aurora"] .station-card .fav-btn { top: 13px; right: 13px; }
-  html[data-theme="pop"] .station-card { padding: 10px; }
-  html[data-theme="pop"] .station-card img { width: 48px; height: 48px; }
-  html[data-theme="pop"] .station-card .fav-btn { right: 4px; top: 7px; }
-  html[data-theme="pop"] #main-logo { width: 64px; height: 64px; }
-  html[data-theme="pop"] .station-identity { gap: 13px; }
-  html[data-theme="pop"] .rx-dial { flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
-  html[data-theme="pop"] .dial-caption { font-size: 8px; }
-  html[data-theme="pop"] .tool-btn { padding-inline: 5px; }
+  [data-theme="patrika"] .sidebar { order: 0; }
 }
 
-/* No theme adds ambient animation. Existing playback motion continues to
-   respect the device preference, including when appearance changes. */
-@media (prefers-reduced-motion: reduce) {
-  html:where([data-theme]:not([data-theme="retro"])) :is(.station-card, .play-trigger, .rx-needle, .led-viz span, .np-sheet) { transition: none; }
-  html:where([data-theme]:not([data-theme="retro"])) body.audio-playing .station-card.active .eq-bars i { animation: none; }
+[data-theme="vinyl"] .station-identity { flex-direction: column; text-align: center; }
+html[data-theme="vinyl"] #main-logo {
+  width: 130px; height: 130px; border-radius: 50%; border: 20px solid #19141d;
+  outline: 1px solid var(--glass-border); box-shadow: 0 4px 12px #0005;
 }
+html[data-theme="vinyl"] .now-playing-container { border-radius: 24px; }
+[data-theme="vinyl"] .station-card img { border-radius: 50%; }
+
+html[data-theme="dhaka"] .rx-face { padding-bottom: 14px; border-bottom: 8px solid transparent; border-image: repeating-linear-gradient(45deg,#e7a181 0 4px,#703f51 4px 8px,#f1d4ab 8px 10px) 8; }
+[data-theme="dhaka"] .stage-heading h2 { font-family: Georgia, serif; font-style: italic; }
+[data-theme="dhaka"] .stations-container { grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+[data-theme="dhaka"] .stations-container .station-select { flex-direction: column; align-items: flex-start; }
+[data-theme="dhaka"] .stations-container .station-card-info { max-width: 100%; }
+[data-theme="dhaka"] .stations-container .station-card { align-items: flex-start; }
+
+html[data-theme="ticket"] .now-playing-container { border-radius: 4px; border-top: 6px solid var(--accent); }
+[data-theme="ticket"] :is(.stage-heading h2,.directory-title,.station-card .name) { font-family: var(--mono); }
+html[data-theme="ticket"] .station-card { border-style: dashed; border-radius: 0; }
+[data-theme="ticket"] .station-card .fav-btn { border-left: 1px dashed var(--glass-border); border-radius: 0; }
+html[data-theme="ticket"] .rx-dial { border: 2px dashed var(--glass-border); }

@@ -5,38 +5,43 @@
 
   const STORAGE_KEY = 'moklav-theme';
   const THEMES = {
-    retro: {
-      name: 'Modern Retro', scheme: 'dark', color: '#151713',
-      kicker: 'Old soul. New sound.', tagline: 'Tune into home.',
-      receiver: 'INTERNET RADIO RECEIVER', footer: 'THE MODERN CLASSIC'
+    atlas: {
+      name: 'Himal Atlas', scheme: 'dark', color: '#12272b',
+      kicker: 'Nepali Radio', tagline: 'Himal Atlas.',
+      receiver: 'INTERNET RADIO RECEIVER', footer: 'NEPALI RADIO'
     },
-    studio: {
-      name: 'Studio', scheme: 'light', color: '#f5f3ed',
-      kicker: 'A clearer kind of listening.', tagline: 'Your daily frequency.',
-      receiver: 'NEPALI · LIVE RADIO', footer: 'LESS NOISE. MORE RADIO.'
+    patrika: {
+      name: 'Patrika', scheme: 'light', color: '#f5efe1',
+      kicker: 'Nepali Radio', tagline: 'Patrika.',
+      receiver: 'INTERNET RADIO RECEIVER', footer: 'NEPALI RADIO'
     },
-    midnight: {
-      name: 'Midnight', scheme: 'dark', color: '#030605',
-      kicker: 'After dark. Always home.', tagline: 'Stay on your wavelength.',
-      receiver: 'NIGHT MODE / LIVE RADIO', footer: 'SOUND AFTER HOURS'
+    vinyl: {
+      name: 'Valley Vinyl', scheme: 'dark', color: '#241b2a',
+      kicker: 'Nepali Radio', tagline: 'Valley Vinyl.',
+      receiver: 'INTERNET RADIO RECEIVER', footer: 'NEPALI RADIO'
     },
-    aurora: {
-      name: 'Aurora', scheme: 'dark', color: '#13192c',
-      kicker: 'Find your atmosphere.', tagline: 'A little closer to home.',
-      receiver: 'NEPALI / RADIO FREQUENCIES', footer: 'FOLLOW THE FREQUENCY'
+    dhaka: {
+      name: 'Dhaka Loom', scheme: 'dark', color: '#31212b',
+      kicker: 'Nepali Radio', tagline: 'Dhaka Loom.',
+      receiver: 'INTERNET RADIO RECEIVER', footer: 'NEPALI RADIO'
     },
-    pop: {
-      name: 'Pop', scheme: 'light', color: '#ffdf67',
-      kicker: 'Turn up the good.', tagline: 'Big sounds. Good company.',
-      receiver: 'NEPALI RADIO CLUB', footer: 'GOOD VIBES. ON REPEAT.'
+    ticket: {
+      name: 'Sajha Ticket', scheme: 'light', color: '#e2ede6',
+      kicker: 'Nepali Radio', tagline: 'Sajha Ticket.',
+      receiver: 'INTERNET RADIO RECEIVER', footer: 'NEPALI RADIO'
     }
   };
   const isTheme = key => Object.prototype.hasOwnProperty.call(THEMES, key);
 
+  const legacyThemes = { retro: 'atlas', studio: 'patrika', midnight: 'vinyl', aurora: 'dhaka', pop: 'ticket' };
+  function resolveTheme(key) {
+    return isTheme(key) ? key : Object.prototype.hasOwnProperty.call(legacyThemes, key) ? legacyThemes[key] : null;
+  }
+
   function readPreference() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return isTheme(saved) ? saved : null;
+      return resolveTheme(saved);
     } catch (_) {
       return null;
     }
@@ -45,13 +50,13 @@
   function readPreviewTheme() {
     try {
       const requested = new URLSearchParams(location.search).get('theme');
-      return isTheme(requested) ? requested : null;
+      return resolveTheme(requested);
     } catch (_) {
       return null;
     }
   }
 
-  let currentTheme = readPreviewTheme() || readPreference() || 'retro';
+  let currentTheme = readPreviewTheme() || readPreference() || 'atlas';
 
   function applyDocumentTheme(key) {
     if (!isTheme(key)) return;

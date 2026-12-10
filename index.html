@@ -27,7 +27,7 @@
   <link rel="icon" href="/icons/favicon-32x32.png" type="image/png" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#151713" />
+  <meta name="theme-color" content="#12272b" />
   <script src="themes.js"></script>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
       <div class="header-note"><span>NEPALI RADIO, WHEREVER YOU ARE.</span><b>FM · ONLINE</b></div>
       <button class="appearance-trigger" type="button" data-open-themes aria-label="Change appearance" aria-haspopup="dialog" aria-controls="themeDialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 1.7-4.3l-.6-.6a1.3 1.3 0 0 1 .9-2.2H18a3 3 0 0 0 3-3c0-4.4-4-7.9-9-7.9Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="6.9" r=".8"/><circle cx="15.4" cy="7.6" r=".8"/></svg>
-        <span class="theme-trigger-copy"><span>Themes</span><small id="themeCurrentName">Modern Retro</small></span>
+        <span class="theme-trigger-copy"><span>Themes</span><small id="themeCurrentName">Himal Atlas</small></span>
       </button>
     </div>
   </header>
@@ -192,14 +192,14 @@
   </div>
 
   <dialog id="themeDialog" class="theme-dialog" aria-labelledby="themeDialogTitle" aria-describedby="themeDialogDescription">
-    <div class="theme-dialog-header"><div><p class="section-eyebrow">MAKE IT YOURS</p><h2 id="themeDialogTitle">A mood for every station.</h2></div><button id="themeClose" class="theme-close" type="button" aria-label="Close appearance chooser"><span aria-hidden="true">×</span></button></div>
-    <p id="themeDialogDescription" class="theme-description">Five looks. Same stations. Pick your favorite.</p>
+    <div class="theme-dialog-header"><div><p class="section-eyebrow">MAKE IT YOURS</p><h2 id="themeDialogTitle">Player themes</h2></div><button id="themeClose" class="theme-close" type="button" aria-label="Close appearance chooser"><span aria-hidden="true">×</span></button></div>
+    <p id="themeDialogDescription" class="theme-description">Choose the appearance of your player.</p>
     <div class="theme-options" role="group" aria-label="Player themes">
-      <button type="button" class="theme-option" data-theme-choice="retro" aria-pressed="true"><span class="theme-swatch swatch-retro" aria-hidden="true"><span class="swatch-screen">96.1</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Modern Retro</strong><span>Warm amber. A classic receiver.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
-      <button type="button" class="theme-option" data-theme-choice="studio" aria-pressed="false"><span class="theme-swatch swatch-studio" aria-hidden="true"><span class="swatch-screen">Aa</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Studio</strong><span>Airy, minimal and beautifully light.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
-      <button type="button" class="theme-option" data-theme-choice="midnight" aria-pressed="false"><span class="theme-swatch swatch-midnight" aria-hidden="true"><span class="swatch-screen">FM</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Midnight</strong><span>Deep black. A focused listening desk.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
-      <button type="button" class="theme-option" data-theme-choice="aurora" aria-pressed="false"><span class="theme-swatch swatch-aurora" aria-hidden="true"><span class="swatch-screen">◉</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Aurora</strong><span>Soft glass, floating art and color.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
-      <button type="button" class="theme-option" data-theme-choice="pop" aria-pressed="false"><span class="theme-swatch swatch-pop" aria-hidden="true"><span class="swatch-screen">PLAY</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Pop</strong><span>Bold shapes. Big personality.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="atlas" aria-pressed="true"><span class="theme-swatch swatch-atlas" aria-hidden="true"><span class="swatch-screen">96.1</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Himal Atlas</strong><span>Contour lines and a field-radio dial.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="patrika" aria-pressed="false"><span class="theme-swatch swatch-patrika" aria-hidden="true"><span class="swatch-screen">Aa</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Patrika</strong><span>Newsprint, serif type and ruled columns.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="vinyl" aria-pressed="false"><span class="theme-swatch swatch-vinyl" aria-hidden="true"><span class="swatch-screen">FM</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Valley Vinyl</strong><span>Record grooves and a sleeve-style player.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="dhaka" aria-pressed="false"><span class="theme-swatch swatch-dhaka" aria-hidden="true"><span class="swatch-screen">◉</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Dhaka Loom</strong><span>Woven diamonds and terracotta trim.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="ticket" aria-pressed="false"><span class="theme-swatch swatch-ticket" aria-hidden="true"><span class="swatch-screen">PLAY</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Sajha Ticket</strong><span>Mint ticket stock and perforated edges.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
     </div>
     <p id="themeStatus" class="theme-status" role="status" aria-live="polite">Your choice is saved on this device.</p>
   </dialog>
