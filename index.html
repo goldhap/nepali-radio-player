@@ -28,11 +28,13 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#151713" />
+  <script src="themes.js"></script>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="themes.css" />
 </head>
 
 <body>
@@ -46,7 +48,13 @@
         <p class="brand-caption" lang="ne">नेपाली रेडियो संग्रह</p>
       </div>
     </div>
-    <div class="header-note"><span>NEPALI RADIO, WHEREVER YOU ARE.</span><b>FM · ONLINE</b></div>
+    <div class="header-actions">
+      <div class="header-note"><span>NEPALI RADIO, WHEREVER YOU ARE.</span><b>FM · ONLINE</b></div>
+      <button class="appearance-trigger" type="button" data-open-themes aria-label="Change appearance" aria-haspopup="dialog" aria-controls="themeDialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 1.7-4.3l-.6-.6a1.3 1.3 0 0 1 .9-2.2H18a3 3 0 0 0 3-3c0-4.4-4-7.9-9-7.9Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="6.9" r=".8"/><circle cx="15.4" cy="7.6" r=".8"/></svg>
+        <span class="theme-trigger-copy"><span>Themes</span><small id="themeCurrentName">Modern Retro</small></span>
+      </button>
+    </div>
   </header>
 
   <div class="app-layout">
@@ -54,11 +62,15 @@
       <header class="sidebar-header">
         <p class="section-eyebrow">Station directory</p>
         <h2 class="directory-title">Find your frequency.</h2>
-        <div class="search-container">
-          <i class="fas fa-search" aria-hidden="true"></i>
-          <label class="visually-hidden" for="search">Search stations, places or frequency</label>
-          <input type="search" id="search" placeholder="Search stations, places or frequency…" autocomplete="off" />
+        <div class="directory-toolbar">
+          <div class="search-container">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <label class="visually-hidden" for="search">Search stations, places or frequency</label>
+            <input type="search" id="search" placeholder="Search stations or places…" autocomplete="off" />
+          </div>
+          <button id="filterToggle" class="filter-toggle" type="button" aria-label="Show station filters" aria-expanded="false" aria-controls="filterPanel"><i class="fas fa-sliders" aria-hidden="true"></i><span class="filter-dot" aria-hidden="true" hidden></span></button>
         </div>
+        <div id="filterPanel" class="filter-panel" role="group" aria-label="Station filters" hidden>
         <div class="filter-row">
           <label class="visually-hidden" for="provinceFilter">Filter by province</label>
           <select id="provinceFilter" class="filter-select">
@@ -75,18 +87,9 @@
             <i class="far fa-heart" aria-hidden="true"></i> Favorites
           </button>
         </div>
-        <div id="provinceChips" class="province-chips" role="group" aria-label="Filter by province">
-          <button type="button" class="province-chip active" data-value="" aria-pressed="true">All Nepal</button>
-          <button type="button" class="province-chip" data-value="1" aria-pressed="false">Koshi</button>
-          <button type="button" class="province-chip" data-value="2" aria-pressed="false">Madhesh</button>
-          <button type="button" class="province-chip" data-value="3" aria-pressed="false">Bagmati</button>
-          <button type="button" class="province-chip" data-value="4" aria-pressed="false">Gandaki</button>
-          <button type="button" class="province-chip" data-value="5" aria-pressed="false">Lumbini</button>
-          <button type="button" class="province-chip" data-value="6" aria-pressed="false">Karnali</button>
-          <button type="button" class="province-chip" data-value="7" aria-pressed="false">Sudurpashchim</button>
         </div>
-        <p id="stationCount" class="station-count" aria-live="polite"></p>
       </header>
+      <div class="directory-meta"><p id="stationCount" class="station-count" aria-live="polite"></p><button id="filterReset" class="filter-reset" type="button" hidden>Reset filters <span aria-hidden="true">×</span></button></div>
 
       <section id="recentSection" class="recent-section" aria-label="Recently played stations" hidden>
         <h2 class="section-title"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Recently played</h2>
@@ -101,12 +104,12 @@
 
     <main class="player-hero" aria-label="Radio receiver">
       <div class="stage-heading">
-        <p class="section-eyebrow">Old soul. New sound.</p>
-        <h2>Tune into <span>home.</span></h2>
+        <p id="themeKicker" class="section-eyebrow">Old soul. New sound.</p>
+        <h2 id="themeTagline">Tune into <span>home.</span></h2>
       </div>
       <div class="now-playing-container">
         <div class="rx-face">
-          <div><div class="rx-brand">MOKLAV</div><p class="rx-model">INTERNET RADIO RECEIVER</p></div>
+          <div><div class="rx-brand">MOKLAV</div><p id="themeReceiverLabel" class="rx-model">INTERNET RADIO RECEIVER</p></div>
           <div class="rx-onair" data-state="idle"><span class="rx-onair-dot" aria-hidden="true"></span><span id="rxStatus" role="status">Idle</span></div>
         </div>
         <div class="rx-dial">
@@ -162,7 +165,7 @@
           <button type="button" class="preset-btn" data-preset="vocal" aria-pressed="false">Vocal</button>
           <button type="button" class="preset-btn" data-preset="music" aria-pressed="false">Music</button>
         </div>
-        <div class="receiver-footer" aria-hidden="true"><div class="speaker-grille"></div><span>THE MODERN CLASSIC</span></div>
+        <div class="receiver-footer" aria-hidden="true"><div class="speaker-grille"></div><span id="themeFooter">THE MODERN CLASSIC</span></div>
         <details class="audio-diagnostics"><summary>Audio details</summary><p id="audioDiag" class="audio-diag">Play a station to view audio details.</p></details>
       </div>
     </main>
@@ -170,11 +173,11 @@
 
   <!-- The same receiver moves into this dialog on mobile, preserving its controls. -->
   <div id="nowPlayingSheet" class="np-sheet" hidden role="dialog" aria-modal="true" aria-label="Now playing">
-    <div class="sheet-header"><span>YOUR RECEIVER</span><button id="npClose" class="np-close" type="button" aria-label="Close now playing"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div>
+    <div class="sheet-header"><span>NOW PLAYING</span><div class="sheet-header-actions"><button class="sheet-theme-trigger" type="button" data-open-themes aria-label="Change player appearance" aria-haspopup="dialog" aria-controls="themeDialog"><i class="fas fa-palette" aria-hidden="true"></i> Themes</button><button id="npClose" class="np-close" type="button" aria-label="Close now playing"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div></div>
     <div id="npSheetBody" class="np-sheet-body"></div>
   </div>
   <nav id="tabBar" class="tab-bar" aria-label="Station views">
-    <button type="button" class="tab-btn active" data-view="all" aria-pressed="true"><i class="fas fa-radio" aria-hidden="true"></i><span>Stations</span></button>
+    <button type="button" class="tab-btn active" data-view="all" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 10 25 5"/><rect x="4" y="10" width="24" height="18" rx="3"/><circle cx="11" cy="19" r="4"/><path d="M19 16h5m-5 4h5m-5 4h5"/></svg><span>Stations</span></button>
     <button type="button" class="tab-btn" data-view="favorites" aria-pressed="false"><i class="far fa-heart" aria-hidden="true"></i><span>Favorites</span></button>
     <button type="button" class="tab-btn" data-view="recent" aria-pressed="false"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i><span>Recent</span></button>
   </nav>
@@ -187,6 +190,19 @@
     <button id="miniPlay" class="mini-play" type="button" aria-label="Play"><i id="miniPlayIcon" class="fas fa-play" aria-hidden="true"></i></button>
     <button id="miniNext" class="mini-btn" type="button" aria-label="Next station"><i class="fas fa-step-forward" aria-hidden="true"></i></button>
   </div>
+
+  <dialog id="themeDialog" class="theme-dialog" aria-labelledby="themeDialogTitle" aria-describedby="themeDialogDescription">
+    <div class="theme-dialog-header"><div><p class="section-eyebrow">MAKE IT YOURS</p><h2 id="themeDialogTitle">A mood for every station.</h2></div><button id="themeClose" class="theme-close" type="button" aria-label="Close appearance chooser"><span aria-hidden="true">×</span></button></div>
+    <p id="themeDialogDescription" class="theme-description">Five looks. Same stations. Pick your favorite.</p>
+    <div class="theme-options" role="group" aria-label="Player themes">
+      <button type="button" class="theme-option" data-theme-choice="retro" aria-pressed="true"><span class="theme-swatch swatch-retro" aria-hidden="true"><span class="swatch-screen">96.1</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Modern Retro</strong><span>Warm amber. A classic receiver.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="studio" aria-pressed="false"><span class="theme-swatch swatch-studio" aria-hidden="true"><span class="swatch-screen">Aa</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Studio</strong><span>Airy, minimal and beautifully light.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="midnight" aria-pressed="false"><span class="theme-swatch swatch-midnight" aria-hidden="true"><span class="swatch-screen">FM</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Midnight</strong><span>Deep black. A focused listening desk.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="aurora" aria-pressed="false"><span class="theme-swatch swatch-aurora" aria-hidden="true"><span class="swatch-screen">◉</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Aurora</strong><span>Soft glass, floating art and color.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="theme-option" data-theme-choice="pop" aria-pressed="false"><span class="theme-swatch swatch-pop" aria-hidden="true"><span class="swatch-screen">PLAY</span><span class="swatch-control"></span></span><span class="theme-option-copy"><strong>Pop</strong><span>Bold shapes. Big personality.</span></span><span class="theme-option-check" aria-hidden="true">✓</span></button>
+    </div>
+    <p id="themeStatus" class="theme-status" role="status" aria-live="polite">Your choice is saved on this device.</p>
+  </dialog>
 
   <audio id="player" preload="none" playsinline crossorigin="anonymous"></audio>
 

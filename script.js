@@ -479,6 +479,7 @@ function renderStations(filter) {
     else if (query) suffix = ` for "${query}"`;
     stationCountEl.textContent = `${total} station${total === 1 ? "" : "s"}${suffix}`;
   }
+  syncStationFilters();
 
   stationsDiv.innerHTML = "";
   currentFilteredList = filtered;
@@ -605,14 +606,21 @@ function syncMiniPlayer() {
   if (miniMeta && nowPlayingLocation) miniMeta.textContent = nowPlayingLocation.textContent;
 }
 
-/** Mark the province chip matching the <select> value as active. */
-function syncProvinceChips() {
-  if (!provinceFilter) return;
-  document.querySelectorAll(".province-chip").forEach(chip => {
-    const active = chip.dataset.value === provinceFilter.value;
-    chip.classList.toggle("active", active);
-    chip.setAttribute("aria-pressed", String(active));
-  });
+/** Keep collapsed mobile filters discoverable when a filter is applied. */
+function syncStationFilters() {
+  const province = provinceFilter ? provinceFilter.value : "";
+  const active = Boolean(province || showFavoritesOnly);
+  const toggle = document.getElementById("filterToggle");
+  if (toggle) {
+    toggle.classList.toggle("has-filter", active);
+    const dot = toggle.querySelector(".filter-dot");
+    if (dot) dot.hidden = !active;
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    const detail = province && PROVINCE_NAMES[province] ? `, ${PROVINCE_NAMES[province]} selected` : "";
+    toggle.setAttribute("aria-label", (expanded ? "Hide station filters" : "Show station filters") + detail);
+  }
+  const reset = document.getElementById("filterReset");
+  if (reset) reset.hidden = !(province || (searchInput && searchInput.value.trim()) || listView !== "all");
 }
 
 /**
@@ -1033,15 +1041,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (miniPrev) miniPrev.addEventListener("click", () => playRelative(-1));
   if (miniNext) miniNext.addEventListener("click", () => playRelative(1));
 
-  // Province chips (mobile): two-way sync with the province <select>.
-  document.querySelectorAll(".province-chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-      if (provinceFilter) provinceFilter.value = chip.dataset.value;
-      syncProvinceChips();
-      renderStations();
-    });
-  });
-  syncProvinceChips();
+  syncStationFilters();
 
   // Sound controls collapse consistently on mobile and desktop.
   const eqToggle = document.getElementById("eqToggle");
@@ -1099,12 +1099,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // 'input' fires earlier than 'change' on some mobile pickers (iOS
     // wheel); listening to both makes the filter feel instant. Rendering
     // is idempotent, so a double fire is harmless.
-    provinceFilter.addEventListener("change", () => { renderStations(); syncProvinceChips(); });
-    provinceFilter.addEventListener("input", () => { renderStations(); syncProvinceChips(); });
+    provinceFilter.addEventListener("change", () => { renderStations(); setFilterOpen(false, true); });
+    provinceFilter.addEventListener("input", () => { renderStations(); });
   }
   if (favoritesToggle) {
     favoritesToggle.addEventListener("click", () => {
       setListView(listView === "favorites" ? "all" : "favorites");
+      setFilterOpen(false, true);
     });
   }
 
@@ -1136,6 +1137,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMq = window.matchMedia
     ? window.matchMedia("(max-width: 1023px)")
     : { matches: false };
+  const filterToggle = document.getElementById("filterToggle");
+  const filterPanel = document.getElementById("filterPanel");
+  const filterReset = document.getElementById("filterReset");
+
+  // Only the 60px search row is sticky on phones. Optional filters float
+  // below it when requested, without reserving any station-list space.
+  function setFilterOpen(open, restoreFocus = false) {
+    if (!filterPanel || !filterToggle) return;
+    const mobile = mobileMq.matches;
+    if (mobile && !open && restoreFocus && filterPanel.contains(document.activeElement)) {
+      filterToggle.focus({ preventScroll: true });
+    }
+    filterPanel.hidden = mobile && !open;
+    filterToggle.setAttribute("aria-expanded", String(mobile && open));
+    syncStationFilters();
+  }
+  setFilterOpen(false);
+  if (filterToggle) filterToggle.addEventListener("click", () => {
+    setFilterOpen(filterToggle.getAttribute("aria-expanded") !== "true");
+  });
+  if (filterReset) filterReset.addEventListener("click", () => {
+    searchInput.value = "";
+    if (searchDebounce) clearTimeout(searchDebounce);
+    if (provinceFilter) provinceFilter.value = "";
+    setListView("all");
+    setFilterOpen(false);
+    searchInput.focus({ preventScroll: true });
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!mobileMq.matches || !filterPanel || filterPanel.hidden) return;
+    if (!e.target.closest(".sidebar-header")) setFilterOpen(false, true);
+  });
+  const syncFilterViewport = () => setFilterOpen(false, true);
+  if (mobileMq.addEventListener) mobileMq.addEventListener("change", syncFilterViewport);
+  else if (mobileMq.addListener) mobileMq.addListener(syncFilterViewport);
   let sheetOpener = null;
   let inertBeforeSheet = [];
 
@@ -1263,6 +1299,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Keyboard Shortcuts (ignored while typing in a field)
   document.addEventListener("keydown", e => {
+    const themeDialog = document.getElementById("themeDialog");
+    if (themeDialog && themeDialog.open) return;
+    if (e.key === "Escape" && mobileMq.matches && filterPanel && !filterPanel.hidden) {
+      setFilterOpen(false, true);
+      return;
+    }
     if (e.key === "Escape") { closeSheet(); return; }
     const target = e.target;
     const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
