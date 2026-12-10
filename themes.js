@@ -13,7 +13,7 @@
     studio: {
       name: 'Studio', scheme: 'light', color: '#f5f3ed',
       kicker: 'A clearer kind of listening.', tagline: 'Your daily frequency.',
-      receiver: 'MOKLAV · LIVE RADIO', footer: 'LESS NOISE. MORE RADIO.'
+      receiver: 'NEPALI · LIVE RADIO', footer: 'LESS NOISE. MORE RADIO.'
     },
     midnight: {
       name: 'Midnight', scheme: 'dark', color: '#030605',
@@ -23,12 +23,12 @@
     aurora: {
       name: 'Aurora', scheme: 'dark', color: '#13192c',
       kicker: 'Find your atmosphere.', tagline: 'A little closer to home.',
-      receiver: 'MOKLAV / RADIO FREQUENCIES', footer: 'FOLLOW THE FREQUENCY'
+      receiver: 'NEPALI / RADIO FREQUENCIES', footer: 'FOLLOW THE FREQUENCY'
     },
     pop: {
       name: 'Pop', scheme: 'light', color: '#ffdf67',
       kicker: 'Turn up the good.', tagline: 'Big sounds. Good company.',
-      receiver: 'MOKLAV RADIO CLUB', footer: 'GOOD VIBES. ON REPEAT.'
+      receiver: 'NEPALI RADIO CLUB', footer: 'GOOD VIBES. ON REPEAT.'
     }
   };
   const isTheme = key => Object.prototype.hasOwnProperty.call(THEMES, key);
