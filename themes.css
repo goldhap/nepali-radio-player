@@ -1,0 +1,217 @@
+html[data-theme="atlas"], .swatch-atlas {
+  --bg-dark: #12272b;
+  --sidebar-bg: #12272b;
+  --panel: #183236;
+  --text-primary: #d7f0e9;
+  --text-dim: #adccc6;
+  --accent: #a2e5c8;
+  --accent-2: #adccc6;
+}
+html[data-theme="patrika"], .swatch-patrika {
+  --bg-dark: #f5efe1;
+  --sidebar-bg: #f5efe1;
+  --panel: #fffaf0;
+  --text-primary: #302820;
+  --text-dim: #65594e;
+  --accent: #923324;
+  --accent-2: #65594e;
+}
+html[data-theme="vinyl"], .swatch-vinyl {
+  --bg-dark: #241b2a;
+  --sidebar-bg: #241b2a;
+  --panel: #33273b;
+  --text-primary: #fff2eb;
+  --text-dim: #d6c0cd;
+  --accent: #ffba91;
+  --accent-2: #d6c0cd;
+}
+html[data-theme="dhaka"], .swatch-dhaka {
+  --bg-dark: #31212b;
+  --sidebar-bg: #31212b;
+  --panel: #422c39;
+  --text-primary: #fff1de;
+  --text-dim: #dec6c4;
+  --accent: #f6b49a;
+  --accent-2: #dec6c4;
+}
+html[data-theme="ticket"], .swatch-ticket {
+  --bg-dark: #e2ede6;
+  --sidebar-bg: #e2ede6;
+  --panel: #f8fcf4;
+  --text-primary: #19392e;
+  --text-dim: #456154;
+  --accent: #146048;
+  --accent-2: #456154;
+}
+html[data-theme] {
+  --glass: color-mix(in srgb, var(--panel) 92%, var(--accent));
+  --glass-border: color-mix(in srgb, var(--panel) 74%, var(--text-primary));
+  --theme-input: var(--bg-dark);
+  --theme-active: color-mix(in srgb, var(--panel) 82%, var(--accent));
+  --theme-control: var(--panel);
+  --theme-strong: var(--accent);
+  --theme-strong-text: var(--bg-dark);
+  --theme-art: #faf7ed;
+  --theme-danger: var(--accent);
+  --theme-ticks: var(--glass-border);
+  --theme-shadow: #0002;
+}
+html:where([data-theme]) body { background: var(--bg-dark); }
+html:where([data-theme]) :is(button, a, input, select, summary):focus-visible {
+  outline-color: var(--accent);
+}
+html:where([data-theme]) .site-header { background: var(--bg-dark); }
+html:where([data-theme]) .brand-mark {
+  background: var(--theme-active); border-color: var(--accent); color: var(--accent);
+}
+html:where([data-theme]) .header-note b { color: var(--text-dim); border-color: var(--glass-border); }
+html:where([data-theme]) .stage-heading h2 span { color: var(--accent); }
+html:where([data-theme]) :is(.search-container input, .filter-select, .filter-select option) {
+  background: var(--theme-input); border-color: var(--glass-border); color: var(--text-primary);
+}
+html:where([data-theme]) .search-container input::placeholder { color: var(--text-dim); }
+html:where([data-theme]) :is(.fav-toggle-btn, .province-chip) {
+  background: var(--theme-control); border-color: var(--glass-border); color: var(--text-dim);
+}
+html:where([data-theme]) :is(.province-chip.active, .fav-toggle-btn.active, .filter-select.active) {
+  background: var(--theme-active); border-color: var(--accent); color: var(--accent);
+}
+html:where([data-theme]) .station-card { background: var(--panel); border-color: var(--glass-border); }
+html:where([data-theme]) .station-card.active {
+  background: var(--theme-active); border-color: var(--accent); box-shadow: inset 3px 0 var(--accent);
+}
+html:where([data-theme]) .station-card.active .name { color: var(--text-primary); }
+html:where([data-theme]) .station-card img { background: var(--theme-art); }
+html:where([data-theme]) .fav-btn { color: var(--text-dim); }
+html:where([data-theme]) .fav-btn.favorited { color: var(--accent); }
+html:where([data-theme]) .freq-badge {
+  background: var(--theme-active); color: var(--accent); border-color: var(--glass-border);
+}
+html:where([data-theme]) .proxy-note { color: var(--text-dim); }
+html:where([data-theme]) :is(.rx-brand, .station-info h2, .mini-name) { color: var(--text-primary); }
+html:where([data-theme]) :is(.rx-model, .dial-caption, .rx-mhz, .rx-tick, .station-info p, .volume-box, .sleep-box, .eq-slider, .mini-meta, .audio-diagnostics, .sheet-header > span) { color: var(--text-dim); }
+html:where([data-theme]) .rx-onair {
+  color: var(--text-dim); background: var(--theme-input); border-color: var(--glass-border);
+}
+html:where([data-theme]) .rx-onair-dot { background: var(--text-dim); }
+html:where([data-theme]) .rx-onair[data-state="onair"] { color: var(--accent); border-color: var(--accent); }
+html:where([data-theme]) .rx-onair[data-state="onair"] .rx-onair-dot { background: var(--accent); box-shadow: none; }
+html:where([data-theme]) .rx-onair[data-state="tuning"] .rx-onair-dot { background: var(--accent-2); }
+html:where([data-theme]) .rx-onair[data-state="offline"] { color: var(--theme-danger); }
+html:where([data-theme]) .rx-dial {
+  color: var(--text-primary); background: var(--theme-input); border-color: var(--glass-border); box-shadow: none;
+}
+html:where([data-theme]) #freqDisplay { color: var(--accent); text-shadow: none; }
+html:where([data-theme]) .rx-scale {
+  border-color: var(--glass-border);
+  background-image: repeating-linear-gradient(90deg, var(--theme-ticks) 0 1px, transparent 1px 2.5%);
+}
+html:where([data-theme]) .rx-needle { background: var(--accent); box-shadow: none; }
+html:where([data-theme]) .dial-level { border-color: var(--glass-border); }
+html:where([data-theme]) .dial-level > span { color: var(--text-dim); }
+html:where([data-theme]) .led-viz span { background: var(--accent); }
+html:where([data-theme]) #main-logo { background: var(--theme-art); border-color: var(--glass-border); }
+html:where([data-theme]) .nav-btn {
+  color: var(--text-primary); background: var(--theme-control); border-color: var(--glass-border); box-shadow: none;
+}
+html:where([data-theme]) :is(.play-trigger, .mini-play) {
+  background: var(--theme-strong); color: var(--theme-strong-text); border: 0; box-shadow: none;
+}
+html:where([data-theme]) :is(.mute-btn, .tool-btn, .eq-toggle, .preset-btn, .np-close, .sleep-box .filter-select) {
+  color: var(--text-primary); background: var(--theme-control); border-color: var(--glass-border);
+}
+html:where([data-theme]) :is(.tool-btn[aria-pressed="true"], .eq-toggle[aria-expanded="true"], .preset-btn.active) {
+  color: var(--accent); background: var(--theme-active); border-color: var(--accent);
+}
+html:where([data-theme]) .mute-btn.muted { color: var(--accent); }
+html:where([data-theme]) .player-tools { border-color: var(--glass-border); }
+html:where([data-theme]) .eq-container { background: var(--theme-input); border-color: var(--glass-border); }
+html:where([data-theme]) .audio-diag { color: var(--text-dim); background: var(--theme-input); }
+html:where([data-theme]) .receiver-footer { display: none; }
+html:where([data-theme]) .tab-bar { background: var(--sidebar-bg); border-color: var(--glass-border); }
+html:where([data-theme]) .tab-btn { color: var(--text-dim); }
+html:where([data-theme]) .tab-btn.active { color: var(--accent); background: var(--theme-active); }
+html:where([data-theme]) .mini-player {
+  background: var(--panel); border-color: var(--glass-border); box-shadow: 0 6px 22px var(--theme-shadow);
+}
+html:where([data-theme]) .mini-btn { color: var(--text-primary); }
+html:where([data-theme]) .np-sheet { background: var(--bg-dark); }
+html:where([data-theme]) :is(.sidebar, .player-hero, .province-chips) {
+  scrollbar-color: var(--glass-border) transparent;
+}
+@media (hover: hover) {
+  html:where([data-theme]) .station-card:hover { background: var(--glass); border-color: var(--accent); }
+  html:where([data-theme]) .station-card.active:hover { background: var(--theme-active); }
+  html:where([data-theme]) :is(.fav-btn, .tool-btn, .eq-toggle, .preset-btn):hover {
+    color: var(--accent); background: var(--theme-active);
+  }
+  html:where([data-theme]) .nav-btn:hover { border-color: var(--accent); }
+}
+
+/* The player and its miniature in the picker share the same surface pattern. */
+[data-theme="atlas"], .swatch-atlas {
+  --pattern: repeating-radial-gradient(ellipse at 110% -40%, transparent 0 16px, #83b7ad30 17px, transparent 18px 24px);
+}
+[data-theme="patrika"], .swatch-patrika {
+  --pattern: repeating-linear-gradient(0deg, transparent 0 25px, #66523615 25px 26px);
+}
+[data-theme="vinyl"], .swatch-vinyl {
+  --pattern: repeating-radial-gradient(circle at 95% 8%, transparent 0 5px, #ffbc9f18 6px, transparent 7px 10px);
+}
+[data-theme="dhaka"], .swatch-dhaka {
+  --pattern: repeating-linear-gradient(45deg, transparent 0 9px, #ed997a36 9px 12px, transparent 12px 22px), repeating-linear-gradient(-45deg, transparent 0 9px, #ed997a36 9px 12px, transparent 12px 22px);
+}
+[data-theme="ticket"], .swatch-ticket {
+  --pattern: radial-gradient(#326f5128 1px, transparent 1.5px);
+  --pattern-size: 8px 8px;
+}
+.theme-swatch, html[data-theme] .player-hero {
+  color: var(--text-primary);
+  background: var(--pattern) var(--bg-dark);
+  background-size: var(--pattern-size, auto);
+}
+.theme-swatch { border: 1px solid var(--text-dim); }
+html[data-theme] .now-playing-container {
+  background: var(--panel); border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 32px var(--theme-shadow);
+}
+html[data-theme] .rx-face { color: var(--text-primary); }
+html[data-theme] #main-logo { background: var(--theme-art); }
+html[data-theme] .stage-heading h2 { color: var(--text-primary); }
+html[data-theme] .rx-dial { background: var(--bg-dark); }
+html[data-theme] :is(.filter-toggle,.theme-dialog) { color: var(--text-primary); background: var(--panel); }
+html[data-theme] .theme-option { color: var(--text-primary); background: var(--panel); }
+html[data-theme] .theme-option[aria-pressed="true"] { background: var(--theme-active); border-color: var(--accent); }
+
+[data-theme="atlas"] .rx-dial { border-left: 4px solid var(--accent); }
+[data-theme="atlas"] .stage-heading h2 { font-family: var(--mono); }
+[data-theme="atlas"] .station-card { border-radius: 2px 14px 2px 2px; }
+
+html[data-theme="patrika"] .now-playing-container { border-radius: 0; border-top: 5px double var(--text-primary); }
+[data-theme="patrika"] :is(.directory-title,.stage-heading h2,.station-info h2,.station-card .name) { font-family: Georgia, serif; }
+[data-theme="patrika"] .stations-container { gap: 0; }
+html[data-theme="patrika"] .station-card { border-width: 0 0 1px; border-radius: 0; }
+@media (min-width: 1024px) {
+  [data-theme="patrika"] .sidebar { order: 0; }
+}
+
+[data-theme="vinyl"] .station-identity { flex-direction: column; text-align: center; }
+html[data-theme="vinyl"] #main-logo {
+  width: 130px; height: 130px; border-radius: 50%; border: 20px solid #19141d;
+  outline: 1px solid var(--glass-border); box-shadow: 0 4px 12px #0005;
+}
+html[data-theme="vinyl"] .now-playing-container { border-radius: 24px; }
+[data-theme="vinyl"] .station-card img { border-radius: 50%; }
+
+html[data-theme="dhaka"] .rx-face { padding-bottom: 14px; border-bottom: 8px solid transparent; border-image: repeating-linear-gradient(45deg,#e7a181 0 4px,#703f51 4px 8px,#f1d4ab 8px 10px) 8; }
+[data-theme="dhaka"] .stage-heading h2 { font-family: Georgia, serif; font-style: italic; }
+[data-theme="dhaka"] .stations-container { grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+[data-theme="dhaka"] .stations-container .station-select { flex-direction: column; align-items: flex-start; }
+[data-theme="dhaka"] .stations-container .station-card-info { max-width: 100%; }
+[data-theme="dhaka"] .stations-container .station-card { align-items: flex-start; }
+
+html[data-theme="ticket"] .now-playing-container { border-radius: 4px; border-top: 6px solid var(--accent); }
+[data-theme="ticket"] :is(.stage-heading h2,.directory-title,.station-card .name) { font-family: var(--mono); }
+html[data-theme="ticket"] .station-card { border-style: dashed; border-radius: 0; }
+[data-theme="ticket"] .station-card .fav-btn { border-left: 1px dashed var(--glass-border); border-radius: 0; }
+html[data-theme="ticket"] .rx-dial { border: 2px dashed var(--glass-border); }
