@@ -1,0 +1,62 @@
+name: Recapture screenshot
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fonts and Playwright
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji > /dev/null
+          pip install -q --break-system-packages playwright
+      - name: Capture clean desktop screenshot (headless, no cursor)
+        run: |
+          cat > /tmp/shot.py <<'PY'
+          from playwright.sync_api import sync_playwright
+          names = ["Radio Thaha Sanchar", "Metro Traffic FM", "Damauli FM", "FM Adhyatma Jyoti", "Image News", "Swadesh FM", "Radio Kantipur", "Headlines & Music FM", "Radio Miteree", "Radio Madhyabindu"]
+          with sync_playwright() as p:
+              browser = p.chromium.launch(channel="chrome", headless=True, args=["--no-sandbox"])
+              page = browser.new_page(viewport={"width": 1920, "height": 1080})
+              page.goto("https://radio.moklav.tokyo/?theme=dhaka", wait_until="domcontentloaded", timeout=60000)
+              page.wait_for_timeout(4000)
+              ids = page.evaluate("""async (names) => {
+                const data = await (await fetch('radios.json')).json();
+                const list = Array.isArray(data) ? data : (Object.values(data).find(v => Array.isArray(v) && v.length && v[0].name) || []);
+                const out = [];
+                for (const n of names) {
+                  const hit = list.find(s => (s.name || '').toLowerCase().includes(n.toLowerCase()));
+                  if (hit) out.push(hit.id);
+                }
+                localStorage.setItem('nrp-recent', JSON.stringify(out));
+                if (out.length) localStorage.setItem('nrp-last-station', String(out[0]));
+                localStorage.setItem('moklav-theme', 'dhaka');
+                return out;
+              }""", names)
+              print("recent ids:", ids)
+              target = "https://radio.moklav.tokyo/?theme=dhaka"
+              if ids:
+                  target += "&station=" + str(ids[0])
+              print("target:", target)
+              page.goto(target, wait_until="domcontentloaded", timeout=60000)
+              page.wait_for_timeout(8000)
+              page.evaluate("window.scrollTo(0, 0)")
+              page.mouse.move(1919, 1079)
+              page.wait_for_timeout(500)
+              print("title:", page.title())
+              page.screenshot(path="docs/screenshots/live-dhaka-loom.png")
+              browser.close()
+          PY
+          python3 /tmp/shot.py
+          file docs/screenshots/live-dhaka-loom.png
+          ls -lh docs/screenshots/live-dhaka-loom.png
+      - name: Commit replacement and remove this one-off workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/recapture-screenshot.yml
+          git add docs/screenshots/live-dhaka-loom.png .github/workflows/recapture-screenshot.yml
+          git commit -m "Replace Dhaka Loom screenshot with clean desktop capture (no cursor)"
+          git push
