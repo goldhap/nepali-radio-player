@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Nepali Radio — listen live to Nepali FM stations">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1626"/>
+      <stop offset="0.55" stop-color="#3d1f33"/>
+      <stop offset="1" stop-color="#173f3a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2b8a0"/>
+      <stop offset="1" stop-color="#7fd1c0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <!-- Himalaya silhouette -->
+  <path d="M0 360 L150 230 L260 300 L420 150 L540 270 L660 180 L800 300 L940 170 L1080 290 L1180 220 L1280 300 L1280 360 Z" fill="#1d0f1c" opacity="0.55"/>
+  <path d="M420 150 L465 195 L440 205 L420 185 L398 205 L378 192 Z" fill="#f7ead9" opacity="0.9"/>
+  <path d="M940 170 L982 212 L958 222 L940 202 L920 222 L900 210 Z" fill="#f7ead9" opacity="0.85"/>
+  <!-- signal arcs -->
+  <g fill="none" stroke="url(#accent)" stroke-width="7" stroke-linecap="round">
+    <path d="M150 150 a55 55 0 0 1 78 0"/>
+    <path d="M128 122 a88 88 0 0 1 122 0" opacity="0.65"/>
+    <path d="M106 94 a122 122 0 0 1 166 0" opacity="0.35"/>
+  </g>
+  <circle cx="189" cy="168" r="13" fill="#f2b8a0"/>
+  <text x="300" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" fill="#fdf6ec">NEPALI RADIO</text>
+  <text x="304" y="205" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#f2c9b8">नेपाली रेडियो संग्रह · Listen live, free in your browser</text>
+  <text x="304" y="258" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#bfe3da">305 playable FM stations · all 7 provinces · five Nepal-inspired themes</text>
+  <text x="304" y="305" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">radio.moklav.tokyo</text>
+</svg>
