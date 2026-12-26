@@ -345,6 +345,24 @@ function getSafeStreamUrl(url) {
   return STREAM_PROXY + encodeURIComponent(url);
 }
 
+/**
+ * Touch-warm (2026-12-26): touching/hovering a station card asks
+ * the proxy to start that station's shared hub early, so the play
+ * tap right after is instant even for a cold station. The warm
+ * call carries no audio and does not count as a stream start.
+ * Debounced per station; skipped on GitHub Pages (no hub there).
+ */
+const warmedAt = new Map();
+function warmStation(station) {
+  if (ON_GITHUB_PAGES || !station || !station.streamUrl) return;
+  const now = Date.now();
+  if (now - (warmedAt.get(station.id) || 0) < 30000) return;
+  warmedAt.set(station.id, now);
+  fetch("/radio-warm?url=" + encodeURIComponent(station.streamUrl), {
+    keepalive: true,
+  }).catch(() => {});
+}
+
 // --- FAVORITES / RECENT ---
 function toggleFavorite(station, event) {
   if (event) event.stopPropagation();
@@ -415,6 +433,9 @@ function buildStationCard(station, extraClass) {
   `;
   selectBtn.addEventListener("click", () => playStation(station));
   div.appendChild(selectBtn);
+  // Touch-warm: finger down / mouse hover starts the hub early.
+  div.addEventListener("pointerdown", () => warmStation(station), { passive: true });
+  div.addEventListener("mouseenter", () => warmStation(station));
 
   const favBtn = document.createElement("button");
   favBtn.type = "button";
