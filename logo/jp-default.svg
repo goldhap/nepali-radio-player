@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Japan radio">
+  <rect width="400" height="400" rx="48" fill="#fff8ee"/>
+  <circle cx="200" cy="150" r="86" fill="#d90429"/>
+  <g fill="#1d3557">
+    <path d="M70 118 Q200 88 330 118 L322 142 Q200 116 78 142 Z"/>
+    <rect x="92" y="168" width="216" height="16" rx="4"/>
+    <rect x="112" y="132" width="24" height="150" rx="5"/>
+    <rect x="264" y="132" width="24" height="150" rx="5"/>
+    <rect x="188" y="150" width="24" height="34" rx="4"/>
+  </g>
+  <g fill="none" stroke="#457b9d" stroke-width="10" stroke-linecap="round">
+    <path d="M36 306 q34-24 68 0 t68 0 t68 0 t68 0 t56 0"/>
+    <path d="M36 340 q34-24 68 0 t68 0 t68 0 t68 0 t56 0" opacity=".65"/>
+  </g>
+  <text x="200" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="5" fill="#1d3557">JP RADIO</text>
+</svg>

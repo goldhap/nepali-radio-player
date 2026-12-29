@@ -426,7 +426,7 @@ function setStationLogo(img, station) {
       img.src = remote;
     } else {
       img.onerror = null;
-      img.src = "./logo/default.jpg";
+      img.src = station.province === "JP" ? "./logo/jp-default.svg" : "./logo/default.jpg";
     }
   };
   img.src = `./logo/${station.id}.jpg`;
