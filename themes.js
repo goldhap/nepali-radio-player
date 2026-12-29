@@ -29,6 +29,11 @@
       name: 'Sajha Ticket', scheme: 'light', color: '#e2ede6',
       kicker: 'Nepali Radio', tagline: 'Sajha Ticket.',
       receiver: 'INTERNET RADIO RECEIVER', footer: 'NEPALI RADIO'
+    },
+    sakura: {
+      name: 'Sakura Fuji', scheme: 'dark', color: '#101426',
+      kicker: 'Japan Radio · 日本', tagline: 'Sakura Fuji.',
+      receiver: 'TOKYO NIGHT RECEIVER', footer: 'SAKURA FUJI · 桜'
     }
   };
   const isTheme = key => Object.prototype.hasOwnProperty.call(THEMES, key);
@@ -121,6 +126,7 @@
         event.stopPropagation();
         const key = button.dataset.themeChoice;
         if (!isTheme(key)) return;
+        autoSakura = false;
         applyDocumentTheme(key);
         renderTheme();
         let saved = false;
@@ -194,5 +200,44 @@
 
     renderTheme();
     announce(THEMES[currentTheme].name + ' is active.');
+
+    /* Sakura Fuji auto-theme: JP filter or a JP station brings the
+       Japanese theme; going back to All / a Nepali station restores the
+       previous theme. A manual picker choice is never overridden until
+       the next JP trigger. Playback code is untouched. */
+    var autoSakura = false;
+    var themeBeforeSakura = null;
+    function setSakura(on) {
+      if (on) {
+        if (currentTheme === 'sakura') return;
+        themeBeforeSakura = currentTheme;
+        autoSakura = true;
+        applyDocumentTheme('sakura');
+        renderTheme();
+        announce('Sakura Fuji is active for Japan stations.');
+      } else if (autoSakura && currentTheme === 'sakura') {
+        autoSakura = false;
+        applyDocumentTheme(themeBeforeSakura && isTheme(themeBeforeSakura) ? themeBeforeSakura : 'atlas');
+        renderTheme();
+      }
+    }
+    const provinceFilter = document.getElementById('provinceFilter');
+    function syncFromFilter() {
+      if (provinceFilter) setSakura(provinceFilter.value === 'JP');
+    }
+    ['jpQuickBtn', 'allQuickBtn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', () => setTimeout(syncFromFilter, 0));
+    });
+    if (provinceFilter) {
+      provinceFilter.addEventListener('change', () => setTimeout(syncFromFilter, 0));
+      provinceFilter.addEventListener('input', () => setTimeout(syncFromFilter, 0));
+    }
+    document.addEventListener('click', event => {
+      const select = event.target.closest && event.target.closest('.station-select');
+      if (!select) return;
+      const loc = select.querySelector('.loc-text');
+      setSakura(!!loc && loc.textContent.trim() === 'Japan');
+    });
   });
 })();
