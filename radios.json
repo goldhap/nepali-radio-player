@@ -5066,15 +5066,6 @@
   "logo": "https://ui-avatars.com/api/?name=J1&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
  },
  {
-  "id": "jp-d57ca8c1-613c-4df4-bc94-e16fbe2fad6c",
-  "name": "NHK-FM",
-  "streamUrl": "http://mnet.x10.mx/nhkfm.m3u8",
-  "address": "Japan",
-  "province": "JP",
-  "country": "JP",
-  "logo": "https://www.nhk.or.jp/favicon.ico"
- },
- {
   "id": "jp-c3b639cc-ccc6-4c1d-bd3d-c6f46a8c6a16",
   "name": "Neko-Network Radio: Anime/Japanese",
   "streamUrl": "http://listen.nekonetwork.moe:8400/anime.mp3",
@@ -5934,16 +5925,6 @@
   "logo": "https://moremalc.com/natsukashii.jpeg"
  },
  {
-  "id": "jp-054efc50-2a18-43ae-8226-5bed835d78d5",
-  "name": "Oreo Chii",
-  "streamUrl": "https://www.dropbox.com/scl/fi/cr0fnz92285jehid72r7p/Romanji-Hitorigotsu-by-Hachiware-Chiikawa-Full-lyrics-English-Vietnamese-Translation.mp3?rlkey=9naoagjdv4469sxx1ak7m9f1k&st=xjp5067g&raw=1",
-  "address": "Tokyo, Japan",
-  "province": "JP",
-  "country": "JP",
-  "logo": "https://www.dropbox.com/static/metaserver/static/images/opengraph/opengraph-content-icon-file-audio-landscape.png",
-  "prefecture": "Tokyo"
- },
- {
   "id": "jp-907271e6-0c55-4342-b344-468206e831f2",
   "name": "tilderadio",
   "streamUrl": "https://tilderadio.org/listen",
@@ -6196,29 +6177,9 @@
   "logo": "https://ui-avatars.com/api/?name=AFN+The+Eagle&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
  },
  {
-  "id": "jp-3ffcb994-70f1-4040-bc24-142e680ecc96",
-  "name": "NHK WORLD RADIO 4",
-  "streamUrl": "http://streaming.edmradio.online:8025/nhk41left",
-  "address": "Tokyo, Japan",
-  "province": "JP",
-  "country": "JP",
-  "logo": "https://www3.nhk.or.jp/nhkworld/common/assets/parts/images/logo_world.svg",
-  "prefecture": "Tokyo"
- },
- {
   "id": "jp-0ab05ce4-de0b-4c9d-9772-a9787354c3f7",
   "name": "NHK WORLD RADIO 5",
   "streamUrl": "http://shoutcast.wrn.org:8025/nhk41right",
-  "address": "Tokyo, Japan",
-  "province": "JP",
-  "country": "JP",
-  "logo": "https://www3.nhk.or.jp/nhkworld/common/assets/parts/images/logo_world.svg",
-  "prefecture": "Tokyo"
- },
- {
-  "id": "jp-db95c0e2-057b-4062-bc91-37debd447eff",
-  "name": "NHK WORLD RADIO 6",
-  "streamUrl": "http://streaming.edmradio.online:8025/nhk41right",
   "address": "Tokyo, Japan",
   "province": "JP",
   "country": "JP",
