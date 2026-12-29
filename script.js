@@ -124,7 +124,8 @@ function formatStationMeta(station) {
   if (!station) return "Nepal";
   const parts = [];
   if (station.frequency) parts.push(`${station.frequency} FM`);
-  if (station.address) parts.push(station.address);
+  if (station.prefecture) parts.push(`📍 ${station.prefecture}`, "Japan");
+  else if (station.address) parts.push(station.address);
   else if (station.province && PROVINCE_NAMES[station.province]) {
     parts.push(PROVINCE_NAMES[station.province]);
   }
@@ -441,7 +442,8 @@ function buildStationCard(station, extraClass) {
 
   const isFav = favorites.has(station.id);
   const freqBadge = station.frequency ? `<span class="freq-badge">${escapeHtml(String(station.frequency))} FM</span>` : "";
-  const locText = station.address || (station.province && PROVINCE_NAMES[station.province]) || "Nepal";
+  const prefBadge = station.prefecture ? `<span class="freq-badge">📍 ${escapeHtml(station.prefecture)}</span>` : "";
+  const locText = station.prefecture ? "Japan" : (station.address || (station.province && PROVINCE_NAMES[station.province]) || "Nepal");
   const selectBtn = document.createElement("button");
   selectBtn.type = "button";
   selectBtn.className = "station-select";
@@ -450,7 +452,7 @@ function buildStationCard(station, extraClass) {
     <img alt="" loading="lazy" decoding="async">
     <span class="station-card-info">
       <span class="name">${escapeHtml(station.name)}</span>
-      <span class="location">${freqBadge}<span class="loc-text">${escapeHtml(locText)}</span></span>
+      <span class="location">${freqBadge}${prefBadge}<span class="loc-text">${escapeHtml(locText)}</span></span>
     </span>
     <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   `;
