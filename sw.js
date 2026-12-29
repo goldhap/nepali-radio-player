@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nepali-radio-cache-v37';
+const CACHE_NAME = 'nepali-radio-cache-v38';
 const OFFLINE_URL = '/offline.html';
 
 const urlsToCache = [
@@ -9,6 +9,9 @@ const urlsToCache = [
   '/themes.css',
   '/themes.js',
   '/enhance.css',
+  '/japan-map.css',
+  '/japan-map.js',
+  '/japan-outline.json',
   '/sw-register.js',
   '/radios.json',
   '/logo/default.jpg',
