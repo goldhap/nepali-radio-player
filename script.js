@@ -409,6 +409,29 @@ function rememberStation(station) {
   renderRecent();
 }
 
+
+/**
+ * Station logo with fallback chain: local ./logo/<id>.jpg first
+ * (Nepali stations), then the station's own logo URL when present
+ * (JP stations carry a `logo` favicon URL from Radio Browser /
+ * station homepage — hotlinked, not copied), then default.jpg.
+ */
+function setStationLogo(img, station) {
+  if (!img || !station) return;
+  const remote = station.logo || "";
+  img.dataset.logoStage = "local";
+  img.onerror = () => {
+    if (img.dataset.logoStage === "local" && remote) {
+      img.dataset.logoStage = "remote";
+      img.src = remote;
+    } else {
+      img.onerror = null;
+      img.src = "./logo/default.jpg";
+    }
+  };
+  img.src = `./logo/${station.id}.jpg`;
+}
+
 /** Build one station card (shared by the main list and Recently Played). */
 function buildStationCard(station, extraClass) {
   const div = document.createElement("div");
@@ -424,13 +447,14 @@ function buildStationCard(station, extraClass) {
   selectBtn.className = "station-select";
   selectBtn.setAttribute("aria-label", `Play ${station.name}`);
   selectBtn.innerHTML = `
-    <img src="./logo/${station.id}.jpg" onerror="this.src='./logo/default.jpg'" alt="" loading="lazy" decoding="async">
+    <img alt="" loading="lazy" decoding="async">
     <span class="station-card-info">
       <span class="name">${escapeHtml(station.name)}</span>
       <span class="location">${freqBadge}<span class="loc-text">${escapeHtml(locText)}</span></span>
     </span>
     <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   `;
+  setStationLogo(selectBtn.querySelector("img"), station);
   selectBtn.addEventListener("click", () => playStation(station));
   div.appendChild(selectBtn);
   // Touch-warm: finger down / mouse hover starts the hub early.
@@ -623,8 +647,7 @@ function syncMiniPlayer() {
   miniPlayer.hidden = false;
   document.body.classList.add("has-mini-player");
   if (miniLogo) {
-    miniLogo.src = `./logo/${currentStation.id}.jpg`;
-    miniLogo.onerror = () => { miniLogo.src = `./logo/default.jpg`; };
+    setStationLogo(miniLogo, currentStation);
   }
   if (miniName) miniName.textContent = currentStation.name;
   if (miniMeta && nowPlayingLocation) miniMeta.textContent = nowPlayingLocation.textContent;
@@ -664,8 +687,7 @@ function playStation(station) {
   rememberStation(station);
 
   // 2. UI Updates
-  mainLogo.src = `./logo/${station.id}.jpg`;
-  mainLogo.onerror = () => { mainLogo.src = `./logo/default.jpg`; };
+  setStationLogo(mainLogo, station);
   nowPlayingName.textContent = station.name;
   nowPlayingLocation.textContent = "Connecting...";
   updatePlaybackStatus("tuning");
@@ -904,7 +926,7 @@ function updateMediaSession(station) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: station.name,
       artist: "Nepali Radio Collection",
-      artwork: [{ src: `./logo/${station.id}.jpg`, sizes: "512x512", type: "image/jpeg" }]
+      artwork: [{ src: station.logo || `./logo/${station.id}.jpg`, sizes: "512x512", type: "image/jpeg" }]
     });
     navigator.mediaSession.setActionHandler("play", () => player.play());
     navigator.mediaSession.setActionHandler("pause", () => player.pause());
@@ -925,8 +947,7 @@ function preselectLastStation() {
   if (!station) return;
 
   currentStation = station;
-  mainLogo.src = `./logo/${station.id}.jpg`;
-  mainLogo.onerror = () => { mainLogo.src = `./logo/default.jpg`; };
+  setStationLogo(mainLogo, station);
   nowPlayingName.textContent = station.name;
   const meta = formatStationMeta(station);
   nowPlayingLocation.textContent = (meta && meta !== "Nepal" ? meta + " • " : "") + "Ready to play";
@@ -951,8 +972,7 @@ function preselectFromUrl() {
   if (!station) return false;
 
   currentStation = station;
-  mainLogo.src = `./logo/${station.id}.jpg`;
-  mainLogo.onerror = () => { mainLogo.src = `./logo/default.jpg`; };
+  setStationLogo(mainLogo, station);
   nowPlayingName.textContent = station.name;
   const meta = formatStationMeta(station);
   nowPlayingLocation.textContent = (meta && meta !== "Nepal" ? meta + " • " : "") + "Ready to play";
