@@ -19,7 +19,7 @@ let playbackState = "idle";
 // --- FEATURE STATE ---
 const PROVINCE_NAMES = {
   1: "Koshi", 2: "Madhesh", 3: "Bagmati", 4: "Gandaki",
-  5: "Lumbini", 6: "Karnali", 7: "Sudurpashchim"
+  5: "Lumbini", 6: "Karnali", 7: "Sudurpashchim", JP: "Japan (JP)"
 };
 const LS_FAVORITES = "nrp-favorites";
 const LS_RECENT = "nrp-recent";
@@ -484,7 +484,10 @@ function renderStations(filter) {
       s.name || "",
       s.address || "",
       s.frequency != null ? String(s.frequency) : "",
-      s.frequency != null ? `${s.frequency} fm` : ""
+      s.frequency != null ? `${s.frequency} fm` : "",
+      s.province != null ? String(s.province) : "",
+      s.province && PROVINCE_NAMES[s.province] ? PROVINCE_NAMES[s.province] : "",
+      s.country || ""
     ];
     return haystacks.some(h => h.toLowerCase().includes(query));
   });

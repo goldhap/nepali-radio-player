@@ -27,6 +27,7 @@ PROVINCES = [
     (5, "Lumbini", "lumbini"),
     (6, "Karnali", "karnali"),
     (7, "Sudurpashchim", "sudurpashchim"),
+    ("JP", "Japan (JP)", "japan-jp"),
     (None, "Other", "other"),
 ]
 
@@ -132,16 +133,16 @@ def main():
     groups = []
     for key, name, slug in PROVINCES:
         if key is None:
-            members = [s for s in playable if s.get("province") not in (1, 2, 3, 4, 5, 6, 7)]
+            members = [s for s in playable if s.get("province") not in (1, 2, 3, 4, 5, 6, 7, "JP")]
         else:
             members = [s for s in playable if s.get("province") == key]
         if members:
             groups.append((name, slug, members))
 
     description = (
-        "Browse all %d Nepali radio stations streaming live online, grouped by "
-        "province — Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali and "
-        "Sudurpashchim. Tap any station to listen free on Nepali Radio Online." % total
+        "Browse all %d radio stations streaming live online — Nepali stations "
+        "grouped by province, plus a Japan (JP) section. Tap any station to "
+        "listen free on Nepali Radio Online." % total
     )
 
     out = []
