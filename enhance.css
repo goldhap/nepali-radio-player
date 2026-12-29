@@ -1,0 +1,32 @@
+/* 10x polish pack (2026-12-29): search clear, skeleton, toast,
+   shortcut help, country-quick (was inline), safe-area, tap targets. */
+.country-quick{display:flex;gap:8px;margin:10px 0 2px}
+.country-quick button{flex:1;min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.75;transition:opacity .15s,background .15s}
+.country-quick button[aria-pressed="true"]{opacity:1;background:var(--accent);color:#1a1408;border-color:var(--accent)}
+.rights-note{text-align:center;font-size:12px;opacity:.65;padding:8px 16px calc(84px + var(--safe-bottom));margin:0}
+.search-container input{padding-right:44px}
+.search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:var(--text-dim);font-size:22px;line-height:1;border-radius:50%}
+.search-clear:hover{color:var(--text-primary)}
+.recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.recent-clear{min-height:44px;padding:0 10px;border:0;background:transparent;color:var(--text-dim);font-weight:600}
+.recent-clear:hover{color:var(--accent)}
+.skeleton-list{display:grid;gap:8px;padding:4px 0}
+.skeleton-card{height:66px;border-radius:10px;background:linear-gradient(100deg,var(--glass) 40%,var(--panel) 50%,var(--glass) 60%);background-size:200% 100%;animation:skeleton-shimmer 1.2s linear infinite}
+@keyframes skeleton-shimmer{to{background-position:-200% 0}}
+.retry-btn{margin-top:12px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--accent);color:#1a1408;font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));transform:translateX(-50%);z-index:1200;background:var(--panel);color:var(--text-primary);border:1px solid var(--glass-border);border-radius:999px;padding:10px 18px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:min(92vw,420px);text-align:center}
+.help-dialog{border:1px solid var(--glass-border);border-radius:16px;background:var(--panel);color:var(--text-primary);padding:20px;max-width:min(92vw,420px)}
+.help-dialog::backdrop{background:rgba(0,0,0,.55)}
+.shortcut-list{display:grid;gap:8px;margin:14px 0 0}
+.shortcut-list>div{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.shortcut-list dt,.shortcut-list dd{margin:0}
+.shortcut-list kbd{background:var(--glass);border:1px solid var(--glass-border);border-bottom-width:2px;border-radius:6px;padding:2px 8px;font-family:var(--mono);font-size:12px}
+.station-card{transition:background .15s,border-color .15s,transform .15s}
+@media(hover:hover){.station-card:hover{transform:translateY(-1px)}}
+.station-card:active{transform:scale(.99)}
+.tab-btn,.mini-btn,.mini-play,.tool-btn,.preset-btn{min-height:44px}
+@media(prefers-reduced-motion:reduce){
+  .skeleton-card{animation:none}
+  .station-card,.country-quick button{transition:none}
+  .station-card:hover,.station-card:active{transform:none}
+}

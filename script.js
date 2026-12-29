@@ -477,6 +477,24 @@ function buildStationCard(station, extraClass) {
   return div;
 }
 
+
+/* 10x search: NFKC + diacritic-insensitive, multi-word AND,
+   precomputed haystack per station, relevance (exact/prefix first). */
+function normText(v){return String(v==null?"":v).normalize("NFKC").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();}
+const hayCache=new WeakMap();
+function stationHaystack(s){
+  let h=hayCache.get(s);
+  if(!h){
+    h=normText([s.name,s.address,s.frequency!=null?s.frequency+" fm":"",s.province, s.province&&PROVINCE_NAMES[s.province],s.country].filter(Boolean).join(" "));
+    hayCache.set(s,h);
+  }
+  return h;
+}
+function toast(msg){
+  const t=document.getElementById("toast"); if(!t) return;
+  t.textContent=msg; t.hidden=false;
+  clearTimeout(t._h); t._h=setTimeout(()=>{t.hidden=true;},2600);
+}
 /**
  * Renders the sidebar station list.
  * Filters (all combined): text search (name + address + frequency),
@@ -486,7 +504,9 @@ function renderStations(filter) {
   if (!stationsDiv) return;
 
   const query = (typeof filter === "string" ? filter : (searchInput ? searchInput.value : "") || "")
-    .trim().toLowerCase();
+    .trim();
+  const queryNorm = normText(query);
+  const queryWords = queryNorm ? queryNorm.split(" ") : [];
   const province = provinceFilter ? provinceFilter.value : "";
 
   listFilterActive = !!(query || province || showFavoritesOnly || listView === "recent");
@@ -505,19 +525,15 @@ function renderStations(filter) {
     if (!listFilterActive && recentIds.includes(s.id)) return false;
     if (province && String(s.province == null ? "" : s.province) !== province) return false;
     if (showFavoritesOnly && !favorites.has(s.id)) return false;
-    if (!query) return true;
-    const haystacks = [
-      s.name || "",
-      s.address || "",
-      s.frequency != null ? String(s.frequency) : "",
-      s.frequency != null ? `${s.frequency} fm` : "",
-      s.province != null ? String(s.province) : "",
-      s.province && PROVINCE_NAMES[s.province] ? PROVINCE_NAMES[s.province] : "",
-      s.country || ""
-    ];
-    return haystacks.some(h => h.toLowerCase().includes(query));
+    if (!queryWords.length) return true;
+    const hay = stationHaystack(s);
+    return queryWords.every(w => hay.includes(w));
   });
 
+  if (queryNorm) {
+    const rank = s => { const n = normText(s.name); return n === queryNorm ? 0 : n.startsWith(queryNorm) ? 1 : n.includes(queryNorm) ? 2 : 3; };
+    filtered.sort((a,b) => rank(a)-rank(b));
+  }
   // Visible result count, so a filter change is obvious at a glance.
   if (stationCountEl) {
     const recentShown = listFilterActive ? 0 : recentIds.map(findStation).filter(Boolean).length;
@@ -1053,7 +1069,10 @@ document.addEventListener("DOMContentLoaded", () => {
   updatePlaybackStatus("idle");
   updateButtonStates();
 
-  // Load Station Data
+  // Load Station Data (skeleton first, retry on failure)
+  if (stationsDiv) stationsDiv.innerHTML = '<div class="skeleton-list" aria-label="Loading stations">' + '<div class="skeleton-card"></div>'.repeat(6) + '</div>';
+  if (stationCountEl) stationCountEl.textContent = "Loading stations…";
+  function loadStations() {
   fetch("./radios.json")
     .then(res => {
       if (!res.ok) throw new Error("radios.json HTTP " + res.status);
@@ -1070,10 +1089,14 @@ document.addEventListener("DOMContentLoaded", () => {
     .catch(err => {
       console.error("Failed to load station data:", err);
       if (stationsDiv) {
-        stationsDiv.innerHTML = `<div class="error-msg">⚠️ Station list load भएन — connection check गरेर page reload गर्नुहोस्।</div>`;
+        stationsDiv.innerHTML = '<div class="error-msg" role="alert">⚠️ Station list load भएन — connection check गर्नुहोस्।<br><button id="loadRetry" class="retry-btn" type="button">Retry</button></div>';
+        const rb = document.getElementById("loadRetry");
+        if (rb) rb.addEventListener("click", loadStations);
       }
       if (stationCountEl) stationCountEl.textContent = "";
     });
+  }
+  loadStations();
 
   // Controls
   playPauseBtn.addEventListener("click", () => {
@@ -1157,6 +1180,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (searchDebounce) clearTimeout(searchDebounce);
     searchDebounce = setTimeout(() => renderStations(value), 120);
   });
+  const searchClear = document.getElementById("searchClear");
+  function syncSearchClear(){ if (searchClear) searchClear.hidden = !searchInput.value; }
+  searchInput.addEventListener("input", syncSearchClear); syncSearchClear();
+  if (searchClear) searchClear.addEventListener("click", () => {
+    searchInput.value = ""; syncSearchClear(); renderStations(""); searchInput.focus({preventScroll:true});
+  });
+  const recentClear = document.getElementById("recentClear");
+  if (recentClear) recentClear.addEventListener("click", () => {
+    recentIds = []; saveJSON(LS_RECENT, recentIds); renderStations(); toast("Recently played cleared");
+  });
   if (provinceFilter) {
     // 'input' fires earlier than 'change' on some mobile pickers (iOS
     // wheel); listening to both makes the filter feel instant. Rendering
@@ -1191,6 +1224,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Favorite button for the station in the Now Playing view.
+  const helpClose = document.getElementById("helpClose");
+  if (helpClose) helpClose.addEventListener("click", () => { const hd=document.getElementById("helpDialog"); if (hd) hd.close(); });
   const npFavBtn = document.getElementById("npFavBtn");
   if (npFavBtn) {
     npFavBtn.addEventListener("click", () => {
@@ -1384,12 +1419,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") { closeSheet(); return; }
     const target = e.target;
     const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+    if (e.key === "Escape" && target === searchInput && searchInput.value) {
+      searchInput.value = ""; const sc = document.getElementById("searchClear"); if (sc) sc.hidden = true;
+      renderStations(""); return;
+    }
     if (tag === "input" || tag === "select" || tag === "textarea" || (target && target.isContentEditable)) return;
+    if (e.key === "/") { e.preventDefault(); searchInput.focus({preventScroll:true}); searchInput.select(); return; }
+    if (e.key === "?") { const hd = document.getElementById("helpDialog"); if (hd && hd.showModal) hd.showModal(); return; }
     // Native controls must keep their own Space/arrow behavior. In particular,
     // Space on a station button should activate that station exactly once.
     if (target && target.closest && target.closest('button, a, summary, [role="button"], [role="slider"]')) return;
 
-    if (e.code === "Space" || e.key === " ") {
+    const k = e.key.toLowerCase();
+    if (k === "f" && currentStation) { toggleFavorite(currentStation); toast(favorites.has(currentStation.id) ? "Added to favorites" : "Removed from favorites"); }
+    else if (k === "m") { const mb = document.getElementById("muteBtn"); if (mb) mb.click(); }
+    else if (k === "s") { playRandomStation(); }
+    else if (e.code === "Space" || e.key === " ") {
       e.preventDefault();
       playPauseBtn.click();
     } else if (e.key === "ArrowRight") {

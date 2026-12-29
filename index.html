@@ -35,6 +35,7 @@
   
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="enhance.css" />
 </head>
 
 <body>
@@ -66,13 +67,14 @@
           <div class="search-container">
             <i class="fas fa-search" aria-hidden="true"></i>
             <label class="visually-hidden" for="search">Search stations, places or frequency</label>
-            <input type="search" id="search" placeholder="Search stations or places…" autocomplete="off" />
+            <input type="search" id="search" placeholder="Search stations or places…  ( / )" autocomplete="off" enterkeyhint="search" />
+            <button id="searchClear" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
           </div>
           <button id="filterToggle" class="filter-toggle" type="button" aria-label="Show station filters" aria-expanded="false" aria-controls="filterPanel"><i class="fas fa-sliders" aria-hidden="true"></i><span class="filter-dot" aria-hidden="true" hidden></span></button>
         </div>
-        <div class="country-quick" role="group" aria-label="Country quick filter" style="display:flex;gap:8px;margin:10px 0 2px">
-          <button id="allQuickBtn" type="button" aria-pressed="true" style="flex:1;min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer">All Stations</button>
-          <button id="jpQuickBtn" type="button" aria-pressed="false" style="flex:1;min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer">🇯🇵 Japan (JP)</button>
+        <div class="country-quick" role="group" aria-label="Country quick filter">
+          <button id="allQuickBtn" type="button" aria-pressed="true">All Stations</button>
+          <button id="jpQuickBtn" type="button" aria-pressed="false">🇯🇵 Japan (JP)</button>
         </div>
         <div id="filterPanel" class="filter-panel" role="group" aria-label="Station filters" hidden>
         <div class="filter-row">
@@ -97,7 +99,7 @@
       <div class="directory-meta"><p id="stationCount" class="station-count" aria-live="polite"></p><button id="filterReset" class="filter-reset" type="button" hidden>Reset filters <span aria-hidden="true">×</span></button></div>
 
       <section id="recentSection" class="recent-section" aria-label="Recently played stations" hidden>
-        <h2 class="section-title"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Recently played</h2>
+        <div class="recent-head"><h2 class="section-title"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Recently played</h2><button id="recentClear" class="recent-clear" type="button">Clear</button></div>
         <div id="recentStations" class="recent-container"></div>
       </section>
       <div id="stations" class="stations-container" aria-label="Stations"></div>
@@ -181,7 +183,7 @@
     <div class="sheet-header"><span>NOW PLAYING</span><div class="sheet-header-actions"><button class="sheet-theme-trigger" type="button" data-open-themes aria-label="Change player appearance" aria-haspopup="dialog" aria-controls="themeDialog"><i class="fas fa-palette" aria-hidden="true"></i> Themes</button><button id="npClose" class="np-close" type="button" aria-label="Close now playing"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div></div>
     <div id="npSheetBody" class="np-sheet-body"></div>
   </div>
-  <p class="rights-note" style="text-align:center;font-size:12px;opacity:.65;padding:8px 16px 84px;margin:0">
+  <p class="rights-note">
     Station names, logos and streams belong to their respective broadcasters.
     Japan station list via <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>.
     Rights holders: contact us and we will remove a listing promptly.
@@ -214,50 +216,26 @@
     <p id="themeStatus" class="theme-status" role="status" aria-live="polite">Your choice is saved on this device.</p>
   </dialog>
 
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
+    <div class="theme-dialog-header"><h2 id="helpTitle">Keyboard shortcuts</h2><button id="helpClose" class="theme-close" type="button" aria-label="Close shortcuts"><span aria-hidden="true">×</span></button></div>
+    <dl class="shortcut-list">
+      <div><dt><kbd>Space</kbd></dt><dd>Play / pause</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next station</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Volume</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Search stations</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Favorite current station</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Mute / unmute</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Discover a random station</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>This help</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Close panel / clear search</dd></div>
+    </dl>
+  </dialog>
+  <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
   <audio id="player" preload="none" playsinline crossorigin="anonymous"></audio>
 
   <script src="script.js" defer></script>
 
-  <script>
-    if ('serviceWorker' in navigator) {
-      // Update delivery hardening: an installed PWA that is resumed
-      // from the app switcher never re-runs this page, so without help
-      // it can keep running an old stylesheet/script for days while
-      // fixes are already live (this is how the v16 scroll fix failed
-      // to reach a phone that "still had the bug"). Three defences:
-      // 1. updateViaCache:'none' — SW update checks always hit the
-      //    network, never the HTTP cache.
-      // 2. reg.update() whenever the app returns to the foreground —
-      //    a resumed PWA checks for a new SW instead of waiting for a
-      //    cold start. sw.js uses skipWaiting + clients.claim, so a
-      //    found update activates immediately...
-      // 3. ...and controllerchange then reloads the page ONCE so the
-      //    new code is what is actually on screen. Skipped while music
-      //    is playing (never interrupt a stream; the update then
-      //    applies on the next cold start instead).
-      const hadController = !!navigator.serviceWorker.controller;
-      let swReloading = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!hadController || swReloading) return;
-        const playerEl = document.getElementById('player');
-        if (playerEl && !playerEl.paused) return;
-        swReloading = true;
-        window.location.reload();
-      });
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-          .then(reg => {
-            console.log('✅ SW Registered');
-            document.addEventListener('visibilitychange', () => {
-              if (document.visibilityState === 'visible') {
-                reg.update().catch(() => { /* offline etc. - next time */ });
-              }
-            });
-          })
-          .catch(err => console.error('❌ SW Failed', err));
-      });
-    }
-  </script>
+  <script src="sw-register.js" defer></script>
   <script data-goatcounter="https://radio.stats.moklav.tokyo/count"
           async src="https://radio.stats.moklav.tokyo/count.js"></script>
 </body>
