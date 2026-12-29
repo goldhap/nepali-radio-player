@@ -70,6 +70,10 @@
           </div>
           <button id="filterToggle" class="filter-toggle" type="button" aria-label="Show station filters" aria-expanded="false" aria-controls="filterPanel"><i class="fas fa-sliders" aria-hidden="true"></i><span class="filter-dot" aria-hidden="true" hidden></span></button>
         </div>
+        <div class="country-quick" role="group" aria-label="Country quick filter" style="display:flex;gap:8px;margin:10px 0 2px">
+          <button id="allQuickBtn" type="button" aria-pressed="true" style="flex:1;min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer">All Stations</button>
+          <button id="jpQuickBtn" type="button" aria-pressed="false" style="flex:1;min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer">🇯🇵 Japan (JP)</button>
+        </div>
         <div id="filterPanel" class="filter-panel" role="group" aria-label="Station filters" hidden>
         <div class="filter-row">
           <label class="visually-hidden" for="provinceFilter">Filter by province</label>

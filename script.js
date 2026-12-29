@@ -668,6 +668,22 @@ function syncStationFilters() {
   }
   const reset = document.getElementById("filterReset");
   if (reset) reset.hidden = !(province || (searchInput && searchInput.value.trim()) || listView !== "all");
+  const jpBtn = document.getElementById("jpQuickBtn");
+  const allBtn = document.getElementById("allQuickBtn");
+  if (jpBtn) {
+    const on = province === "JP";
+    jpBtn.setAttribute("aria-pressed", String(on));
+    jpBtn.style.background = on ? "#dc2626" : "transparent";
+    jpBtn.style.color = on ? "#fff" : "inherit";
+    jpBtn.style.borderColor = on ? "#dc2626" : "currentColor";
+  }
+  if (allBtn) {
+    const on = !province;
+    allBtn.setAttribute("aria-pressed", String(on));
+    allBtn.style.background = on ? "#2563eb" : "transparent";
+    allBtn.style.color = on ? "#fff" : "inherit";
+    allBtn.style.borderColor = on ? "#2563eb" : "currentColor";
+  }
 }
 
 /**
@@ -1145,6 +1161,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // is idempotent, so a double fire is harmless.
     provinceFilter.addEventListener("change", () => { renderStations(); setFilterOpen(false, true); });
     provinceFilter.addEventListener("input", () => { renderStations(); });
+  }
+  const jpQuickBtn = document.getElementById("jpQuickBtn");
+  if (jpQuickBtn && provinceFilter) {
+    jpQuickBtn.addEventListener("click", () => {
+      provinceFilter.value = provinceFilter.value === "JP" ? "" : "JP";
+      renderStations();
+    });
+  }
+  const allQuickBtn = document.getElementById("allQuickBtn");
+  if (allQuickBtn && provinceFilter) {
+    allQuickBtn.addEventListener("click", () => {
+      provinceFilter.value = "";
+      renderStations();
+    });
   }
   if (favoritesToggle) {
     favoritesToggle.addEventListener("click", () => {
