@@ -1198,6 +1198,10 @@ document.addEventListener("DOMContentLoaded", () => {
     provinceFilter.addEventListener("input", () => { renderStations(); });
   }
   const jpQuickBtn = document.getElementById("jpQuickBtn");
+  [["pkQuickBtn","PK"],["inQuickBtn","IN"]].forEach(([id,code])=>{
+    const b=document.getElementById(id);
+    if(b&&provinceFilter) b.addEventListener("click",()=>{ provinceFilter.value = provinceFilter.value===code?"":code; renderStations(); });
+  });
   if (jpQuickBtn && provinceFilter) {
     jpQuickBtn.addEventListener("click", () => {
       provinceFilter.value = provinceFilter.value === "JP" ? "" : "JP";

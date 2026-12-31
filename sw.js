@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nepali-radio-cache-v38';
+const CACHE_NAME = 'nepali-radio-cache-v39';
 const OFFLINE_URL = '/offline.html';
 
 const urlsToCache = [

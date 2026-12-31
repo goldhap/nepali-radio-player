@@ -6219,5 +6219,1981 @@
   "province": "JP",
   "country": "JP",
   "logo": "https://asiadreamradio.torontocast.stream/favicon.ico"
+ },
+ {
+  "id": "pk-6f46ab47",
+  "name": "FM 100 Pakistan Karachi",
+  "streamUrl": "http://162.244.80.118:3024/stream.mp3?ver=349829",
+  "address": "Sindh, PK",
+  "province": "PK",
+  "country": "PK",
+  "logo": "http://fm100pakistan.com/favicon.ico"
+ },
+ {
+  "id": "pk-82785967",
+  "name": "Hot FM 105",
+  "streamUrl": "http://172.93.237.106:8000/listen.mp3",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK",
+  "logo": "http://www.hotfm.com.pk/favicon.ico"
+ },
+ {
+  "id": "pk-4413f4de",
+  "name": "FM 100 Pakistan",
+  "streamUrl": "http://162.244.80.118:4900/;stream.mp3",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK",
+  "logo": "http://fm100pakistan.com/favicon.ico"
+ },
+ {
+  "id": "pk-7c4a79da",
+  "name": "FM 100 Pakistan Islamabad",
+  "streamUrl": "http://162.244.80.118:4900/stream.mp3?ver=604498",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK",
+  "logo": "http://fm100pakistan.com/favicon.ico"
+ },
+ {
+  "id": "pk-cab938da",
+  "name": "Radio Pakistan Lahore",
+  "streamUrl": "https://whmsonic.radio.gov.pk:8026/relay?type=http&nocache=9",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-441f7112",
+  "name": "FM 93 Faisalabad",
+  "streamUrl": "https://whmsonic.radio.gov.pk:8022/relay",
+  "address": "Punjab, PK",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-7ba74437",
+  "name": "FM 93 Rawalpindi",
+  "streamUrl": "https://whmsonic.radio.gov.pk:8036/relay",
+  "address": "Punjab, PK",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-a9592d38",
+  "name": "FM 93 Lahore",
+  "streamUrl": "https://whmsonic.radio.gov.pk:8088/stream",
+  "address": "Punjab, PK",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-e441e30a",
+  "name": "SOUTUL QURAN PBC FM 93.4 ISLAMABAD",
+  "streamUrl": "https://whmsonic.radio.gov.pk:7002/stream?type=http&nocache=12",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-dedfe164",
+  "name": "BAHAWAL PUR MW STATION",
+  "streamUrl": "https://whmsonic.radio.gov.pk:8088/stream?type=http&nocache=4",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-be82fba4",
+  "name": "FM 100 Pakistan Gujrat",
+  "streamUrl": "http://162.244.80.118:4900/stream.mp3?ver=682776",
+  "address": "Punjab, PK",
+  "province": "PK",
+  "country": "PK",
+  "logo": "http://fm100pakistan.com/favicon.ico"
+ },
+ {
+  "id": "pk-af53a4c2",
+  "name": "All4Masti",
+  "streamUrl": "http://stream.zeno.fm/bahhkuge5zhvv",
+  "address": "Punjab, PK",
+  "province": "PK",
+  "country": "PK",
+  "logo": "https://listenonlineradio.com/wp-content/uploads/All4Masti.jpg"
+ },
+ {
+  "id": "pk-b5bb3e73",
+  "name": "FM 100 Pakistan Jhelum",
+  "streamUrl": "http://162.244.80.118:4900/stream.mp3",
+  "address": "Punjab, PK",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-063ba485",
+  "name": "FM 101 Islamabad",
+  "streamUrl": "https://whmsonic.radio.gov.pk:7008/stream",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-bcf92941",
+  "name": "FM 100 Pakistan Hyderabad",
+  "streamUrl": "http://162.244.80.118:3024/stream.mp3?ver=517748",
+  "address": "Sindh, PK",
+  "province": "PK",
+  "country": "PK",
+  "logo": "http://fm100pakistan.com/favicon.ico"
+ },
+ {
+  "id": "pk-9a221407",
+  "name": "SACHAL sport live",
+  "streamUrl": "http://167.114.131.90:2758/stream2",
+  "address": "Sindh, PK",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-0ee4a7b1",
+  "name": "Shopen Anime Radio",
+  "streamUrl": "https://s97.radiolize.com:8040/radio.mp3",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK",
+  "logo": "https://myecomshop.imgix.net/store_16799/b542879182d332fe6628d9504fc1f66d.png?fit=clip&h=30&ixlib=php-1.2.1&q=75&auto=format"
+ },
+ {
+  "id": "pk-1434bd71",
+  "name": "Highrise 24/7 Radio - PAKISTAN",
+  "streamUrl": "http://78.154.103.2:9326/stream",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-a2d26639",
+  "name": "live",
+  "streamUrl": "http://live.mp3quran.net:9752/",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-7e5e5c40",
+  "name": "fm",
+  "streamUrl": "http://canada1.reliastream.com:8191/stream",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-3ab56e05",
+  "name": "fm...",
+  "streamUrl": "http://n0a.radiojar.com/htnudfgugm8uv?rj-ttl=5&rj-tok=AAABjGvN8wYArmabhGP5SLHW1A",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "pk-93d9a7f6",
+  "name": "FM 101",
+  "streamUrl": "https://whmsonic.radio.gov.pk:7008/stream?type=http&nocache=12",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK",
+  "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fwhmsonic.radio.gov.pk&size=128"
+ },
+ {
+  "id": "pk-de3ab22d",
+  "name": "AAN FM Radio 91.60 Khanewal",
+  "streamUrl": "http://fusion.shoutca.st:8266/stream",
+  "address": "Punjab, PK",
+  "province": "PK",
+  "country": "PK",
+  "logo": "https://avatars.githubusercontent.com/u/310042517?v=4"
+ },
+ {
+  "id": "pk-565a98b8",
+  "name": "Apna Karachi 107",
+  "streamUrl": "http://72.255.62.220:7070/live107",
+  "address": "Pakistan",
+  "province": "PK",
+  "country": "PK"
+ },
+ {
+  "id": "in-0e54935f",
+  "name": "MY RADIO DJ",
+  "streamUrl": "http://stream.zeno.fm/84h97t3ewg0uv",
+  "address": "West Bengal, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "http://zeno.fm/favicon.ico"
+ },
+ {
+  "id": "in-2067334b",
+  "name": "Radio BollyFm",
+  "streamUrl": "http://stream.radiobollyfm.in:8201/hd?t=1526570335",
+  "address": "West Bengal, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-229ec077",
+  "name": "Air Vividh Bharti",
+  "streamUrl": "http://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-8a76a0d5",
+  "name": "MY CLUB REMIX",
+  "streamUrl": "http://stream.zeno.fm/u7eee0hyzp8uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "http://zeno.fm/favicon.ico"
+ },
+ {
+  "id": "in-62a5bcf1",
+  "name": "Hits Of Kishor Kumar",
+  "streamUrl": "http://stream.zeno.fm/pg6rqp8ztm0uv",
+  "address": "Gujarāt, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-273c4a22",
+  "name": "Fnf.Fm Hindi",
+  "streamUrl": "http://192.99.8.192:5032/;stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-6de7e6da",
+  "name": "Hits Of Bollywood",
+  "streamUrl": "http://stream.zeno.fm/8ty8szwpwfeuv",
+  "address": "Gujarāt, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-a2002b37",
+  "name": "Bollywood_Dance",
+  "streamUrl": "http://drive.uber.radio/uber/bollywooddance/icecast.audio",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-93827f24",
+  "name": "Hits Of Mohammed Rafi",
+  "streamUrl": "http://stream.zeno.fm/0zkr7x8ztm0uv",
+  "address": "Gujarāt, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-e1ac38bc",
+  "name": "Radio Mirchi masti",
+  "streamUrl": "http://162.244.80.118:9460/stream.mp3",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-6124c9b3",
+  "name": "Hits Of Lata Mangeshkar",
+  "streamUrl": "http://stream.zeno.fm/g95zm67prfhvv",
+  "address": "Gujarāt, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-96f741ce",
+  "name": "JN FM TAMIL CLASSIC",
+  "streamUrl": "http://stream.zeno.fm/qkdmq6d7kfhvv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.wix.com/favicon.ico"
+ },
+ {
+  "id": "in-c7c8e6a4",
+  "name": "Pollachi Fm",
+  "streamUrl": "http://104.200.16.182:8000/stream/1/",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-4c35ec3d",
+  "name": "Big FM Tamil 92.7",
+  "streamUrl": "http://radios.crabdance.com:8002/4",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.bigfmindia.com/wp-content/themes/big-fm/assets/images/logo.png"
+ },
+ {
+  "id": "in-6d22e2a2",
+  "name": "Radio Afsana",
+  "streamUrl": "http://us9.streamingpulse.com:7058/stream",
+  "address": "Delhi, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-1b9c4361",
+  "name": "Radio SD 90.8 FM",
+  "streamUrl": "http://uk2.internet-radio.com:8066/stream?listening-from-radio-garden=1657423901",
+  "address": "Uttar Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-d7c1a668",
+  "name": "Chillax FM",
+  "streamUrl": "http://stream.zeno.fm/ohhsihm2byluv",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisy6iNaFDoUKtQPQcO-YD2f5j92rd8AhtYaVdQnCinTKwmkir5ZVzgdVbCZ0ZkxLl3qgtP8kKsyw58m_wvis_b7AKEkojn2It2F1Ab081_VjKTWtMOYD-PIWQYPPNNcv7Vh3krrDTNIUeLBcpK4LgIEgGLIFGdFF4Atd6KxrDht18Zt7DAEfrHRPio0_Q/s320/71395ustamilfm.png"
+ },
+ {
+  "id": "in-535f45c2",
+  "name": "Maayboli Marathi",
+  "streamUrl": "http://stream.zeno.fm/48kybvzrwfeuv",
+  "address": "Mahārāshtra, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-8b764ac8",
+  "name": "radioBollyFM",
+  "streamUrl": "http://stream.zeno.fm/zu59ykebs2zuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-fd10e8ab",
+  "name": "indifun",
+  "streamUrl": "http://indifun.net:7000/;",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/indiafun.jpg"
+ },
+ {
+  "id": "in-b1200f48",
+  "name": "Radio Parbhani 90.8 fm",
+  "streamUrl": "http://85.25.185.202:8074/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/output-onlinepngtools-1-150x150.png"
+ },
+ {
+  "id": "in-28fb21f9",
+  "name": "Radio Badal",
+  "streamUrl": "http://stream.zenolive.com/nhrtcxg09u8uv",
+  "address": "Bihār, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.wix.com/favicon.ico"
+ },
+ {
+  "id": "in-0c7f1ee5",
+  "name": "M S Viswanathan FM",
+  "streamUrl": "http://stream.zeno.fm/x7wc1xgllvsvv",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwqztnsBno8KcNO7blVqWQwgYK0VMOoE2Nh5js4eh2vu2BBMkOs-D5fb5JQe_gCaSI5Tv0incU7YSEBg1nOleOwOquq8xJkJoxewYYcafwtOM_0ghnmc6EGWs1BfCLs42c2amLKlz79IBz9yevPZxAYfRYo_CIT4al4f0rDZrweo5dv4hGHvgIkfOXR78/s320/msv.png"
+ },
+ {
+  "id": "in-d9125a0f",
+  "name": "2B! Radio Sangam Shri Ram",
+  "streamUrl": "http://dard.out.airtime.pro:8000/dard_a",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-dab5c1fc",
+  "name": "Radio Paramankurichi Tamil",
+  "streamUrl": "http://proxima.shoutca.st:8009/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-e2030453",
+  "name": "AR Rahman Radio",
+  "streamUrl": "http://psrweb1.listenon.in/arr?station=arrahmanradio",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://southradios.com/assets/images/logo/logo90.webp"
+ },
+ {
+  "id": "in-964f8acd",
+  "name": "TORi-Live-8000",
+  "streamUrl": "http://173.203.133.187:9700/;stream/1",
+  "address": "Andhra Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-8ea488a3",
+  "name": "Suryan FM Chennai",
+  "streamUrl": "http://radios.crabdance.com:8002/1",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.suryanfm.in/wp-content/uploads/2025/05/Logo-P-1-150x150.png"
+ },
+ {
+  "id": "in-3bdaedc5",
+  "name": "2B! Radio Sangam Ganesha",
+  "streamUrl": "http://radio2bindia.out.airtime.pro:8000/radio2bindia_a",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-fe208d7b",
+  "name": "tubetamilfm",
+  "streamUrl": "http://stream.zeno.fm/p5k41f436qzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/tubetamilfm.jpg"
+ },
+ {
+  "id": "in-6229d224",
+  "name": "Radio Sampark",
+  "streamUrl": "http://sp14.instainternet.com:8248/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT92X7NXzkGCcBLxUNL-I9DjVyC1OfvGvnhIzZuwSe6gw&s=10"
+ },
+ {
+  "id": "in-bd8ca458",
+  "name": "auralradio",
+  "streamUrl": "http://stream.zeno.fm/8ux50camqwzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/auralradio.jpg"
+ },
+ {
+  "id": "in-c36ca9ff",
+  "name": "Vijay FM",
+  "streamUrl": "http://136.243.44.41:8513/stream",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-21f56b66",
+  "name": "Suryan FM Chennai",
+  "streamUrl": "http://radios.crabdance.com:8002/2",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.suryanfm.in/wp-content/uploads/2017/10/352x75.png"
+ },
+ {
+  "id": "in-fd049b63",
+  "name": "Harrish Jayaraj",
+  "streamUrl": "http://stream.zeno.fm/ob6tjg8gulptv",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiu0Xa8cF-N_EHLVSVqguO04mUpLq_Hg1WSnCcpcSbgwtZkS6_6eKb7swgcTtqwMsqaBu-YM2XK82CnIhzmGgeE0Ns7IiaVhuyI_4H9ghxHRMbVi6XFC24k82QBH7RckXG8RS74jJfPSNyK8OIBLb15li4yAFDaCqC-2hPD_Oaq2pQx996ruKda3sx8UTc/s320/Tamil.png"
+ },
+ {
+  "id": "in-c7d2d51a",
+  "name": "Suryan FM Chennai",
+  "streamUrl": "http://radios.crabdance.com:8002/3",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.suryanfm.in/wp-content/uploads/2018/10/Header-icon.jpg"
+ },
+ {
+  "id": "in-eaf0b016",
+  "name": "TORi Live Radio",
+  "streamUrl": "http://173.203.133.187:9700/;",
+  "address": "Telangāna, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-fe1cfd86",
+  "name": "RADIO MARIA INDIA",
+  "streamUrl": "http://dreamsiteradiocp.com:8002/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-1abf7785",
+  "name": "Mohabbat Radio Punjabi",
+  "streamUrl": "http://stream.zeno.fm/t2ekq8zsgtzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2022/01/mohabbat-radio-punjabi.jpg"
+ },
+ {
+  "id": "in-f0fd4de8",
+  "name": "Radio Sai - Telugu Stream",
+  "streamUrl": "http://stream.radiosai.net:8020/",
+  "address": "Andhra Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-8408dd40",
+  "name": "SunriseFM BRX01",
+  "streamUrl": "http://stream.sunrisefm.nl:9600/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "http://radio.pervii.com/im/9/1537546819.jpg"
+ },
+ {
+  "id": "in-42b7d0aa",
+  "name": "Radio Rang",
+  "streamUrl": "http://stream.zeno.fm/44r9x09cqchvv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://cdn3.dan.com/assets/icons/touch-icon-iphone-retina-bdd5112764b4900705e85f7845ca32c42ae1bbefea7e6da068d8c85973fa199c.png"
+ },
+ {
+  "id": "in-daf6e21f",
+  "name": "Bollywood Neha kakkar",
+  "streamUrl": "https://drive.uber.radio/uber/bollywoodneharkakkar/icecast.audio",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-83206b43",
+  "name": "mohanlalhits",
+  "streamUrl": "http://stream.zeno.fm/5vva7u4ts0quv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/mohanlalhits.jpg"
+ },
+ {
+  "id": "in-d1a835e6",
+  "name": "Bollywood Vishal Shekhar",
+  "streamUrl": "https://drive.uber.radio/uber/bollywoodvishalandshekhar/icecast.audio",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-98945b1b",
+  "name": "Arijit Singh",
+  "streamUrl": "https://drive.uber.radio/uber/bollywoodaruitsingh/icecast.audio",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/arijitsingh.jpg"
+ },
+ {
+  "id": "in-9223abc7",
+  "name": "Anbu FM Kannada",
+  "streamUrl": "http://stream.zeno.fm/45f9c2byfy8uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2022/01/anbufm.jpg"
+ },
+ {
+  "id": "in-4d0441f7",
+  "name": "Desi Evergreen Radio 1",
+  "streamUrl": "http://cast2.asurahosting.com:8569/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-f44f9a90",
+  "name": "Desi Evergreen 1",
+  "streamUrl": "http://directchannel1.hindihits.top/",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3b67d078",
+  "name": "Radio Haryanvi",
+  "streamUrl": "http://weareharyanvi.com:8000/listen",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fweareharyanvi.com&size=128"
+ },
+ {
+  "id": "in-fd68e3ca",
+  "name": "AIR Ujjain",
+  "streamUrl": "http://air.pc.cdn.bitgravity.com/air/live/pbaudio233/playlist.m3u8",
+  "address": "Madhya Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-4cc7fbd3",
+  "name": "Raja Radio HD",
+  "streamUrl": "http://cast6.my-control-panel.com:8056/live",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-fe72081f",
+  "name": "Hello Telugu Radio",
+  "streamUrl": "https://listen.radioking.com/radio/503281/stream/560701",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-7ad4b0d1",
+  "name": "தமிழ் வானொலி​  TAMIL Radio",
+  "streamUrl": "http://stream.zeno.fm/ncw879a2h8quv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-4740ce24",
+  "name": "Prema FM",
+  "streamUrl": "http://cast6.my-control-panel.com:7321/live",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-b5dcf9ee",
+  "name": "rad",
+  "streamUrl": "https://drive.uber.radio/uber/bollywoodlove/icecast.audio",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-ad039e32",
+  "name": "Bhakti World Media - Shiva",
+  "streamUrl": "http://hot.out.airtime.pro:8000/hot_a",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-0c4b1f9f",
+  "name": "Bollywood Armaan malik",
+  "streamUrl": "https://drive.uber.radio/uber/bollywoodarmaanmalik/icecast.audio",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-52e08b5e",
+  "name": "Panjab Radio UK",
+  "streamUrl": "http://s1.voscast.com:7918/;",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2022/01/punjab-radio-uk.jpg"
+ },
+ {
+  "id": "in-d1feb5f0",
+  "name": "chitrahitsmalayalam",
+  "streamUrl": "http://stream.zeno.fm/dubvcz3rkrhvv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/kschitra.jpg"
+ },
+ {
+  "id": "in-c2620d5e",
+  "name": "nammradio",
+  "streamUrl": "http://stream.zeno.fm/6quh1pfnt1duv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-8fdec07b",
+  "name": "Bhaktiworld Media Krishna",
+  "streamUrl": "http://millenniumhits.out.airtime.pro:8000/millenniumhits_a",
+  "address": "Mahārāshtra, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-ac0498f5",
+  "name": "Dipak",
+  "streamUrl": "http://stream.zeno.fm/2k6xfu1pvs8uv",
+  "address": "West Bengal, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://myradiodj4.blogspot.com/favicon.ico"
+ },
+ {
+  "id": "in-ba95541c",
+  "name": "VSVP Tech FM",
+  "streamUrl": "http://stream.zeno.fm/egprld1sdsvvv",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb6SQ3SwkBgpTzvgG26sWwo0dNi1LgJRDFo6LBuTqjpKP7Ow2EARBTVblwtCkTUVaJU0RaPgpq9My68oxICT4Erj8S9318ZIdjmUsXYzlQcxrSGMm6iE6D9s_orL_VMklRGXNm5W_fHFf1lL4U4yJm-DHGs15-VX5d_LSzKYDB-p8kPcKsDIA_HcJHu4E/s170/image%20(1).png"
+ },
+ {
+  "id": "in-63ebf295",
+  "name": "2B! Radio Sangam Devi Maa",
+  "streamUrl": "http://ibadat.out.airtime.pro:8000/ibadat_a",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-74817f73",
+  "name": "Sikhnet Radio",
+  "streamUrl": "http://radio2.sikhnet.com:8010/stream",
+  "address": "Punjab, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.sikhnet.com/files/styles/social-sharing/public/icons/logos/sikhnet-logo-wide-social-share.jpg?itok=5vgOhuyx"
+ },
+ {
+  "id": "in-fe7f099f",
+  "name": "Telugu Folk",
+  "streamUrl": "http://cast6.my-control-panel.com:8795/live",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-d9f35bd3",
+  "name": "Telugu Indie Radio",
+  "streamUrl": "http://cast6.my-control-panel.com:7826/live",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3e2be617",
+  "name": "Telugu Time Machine",
+  "streamUrl": "http://cast6.my-control-panel.com:8258/live",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-feeb9142",
+  "name": "nammradious",
+  "streamUrl": "http://stream.zeno.fm/kc4wg3ent1duv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-d0d0c9aa",
+  "name": "numtamilradio",
+  "streamUrl": "http://usa15.fastcast4u.com/proxy/tammus00?mp=/;",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/numtamilradio.jpg"
+ },
+ {
+  "id": "in-40848844",
+  "name": "radiopunjabitoday",
+  "streamUrl": "http://stream.zeno.fm/019324w4ez4tv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-f5ad34a8",
+  "name": "Nammura Baanuli",
+  "streamUrl": "http://198.245.61.103:8029/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://play-lh.googleusercontent.com/ILg-pgpwO2oKVe7oTWksdu_8ee97I2D12WIgA-GwsvW_124qg7Nhk9PGaRekvS2h5g"
+ },
+ {
+  "id": "in-d3960015",
+  "name": "bbcasiannetwork",
+  "streamUrl": "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/cfs/bbc_asian_network.m3u8",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/bbcasiannetwork.jpg"
+ },
+ {
+  "id": "in-d953b891",
+  "name": "Jap Radio",
+  "streamUrl": "http://stream.zeno.fm/r3m0whh0kxquv",
+  "address": "Punjab, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3c85bc44",
+  "name": "Anbu FM Malayalam",
+  "streamUrl": "https://stream.zeno.fm/8ca40byv4x8uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2023/02/anbu-fm-malayalam.jpg"
+ },
+ {
+  "id": "in-3dd07b22",
+  "name": "life-fm",
+  "streamUrl": "https://stream.zeno.fm/37tsftts91zuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/life-fm.jpg"
+ },
+ {
+  "id": "in-04da79d4",
+  "name": "Covai FM",
+  "streamUrl": "https://stream.zeno.fm/kzd2e3tx24zuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2023/12/covai-fm.jpg"
+ },
+ {
+  "id": "in-fe9ddd4b",
+  "name": "amrradiokannada",
+  "streamUrl": "https://stream.zeno.fm/7g8axtgtsg0uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-fa493e14",
+  "name": "Goldy Classic",
+  "streamUrl": "https://stream.zeno.fm/hx2wtsw2kwkuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-9549a3a1",
+  "name": "mukil-fm",
+  "streamUrl": "https://stream.zeno.fm/9s8119m1rzzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/mukilfm.jpg"
+ },
+ {
+  "id": "in-377b4fec",
+  "name": "JN FM TAMIL",
+  "streamUrl": "http://stream.zeno.fm/0wck59rarchvv",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.wix.com/favicon.ico"
+ },
+ {
+  "id": "in-8184c9e4",
+  "name": "Radio BongOnet Robichhaya",
+  "streamUrl": "http://radio.rudeep.ru:8000/stream",
+  "address": "West Bengal, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiofm.in/assets/image/radio/180/robichhaya.jpg"
+ },
+ {
+  "id": "in-947d864c",
+  "name": "Radio Punjabi Virsa",
+  "streamUrl": "https://node-15.zeno.fm/vpak30btzwzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2022/01/radio-punjabi-virsa.jpg"
+ },
+ {
+  "id": "in-bc7c1359",
+  "name": "Luminious radio hindi",
+  "streamUrl": "http://patmos.cdnstream.com:8601/app",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-7c2124cd",
+  "name": "Jesus Alive Radio",
+  "streamUrl": "http://stream.zenolive.com/qyb8s75nsceuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://2.bp.blogspot.com/--Sf8_YR_-1g/W0wmoSHSHMI/AAAAAAAAABw/CMaNnJnUrcIg-u1p6CT2AcUbowJ8vWFKQCK4BGAYYCw/s1600/IMG-20180715-WA0000.jpg"
+ },
+ {
+  "id": "in-6b4709a9",
+  "name": "arumbu-fm",
+  "streamUrl": "https://stream.zeno.fm/22db1xmde2zuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/arumbufm.jpg"
+ },
+ {
+  "id": "in-b77facc0",
+  "name": "auralmelodics",
+  "streamUrl": "https://stream-159.zeno.fm/7fmywrmrga0uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://zeno.fm/favicon.ico"
+ },
+ {
+  "id": "in-1bcd581a",
+  "name": "radio wow",
+  "streamUrl": "https://stream.zeno.fm/d22wrdbst5quv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3dff8e49",
+  "name": "AIR Bhuj",
+  "streamUrl": "http://117.254.199.9:8081/source",
+  "address": "Madhya Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-f7fdae16",
+  "name": "thambi-fm",
+  "streamUrl": "https://stream.zeno.fm/zsmqq429e2zuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/thambifm.jpg"
+ },
+ {
+  "id": "in-c211b825",
+  "name": "Rajeev Dixit Radio",
+  "streamUrl": "https://stream.zeno.fm/heqderzet68uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20241003_175531382.jpg?alt=media&token=a0854e5e-7d99-4967-81a8-dbe725c88d79"
+ },
+ {
+  "id": "in-fa4085cf",
+  "name": "2B! Radio Sangam Guruvar",
+  "streamUrl": "http://iskon2b.out.airtime.pro:8000/iskon2b_a",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-b35104c4",
+  "name": "Parwaz Radio Punjabi",
+  "streamUrl": "http://mehramedia.com:8081/;",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2023/04/parwaz-radio.jpg"
+ },
+ {
+  "id": "in-02b0189c",
+  "name": "JU Radio",
+  "streamUrl": "http://stream.zeno.fm/60ef4p33vxquv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-b19738eb",
+  "name": "Oho Radio",
+  "streamUrl": "http://mehramedia.com:9300/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-e5416fdb",
+  "name": "kummalamradio",
+  "streamUrl": "https://kummalam.stream.laut.fm/kummalam",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/kummalamradio.jpg"
+ },
+ {
+  "id": "in-522c8625",
+  "name": "V V",
+  "streamUrl": "http://music2.vvradio.co.in:2802/stream2",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=V+V&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-de34477c",
+  "name": "Sri Ramana - Voice of Arunachala",
+  "streamUrl": "http://198.7.62.157:10088/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-8526a5c8",
+  "name": "Jesus Coming FM – German",
+  "streamUrl": "http://live.jesuscomingfm.com:8282/stream/",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-04677e94",
+  "name": "Radio ilmussalaf",
+  "streamUrl": "http://equinox.shoutca.st:9023/stream?",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=Radio+ilmussalaf&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-d926d534",
+  "name": "valipokan-fm",
+  "streamUrl": "https://stream.zeno.fm/dcts7v7sef9uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/valipokan1.jpg"
+ },
+ {
+  "id": "in-bb79b9d6",
+  "name": "PeaceRadio",
+  "streamUrl": "http://stream.peaceradio.com:8000/high",
+  "address": "Kerala, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-30a04105",
+  "name": "PeaceRadio Quran",
+  "streamUrl": "http://stream.peaceradio.com:8000/quran/high",
+  "address": "Kerala, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-f89cd51c",
+  "name": "SPB Radio",
+  "streamUrl": "https://stream.zeno.fm/9adkzdcqi4jvv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-25f5a1b2",
+  "name": "Asha Bhosle",
+  "streamUrl": "https://stream.zeno.fm/55dqsbewxwzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-10618e3a",
+  "name": "Ananda Marga Pracharaka Samgha",
+  "streamUrl": "https://stream-152.zeno.fm/216zaqk88a0uv?zs=-fqdY-MsRiGgFdlBNEsYvA",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-759a84dd",
+  "name": "Radio Namkin",
+  "streamUrl": "https://node-12.zeno.fm/yg1qhsbaqv5tv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-decc8a22",
+  "name": "SikhNet Radio - Takhat Sri Hazur Sahib",
+  "streamUrl": "http://radio2.sikhnet.com:8038/live",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-d5ae22a4",
+  "name": "Jesus Coming FM Afrikaans French",
+  "streamUrl": "http://live.jesuscomingfm.com:8498/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-8e17ec05",
+  "name": "Jesus Coming FM Afrikaans",
+  "streamUrl": "http://live.jesuscomingfm.com:8434/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-89ee6a10",
+  "name": "Jesus Coming FM Akan",
+  "streamUrl": "http://live.jesuscomingfm.com:8558/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-8c89084d",
+  "name": "Jay Jagannath",
+  "streamUrl": "https://stream.zeno.fm/xm5ezmsj7efuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://indiaradio.in/images/stations/jay-jagannath-odia-radio-6bazn2.webp"
+ },
+ {
+  "id": "in-d9246e90",
+  "name": "Bhaktiworld Media Devi Maa",
+  "streamUrl": "http://ibadat.out.airtime.pro:8000/ibadat_a?_ga=2.112683904.548091236.15820292%2013-1175002648.1580299245",
+  "address": "Mahārāshtra, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-b9acf671",
+  "name": "Jesus Coming FM Albanian",
+  "streamUrl": "http://live.jesuscomingfm.com:8424/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-dfccd656",
+  "name": "Jesus Coming FM Algerian Arabic",
+  "streamUrl": "http://live.jesuscomingfm.com:8412/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-4596607d",
+  "name": "Bhaktiworld Media Shiva",
+  "streamUrl": "http://hot.out.airtime.pro:8000/hot_a?_ga=2.158331450.1016847427.1656651399-%20396439986.1656651399",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.bhaktiworldmedia.com/upload/stream/9F5A7A04-5C0A-431A-A804-94096356E59C.jpg"
+ },
+ {
+  "id": "in-fa54e407",
+  "name": "Jesus Coming FM Armenian",
+  "streamUrl": "http://live.jesuscomingfm.com:8566/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3c8b42bb",
+  "name": "Visionary Odiya",
+  "streamUrl": "http://malta2044.startdedicated.com:8853/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://static.mytuner.mobi/media/tvos_radios/321/visionary-radio-odia.ada4732c.jpg"
+ },
+ {
+  "id": "in-20ed396d",
+  "name": "Jesus Coming FM Assamese",
+  "streamUrl": "http://live.jesuscomingfm.com:8398/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-691a30de",
+  "name": "Jesus Coming FM Azerbaijani",
+  "streamUrl": "http://live.jesuscomingfm.com:8392/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-9aa06eed",
+  "name": "Jesus Coming FM Baluchi",
+  "streamUrl": "http://live.jesuscomingfm.com:8506/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-5d335e04",
+  "name": "Jesus Coming FM Bambara",
+  "streamUrl": "http://live.jesuscomingfm.com:8490/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-db9edce1",
+  "name": "Jesus Coming FM Belarusian",
+  "streamUrl": "http://live.jesuscomingfm.com:8448/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-0af46cf5",
+  "name": "Jesus Coming FM Berber",
+  "streamUrl": "http://live.jesuscomingfm.com:8462/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-79db3a46",
+  "name": "24/7 Radio Sarab Rog Ka Aukhad Naam",
+  "streamUrl": "http://akalmultimedia.net:8000/srkan",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=24%2F7+Radio+Sarab+Rog+Ka+Aukhad+Naam&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-7c7ae12a",
+  "name": "Jesus Coming FM Chinese",
+  "streamUrl": "http://live.jesuscomingfm.com:8272/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-0ecec1bb",
+  "name": "tamil-amuthu-sivakasi-radio",
+  "streamUrl": "https://stream.zeno.fm/nxggffwgtp8uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/sivakasi.jpg"
+ },
+ {
+  "id": "in-7f92b45c",
+  "name": "MY FM - Jiyo Dil Se",
+  "streamUrl": "https://stream.zeno.fm/0oybltmaqtbuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-ae1d97b5",
+  "name": "Jesus Coming FM French",
+  "streamUrl": "http://live.jesuscomingfm.com:8308/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-7735bd14",
+  "name": "Jesus Coming FM Greek",
+  "streamUrl": "http://live.jesuscomingfm.com:8356/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-9601293b",
+  "name": "AR Rahman Telugu",
+  "streamUrl": "https://stream.zeno.fm/z78dpahfewzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-1ba73458",
+  "name": "Jesus Coming FM Hainanese",
+  "streamUrl": "http://live.jesuscomingfm.com:8528/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-27935ddb",
+  "name": "Jesus Coming FM Hakka",
+  "streamUrl": "http://live.jesuscomingfm.com:8288/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-235ceb6d",
+  "name": "Ghantasala Hits",
+  "streamUrl": "http://cast6.my-control-panel.com:7426/live",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-49e0527e",
+  "name": "Jesus Coming FM Hassaniya Arabic",
+  "streamUrl": "http://live.jesuscomingfm.com:8000/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-bec06a5e",
+  "name": "Godavari Radio",
+  "streamUrl": "https://stream.zeno.fm/xlgwsdncsdptv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-a877b943",
+  "name": "Jesus Coming FM Sinhala",
+  "streamUrl": "http://live.jesuscomingfm.com:8224/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-d4857fdd",
+  "name": "Jesus Coming FM Somali",
+  "streamUrl": "http://live.jesuscomingfm.com:8362/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3a01fa2a",
+  "name": "Jesus Coming FM Tamil",
+  "streamUrl": "http://live.jesuscomingfm.com:8230/voiceofwilderness.world",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-253f2849",
+  "name": "Adirai FM 90.4",
+  "streamUrl": "https://listen.radioking.com/radio/188161/stream/230320",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fradioking.com&size=128"
+ },
+ {
+  "id": "in-97d80bdb",
+  "name": "Jesus Coming FM - Telugu",
+  "streamUrl": "http://live.jesuscomingfm.com:8842/stream/",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-53826f3f",
+  "name": "Nee Swaram",
+  "streamUrl": "http://85.25.185.202:8035/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-c1f4b1f9",
+  "name": "Nireekshana",
+  "streamUrl": "https://stream.zeno.fm/u78s4dn7u7zuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-e9a94f71",
+  "name": "SPB Hits",
+  "streamUrl": "http://cast6.my-control-panel.com:9295/live",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-985e1a72",
+  "name": "ShalomBeats Radio - Telugu",
+  "streamUrl": "http://rd.shalombeatsradio.com:9190/stream/;",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-098cb57d",
+  "name": "Radio Sai - Vedam Stream",
+  "streamUrl": "http://stream.radiosai.net:8010/",
+  "address": "Andhra Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-ec0973be",
+  "name": "Radio Sai - Gayathri Mantra Stream",
+  "streamUrl": "http://stream.radiosai.net:8006/",
+  "address": "Andhra Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-5cbb9e25",
+  "name": "Radio Sai - Shiva Panchakshari Stream",
+  "streamUrl": "http://stream.radiosai.net:8012/",
+  "address": "Andhra Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3b9c66d9",
+  "name": "Radio Sai - Asia Stream",
+  "streamUrl": "http://stream.radiosai.net:8002/",
+  "address": "Andhra Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3c372c78",
+  "name": "Radio Sai - Sai Gayathri Stream",
+  "streamUrl": "http://stream.radiosai.net:8004/",
+  "address": "Andhra Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-7809bfd6",
+  "name": "HARMAN DJ",
+  "streamUrl": "https://stream.zeno.fm/rtgshmfgkmtuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-e69b49ea",
+  "name": "Calm",
+  "streamUrl": "https://drive.uber.radio/uber/calm/icecast.audio",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=Calm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-f0209896",
+  "name": "Chmala",
+  "streamUrl": "https://stream-159.zeno.fm/dubvcz3rkrhvv?zs=aVDxKzveQw22WcHIuNRafQ",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-3e86e3b4",
+  "name": "Radio Quarantine Kolkata",
+  "streamUrl": "https://stream-173.zeno.fm/krk4kw830tzuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJrcms0a3c4MzB0enV2IiwiaG9zdCI6InN0cmVhbS0xNzMuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Ilp1VWk3TFVWVGotNG5sc3Z5QUJmYnciLCJpYXQiOjE3MzgxNTAxOTQsImV4cCI6MTczODE1MDI1NH0.EHVaKuFJc7voIS73qqzYsmhgIJlRQ5ppsygeKYAibPo",
+  "address": "West Bengal, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://zeno.fm/_ipx/q_85&fit_cover&s_144x144/https://images.zeno.fm/fLrwT1-d1ipN6cwLwjfdV8jRenVhcSAzIfcSaNifU9Q/rs:fill:288:288/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvYWd4emZucGxibTh0YzNSaGRITnlNZ3NTQ2tGMWRHaERiR2xsYm5RWWdJRGd2NUNDdWdzTUN4SU9VM1JoZEdsdmJsQnliMlpwYkdVWWdJRGc3X0hBN1FvTW9nRUVlbVZ1YncvaW1hZ2UvP3U9MTY2MTY0OTAxNDAwMA.webp"
+ },
+ {
+  "id": "in-c6841e8d",
+  "name": "dharisanam-fm",
+  "streamUrl": "https://stream.zeno.fm/b741tfumhm8uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/Dharisanam-FM.jpg"
+ },
+ {
+  "id": "in-7af60188",
+  "name": "Radio AmchiKONKANI",
+  "streamUrl": "http://178.32.107.151:3711/stream",
+  "address": "Karnātaka, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-51ecf082",
+  "name": "Sidhu Moose Wala",
+  "streamUrl": "https://stream.zeno.fm/e5hahqs7twzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=Sidhu+Moose+Wala&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-7fb29515",
+  "name": "brisvaani",
+  "streamUrl": "http://centova71.instainternet.com/proxy/brisvaaniradio?mp=/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/brisvaani.jpg"
+ },
+ {
+  "id": "in-9037777b",
+  "name": "Thandora FM",
+  "streamUrl": "https://stream-152.zeno.fm/7us8bucomafvv?zs=yRwr3HQaTluoJBVRZ_grUA",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-11a87c9e",
+  "name": "RADIO MATTOLI",
+  "streamUrl": "http://cast1.my-control-panel.com/proxy/radiomattoli/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-7a776229",
+  "name": "ilctamil",
+  "streamUrl": "https://stream.zeno.fm/vewxk5336qzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/ilctamil.jpg"
+ },
+ {
+  "id": "in-157a0c04",
+  "name": "fm-city-100-1",
+  "streamUrl": "https://stream-158.zeno.fm/4yfsm0d8n98uv?zs=gkh46OMDR-6sribg1nE_Ow",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/fmcity100.jpeg"
+ },
+ {
+  "id": "in-fb5a60b2",
+  "name": "986malayalamradio",
+  "streamUrl": "https://stream.zeno.fm/512rbf1e3qzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/986malayalamradio.jpg"
+ },
+ {
+  "id": "in-988b0f60",
+  "name": "AURAL WEST",
+  "streamUrl": "http://stream.zeno.fm/xd6trx3e84zuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.wix.com/favicon.ico"
+ },
+ {
+  "id": "in-dabc1ba5",
+  "name": "Highrise Dedicated Audio Stream",
+  "streamUrl": "http://92.118.206.166:30238/stream",
+  "address": "Jammu and Kashmīr, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-0bbaa31e",
+  "name": "New Hits of Bollywood",
+  "streamUrl": "https://stream-291.surfernetwork.com/rqqps6cbe3quv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiofm.in/assets/image/radio/180/Hits-Of-Bollywood.jpg"
+ },
+ {
+  "id": "in-d6878d7f",
+  "name": "Chennai live",
+  "streamUrl": "http://c2.radioboss.fm:8332/stream",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "http://img.sedoparking.com/templates/logos/sedo_logo.png"
+ },
+ {
+  "id": "in-54051cc0",
+  "name": "vadivelucomedyradio",
+  "streamUrl": "https://stream.zeno.fm/02n962ezyp8uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/vadivelucomedy.jpg"
+ },
+ {
+  "id": "in-f4365aa1",
+  "name": "FEBA Online",
+  "streamUrl": "https://listen.radioking.com/radio/557210/stream/616676",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fradioking.com&size=128"
+ },
+ {
+  "id": "in-50bfa5fb",
+  "name": "AIR Malayalam",
+  "streamUrl": "http://air.pc.cdn.bitgravity.com/air/live/pbaudio230/playlist.m3u8",
+  "address": "Kerala, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-cb8c054b",
+  "name": "OakyLP",
+  "streamUrl": "http://stream.oak935.org/oak935-128.aac",
+  "address": "West Bengal, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-0f2baa91",
+  "name": "AURAL OLDIES",
+  "streamUrl": "http://stream.zeno.fm/anrf216cu68uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-959eea09",
+  "name": "AURAL MELODICS",
+  "streamUrl": "http://stream.zeno.fm/a3250rmrga0uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-1bac7c5d",
+  "name": "Punjab Rocks Radio",
+  "streamUrl": "http://radio.punjabrocks.com:9988/;",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-9d677061",
+  "name": "Hasya Katta Official",
+  "streamUrl": "https://hasyakattaofficial.stream.laut.fm/hasyakattaofficial",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://assets.laut.fm/8860e01829c1f828a433b044443f0445?t=_120x120"
+ },
+ {
+  "id": "in-7d397186",
+  "name": "radio-jn",
+  "streamUrl": "https://stream.zeno.fm/0wck59rarchvv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/radiojn.jpg"
+ },
+ {
+  "id": "in-6b68f825",
+  "name": "Hindi Bible Vani",
+  "streamUrl": "https://stream.zeno.fm/w69cqx5n2zhvv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=Hindi+Bible+Vani&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-4b7b4751",
+  "name": "Radio sai",
+  "streamUrl": "http://stream.radiosai.net:8000/",
+  "address": "Andhra Pradesh, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-4e14187f",
+  "name": "idhayam fm",
+  "streamUrl": "http://stream11.shoutcastsolutions.com:8262/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=idhayam+fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-d1338b79",
+  "name": "Bharpoor Jeevan Radio",
+  "streamUrl": "https://s80.radiolize.com:8040/radio.mp3",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-a7807df1",
+  "name": "Yuwave Tamil Radio Online",
+  "streamUrl": "http://janus.shoutca.st:8004/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=Yuwave+Tamil+Radio+Online&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-5041d2b2",
+  "name": "Karan Aujla",
+  "streamUrl": "https://stream.zeno.fm/vrqrkmrfkzzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://ui-avatars.com/api/?name=Karan+Aujla&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+ },
+ {
+  "id": "in-db092dc0",
+  "name": "Radio Punjab Today",
+  "streamUrl": "http://stream.zenolive.com/019324w4ez4tv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2022/01/radio-panjab-today.jpg"
+ },
+ {
+  "id": "in-15a69f7e",
+  "name": "Bhakti World - Hanuman",
+  "streamUrl": "http://2bhanuman.out.airtime.pro:8000/2bhanuman_a",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-4c8136f9",
+  "name": "yaazhisai-fm",
+  "streamUrl": "https://stream.zeno.fm/nxb2dpmmhm8uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://liveradios.in/wp-content/uploads/yaazhisai.jpg"
+ },
+ {
+  "id": "in-44f56ba2",
+  "name": "N Radio Live",
+  "streamUrl": "https://stream.zeno.fm/4yfsm0d8n98uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2023/03/NRadioLive.jpg"
+ },
+ {
+  "id": "in-ddb70d67",
+  "name": "Amma-Fm",
+  "streamUrl": "https://stream-176.surfernetwork.com/amp1qadecchvv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJhbXAxcWFkZWNjaHZ2IiwiaG9zdCI6InN0cmVhbS0xNzYuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiJfUHA1bE93NlNRMk55bTg2bG9uMHV3IiwiaWF0IjoxNzg0NTI2Mjg1LCJleHAiOjE3ODQ1MjYzNDV9.Ofe0vRsrMX41iMh9rZe_LNXFMu99ZReEIt6qaY8Pzjw",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://images.zeno.fm/LBa3-iD_YzkYdb80YXX2ASA4odD3tfCzurKoYYcNj-o/rs:fill:288:288/q:75/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvYWd4emZucGxibTh0YzNSaGRITnlNZ3NTQ2tGMWRHaERiR2xsYm5RWWdJRHd6NG05Z0FrTUN4SU9VM1JoZEdsdmJsQnliMlpwYkdVWWdJRHc5OFNXdEFnTW9nRUVlbVZ1YncvaW1hZ2UvP3U9MTY2MTY3MTU2OTAwMA.webp"
+ },
+ {
+  "id": "in-cdf54bc8",
+  "name": "Aanmeega_Sudar",
+  "streamUrl": "https://stream-289.surfernetwork.com/ymkr7th4f2zuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJ5bWtyN3RoNGYyenV2IiwiaG9zdCI6InN0cmVhbS0yODkuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiJZNmNQQ3AteVJVbXRTSks2dVdlNXVBIiwiaWF0IjoxNzg0NTI4NzY1LCJleHAiOjE3ODQ1Mjg4MjV9.-PYWGdeUiHa1nlERt-tUNoOnxWj-FgqTK3i2Oi5sQ9s",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-4abd67d8",
+  "name": "Love Station Odisha",
+  "streamUrl": "https://stream-156.zeno.fm/dkpdmc8e0chvv?zs=uhX7-GwNR1-D5EAX_NJ1lQ",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2024/01/love-station.jpg"
+ },
+ {
+  "id": "in-5948c43a",
+  "name": "Anurata_FM",
+  "streamUrl": "https://stream-175.surfernetwork.com/ozta21if4wiuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJvenRhMjFpZjR3aXV2IiwiaG9zdCI6InN0cmVhbS0xNzUuc3VyZmVybmV0d29yay5jb20iLCJydHRsIjo1LCJqdGkiOiJyUkd6M0tLZFNyMlBZZGsyVnhnZjVnIiwiaWF0IjoxNzg0NTMwMTc0LCJleHAiOjE3ODQ1MzAyMzR9.Khjm_0DYMavj313kQ8M2rYQZDPcBu-rj5u9LKtSdsw8",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFFkPApjpWuNSD-Xwpi_S2W5j9wme-MznmNv4T8NacqQ&s=10"
+ },
+ {
+  "id": "in-95232d5b",
+  "name": "Antara Radio",
+  "streamUrl": "https://stream.zeno.fm/rzuke118e3quv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-6e43bf9a",
+  "name": "Maa Sarala Radio",
+  "streamUrl": "http://167.114.131.90:5018/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://indiaradio.in/images/stations/maa-sarala-radio-jjebex.webp"
+ },
+ {
+  "id": "in-fd558f2c",
+  "name": "chillaxfm",
+  "streamUrl": "https://stream.zeno.fm/ohhsihm2byluv?",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/chillaxfm.jpg"
+ },
+ {
+  "id": "in-9163d4cc",
+  "name": "malysadan",
+  "streamUrl": "https://stream-153.zeno.fm/8g9nvr1rkrhvv?zs=96ocfKngQau54X0QIaJgkA",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://zeno.fm/favicon.ico"
+ },
+ {
+  "id": "in-2a2c76f6",
+  "name": "Radio City chennai",
+  "streamUrl": "http://radios.crabdance.com:8002/5",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://www.radiocity.in/rc-new/images/RC-logonew.png"
+ },
+ {
+  "id": "in-d39f366b",
+  "name": "Mohanlal hits",
+  "streamUrl": "https://stream.zeno.fm/5vva7u4ts0quv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/favicon.ico"
+ },
+ {
+  "id": "in-68992e5f",
+  "name": "Bhagavad Gita Radio",
+  "streamUrl": "https://stream.zeno.fm/pg7cf4xyw8quv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20241003_183400998.jpg?alt=media&token=a3960a7e-039e-498c-905e-2b1faa63195e"
+ },
+ {
+  "id": "in-b5734651",
+  "name": "nammradiogulf",
+  "streamUrl": "http://stream.zeno.fm/kgw2tp5p1y5tv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-68909f10",
+  "name": "Tamil Catholic Radio தமிழ் கத்தோலிக்க வானொலி",
+  "streamUrl": "https://listen.radioking.com/radio/224683/stream/268186",
+  "address": "Tamil Nādu, IN",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://play-lh.googleusercontent.com/OktOQTkFNJipclQKPmnG9fz81wdi6jYPm8oWpaovt0xDT9yBtkLJUL9UiL_Ux5xEaVE3OLDL64RZ6-Wr7kBSyw=s256"
+ },
+ {
+  "id": "in-ca652a96",
+  "name": "Goldy Sarvaani",
+  "streamUrl": "https://stream.zeno.fm/c5bt9h37bm8uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://zeno.fm/favicon.ico"
+ },
+ {
+  "id": "in-04ec6886",
+  "name": "Divyavani",
+  "streamUrl": "http://epsilon.shoutca.st:8070/autodj",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-54bc641e",
+  "name": "Arni City FM",
+  "streamUrl": "http://192.95.39.65:5018/stream",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
+ },
+ {
+  "id": "in-06a36508",
+  "name": "aahafmradio",
+  "streamUrl": "http://s2.radio.co/s3801784f1/listen",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/aahafm.jpg"
+ },
+ {
+  "id": "in-bf9d1320",
+  "name": "Gurdwara Dukh Niwaran Sahib Ludhiana",
+  "streamUrl": "http://akalmultimedia.net:8000/GDNSLDH",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "http://www.gdnsldh.org/GDNSLDH_Live/preview-gdns.jpg"
+ },
+ {
+  "id": "in-939e2657",
+  "name": "aural-oldies",
+  "streamUrl": "https://stream-158.zeno.fm/tksfwb1mgzzuv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://zeno.fm/favicon.ico"
+ },
+ {
+  "id": "in-436bc3bb",
+  "name": "auralmelodies",
+  "streamUrl": "https://stream.zeno.fm/7fmywrmrga0uv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://radiosindia.com/images/auralradio.jpg"
+ },
+ {
+  "id": "in-46ceee97",
+  "name": "Radio Onattukara",
+  "streamUrl": "http://stream.zeno.fm/fu94u25kqd0uv/;stream.mp3",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2023/03/RadioOnattukara.jpg"
+ },
+ {
+  "id": "in-023f52a1",
+  "name": "Radio Malda",
+  "streamUrl": "http://stream.zeno.fm/10rt7tpf6ehvv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN",
+  "logo": "https://onlineradiohub.com/wp-content/uploads/2024/02/radio-malda.jpg"
+ },
+ {
+  "id": "in-6f2cf352",
+  "name": "Radio Punjabi Mehak",
+  "streamUrl": "http://stream.zenolive.com/0xsvm1nr7a5tv",
+  "address": "India",
+  "province": "IN",
+  "country": "IN"
  }
 ]

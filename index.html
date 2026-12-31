@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Nepali Radio" />
   <title>📻 नेपाली रेडियो संग्रह | Nepali Radio Online — Listen Live</title>
-  <meta name="description" content="Listen to 305+ Nepali radio stations plus 135 Japan (JP) radio stations live online — stations from all 7 provinces of Nepal and Japan. Free, no sign-up." />
+  <meta name="description" content="Listen to 305+ Nepali radio stations plus 135 Japan (JP), 24 Pakistan (PK) and 210 India (IN) radio stations live online — stations from all 7 provinces of Nepal and Japan. Free, no sign-up." />
   <link rel="canonical" href="https://radio.moklav.tokyo/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="📻 नेपाली रेडियो संग्रह | Nepali Radio Online — Listen Live" />
-  <meta property="og:description" content="Listen to 305+ Nepali radio stations plus 135 Japan (JP) radio stations live online — stations from all 7 provinces of Nepal and Japan. Free, no sign-up." />
+  <meta property="og:description" content="Listen to 305+ Nepali radio stations plus 135 Japan (JP), 24 Pakistan (PK) and 210 India (IN) radio stations live online — stations from all 7 provinces of Nepal and Japan. Free, no sign-up." />
   <meta property="og:url" content="https://radio.moklav.tokyo/" />
   <script type="application/ld+json">
   {
@@ -75,6 +75,8 @@
         <div class="country-quick" role="group" aria-label="Country quick filter">
           <button id="allQuickBtn" type="button" aria-pressed="true">All Stations</button>
           <button id="jpQuickBtn" type="button" aria-pressed="false">🇯🇵 Japan (JP)</button>
+          <button id="pkQuickBtn" type="button" aria-pressed="false">🇵🇰 Pakistan (PK)</button>
+          <button id="inQuickBtn" type="button" aria-pressed="false">🇮🇳 India (IN)</button>
         </div>
         <div id="filterPanel" class="filter-panel" role="group" aria-label="Station filters" hidden>
         <div class="filter-row">
@@ -89,6 +91,8 @@
             <option value="6">Karnali</option>
             <option value="7">Sudurpashchim</option>
             <option value="JP">🇯🇵 Japan (JP)</option>
+            <option value="PK">🇵🇰 Pakistan (PK)</option>
+            <option value="IN">🇮🇳 India (IN)</option>
           </select>
           <button id="favoritesToggle" class="fav-toggle-btn" type="button" aria-pressed="false" aria-label="Show favorites only">
             <i class="far fa-heart" aria-hidden="true"></i> Favorites
